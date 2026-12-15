@@ -41,8 +41,8 @@ ROWS = {
             "id": 7,
             "squad": "team",
             "environment": "dev",
-            "client_id": encrypt("cid"),
-            "client_secret": encrypt("cs"),
+            "client_id": encrypt("azure-client-id"),
+            "client_secret": encrypt("azure-client-secret"),
             "subscription_id": "sub",
             "tenant_id": "ten",
         }
@@ -91,11 +91,11 @@ def test_every_provider_row_becomes_an_account_with_its_id_and_secrets(blank):
     assert aws[9].role_arn == "arn:aws:iam::123456789012:role/x"
     assert aws[11].account.status == "no_access"  # undecryptable: moved, flagged, no secret
     assert aws[11].account.sealed_secret is None
-    assert _v1(blank, "azure")[7].client_secret == "cs"
+    assert _v1(blank, "azure")[7].client_secret == "azure-client-secret"
     assert _v1(blank, "gcp")[3].gcloud_keyfile_json == "{'a': 'b'}"
     assert _v1(blank, "custom")[4].configuration == {"K": "v"}
     sealed = scalar(blank, "SELECT sealed_secret FROM cloud_accounts WHERE provider = 'azure'")
-    assert "cs" not in sealed and "cid" not in sealed
+    assert "azure-client-secret" not in sealed and "azure-client-id" not in sealed
 
 
 def test_second_run_changes_nothing(blank):
