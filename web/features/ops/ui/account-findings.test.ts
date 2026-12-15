@@ -3,7 +3,7 @@ import { latestPerAccount } from "./account-findings";
 import type { ScanResult } from "@/features/records/types";
 
 const scan = (id: number, over: Partial<ScanResult> = {}): ScanResult => ({
-  id, provider: "aws", account_id: 1, scanner: "prowler", target: "a", squad: "p", environment: "e",
+  id, provider: "aws", account_id: 1, scanner: "cloud", target: "a", squad: "p", environment: "e",
   status: "SUCCESS", fail_count: 1, pass_count: 1, summary: null, username: null, ...over,
 });
 

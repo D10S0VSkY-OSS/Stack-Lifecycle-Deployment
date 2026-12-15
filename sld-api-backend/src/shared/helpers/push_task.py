@@ -68,10 +68,10 @@ def async_power_on(params: DeployParams, db: Session):
     return _send_job(TaskName.POWER_ON, params, db)
 
 
-def async_prowler_scan(scan_id: int, provider: str, account_id: int, workspace_id):
-    """Enqueue a Prowler security scan for a cloud account on the prowler queue."""
+def async_account_scan(scan_id: int, provider: str, account_id: int, workspace_id):
+    """Enqueue a security scan for a cloud account on the scans queue."""
     result = celery_app.send_task(
-        "prowler scan",
+        "account scan",
         args=[
             {
                 "scan_id": scan_id,
@@ -80,13 +80,13 @@ def async_prowler_scan(scan_id: int, provider: str, account_id: int, workspace_i
                 "workspace_id": str(workspace_id),
             }
         ],
-        queue="prowler",
+        queue="scans",
         retry=False,
     )
     return result.task_id
 
 
-def async_custodian_run(
+def async_policy_run(
     run_id: int,
     account_id: int,
     region: str,
@@ -95,10 +95,10 @@ def async_custodian_run(
     workspace_id,
     provider: str = "aws",
 ):
-    """Enqueue a governance/cost policy run on the prowler queue. `policy` is the
+    """Enqueue a governance/cost policy run on the scans queue. `policy` is the
     already-compiled policy document; detect mode runs as a read-only dryrun."""
     result = celery_app.send_task(
-        "custodian run",
+        "policy run",
         args=[
             {
                 "run_id": run_id,
@@ -110,14 +110,14 @@ def async_custodian_run(
                 "workspace_id": str(workspace_id),
             }
         ],
-        queue="prowler",
+        queue="scans",
         retry=False,
     )
     return result.task_id
 
 
 def async_iac_scan(scan_id: int, stack_id: int, scanner: str, workspace_id):
-    """Enqueue a static IaC scan (checkov/trivy) of a stack's terraform on the
+    """Enqueue a static IaC scan of a stack's terraform on the
     same scan-worker queue (it has the DB access + git the scan needs)."""
     result = celery_app.send_task(
         "iac scan",
@@ -129,7 +129,7 @@ def async_iac_scan(scan_id: int, stack_id: int, scanner: str, workspace_id):
                 "workspace_id": str(workspace_id),
             }
         ],
-        queue="prowler",
+        queue="scans",
         retry=False,
     )
     return result.task_id

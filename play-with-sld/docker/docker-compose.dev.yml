@@ -87,7 +87,7 @@ services:
     entrypoint: ["celery", "--app", "src.worker.tasks.terraform_worker", "worker", "--loglevel=info", "-c", "8", "-E", "-Q", "any,squad,squad1,squad2"]
     # SLD_SECRET_VAULT lives here — the worker MUST have it to decrypt the cloud
     # account credentials (AWS/GCP/Azure). Without it, decrypt() fails and
-    # terraform runs with no credentials. Mirrors api-backend / sld-prowler-worker.
+    # terraform runs with no credentials. Mirrors api-backend / sld-scanner.
     env_file:
       - ../.env
     environment:
@@ -108,10 +108,10 @@ services:
       - remote-state
 
 
-  # Prowler security-scan worker (runs scans from cloud accounts)
-  sld-prowler-worker:
-    build: ../../sld-prowler-worker/
-    hostname: sld-prowler-worker
+  # Security-scan worker (runs scans from cloud accounts)
+  sld-scanner:
+    build: ../../sld-scanner/
+    hostname: sld-scanner
     # SLD_SECRET_VAULT (to decrypt account creds) comes from ../.env (gitignored).
     env_file:
       - ../.env

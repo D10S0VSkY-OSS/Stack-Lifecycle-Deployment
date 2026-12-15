@@ -13,7 +13,7 @@ from src.scans.application.availability import require_scan_worker
 from src.shared_kernel.domain.errors import UnavailableError, ValidationFailedError
 
 TASK = "cloud inventory"
-QUEUE = "prowler"
+QUEUE = "scans"
 WAIT_SECONDS = 90  # the worker runs one job at a time: a long scan may hold it
 
 

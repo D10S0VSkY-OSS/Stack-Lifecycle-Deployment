@@ -15,8 +15,8 @@ from src.shared_kernel.infrastructure.tenant import (
 
 
 class ScanResult(Base):
-    """A security scan: either a Prowler scan against a live cloud account, or a
-    static IaC scan (Checkov/Trivy) against a stack's terraform source."""
+    """A security scan: either an account scan against a live cloud account, or a
+    static IaC scan against a stack's terraform source."""
 
     __tablename__ = "scan_results"
     workspace_id = workspace_column()
@@ -25,8 +25,8 @@ class ScanResult(Base):
     id = Column(Integer, primary_key=True, index=True)
     provider = Column(String(20), nullable=False)  # aws | gcp | azure | iac
     account_id = Column(Integer, nullable=True)
-    # The scan engine used: prowler (cloud) | checkov | trivy (static IaC).
-    scanner = Column(String(20), nullable=False, default="prowler")
+    # The scan engine used: cloud (an account) | checkov | trivy (static IaC).
+    scanner = Column(String(20), nullable=False, default="cloud")
     # For IaC scans: the stack name being scanned (null for cloud-account scans).
     target = Column(String(150), nullable=True)
     squad = Column(String(100), nullable=False)

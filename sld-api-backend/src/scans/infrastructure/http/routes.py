@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""/workspaces/{ws}/scans of /api/v2: Prowler and IaC scan results, and new scans.
+"""/workspaces/{ws}/scans of /api/v2: Account and IaC scan results, and new scans.
 
 A scan is visible where its project is (scans:read). Starting one needs scans:run
 where it lands (the account binding's project and environment, or the stack's first
@@ -112,7 +112,7 @@ async def _once(request: Request, context, key: str, body, run, recheck) -> Scan
     "/stacks/{stack_id}/scans",
     status_code=status.HTTP_202_ACCEPTED,
     operation_id="scan_stack",
-    summary="Queue a static IaC scan (Checkov/Trivy) of a stack's source",
+    summary="Queue a static IaC scan of a stack's source",
 )
 async def scan_stack(
     stack_id: StackRef,

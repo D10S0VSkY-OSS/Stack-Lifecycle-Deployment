@@ -10,7 +10,7 @@ from src.cloud_accounts.infrastructure import v1_accounts
 from src.scans.application.run import DEFAULT_SCANNER
 from src.scans.infrastructure import repositories as crud_scans
 from src.scans.infrastructure.models import ScanResult
-from src.shared.helpers.push_task import async_iac_scan, async_prowler_scan
+from src.shared.helpers.push_task import async_account_scan, async_iac_scan
 
 
 class WorkerScanDesk:
@@ -35,7 +35,7 @@ class WorkerScanDesk:
         )
 
     def send_account(self, scan: ScanResult) -> None:
-        async_prowler_scan(
+        async_account_scan(
             scan_id=scan.id,
             provider=scan.provider,
             account_id=scan.account_id,

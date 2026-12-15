@@ -147,9 +147,9 @@ def keep_sent_locks(db: Session) -> None:
 
 def _run_policy(db: Session, target: int, _action: str, username: str):
     from src.policies.application.run import run_policy_now
-    from src.policies.infrastructure.custodian_runner import CustodianRunner
+    from src.policies.infrastructure.policy_runner import PolicyRunner
 
-    return run_policy_now(CustodianRunner(db), policy_id=target, username=username)
+    return run_policy_now(PolicyRunner(db), policy_id=target, username=username)
 
 
 def _scan_account(db: Session, target: int, _action: str, username: str):

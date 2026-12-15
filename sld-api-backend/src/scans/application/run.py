@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""Run a Prowler security scan of a cloud account. Reused by the v2 scheduler
+"""Run a security scan of a cloud account. Reused by the v2 scheduler
 ('security_scan' action) so scans can run on a cron."""
 
 from typing import Protocol
@@ -29,7 +29,7 @@ class ScanDesk(Protocol):
 
 
 def run_account_scan_now(desk: ScanDesk, account_id: int, username: str) -> int:
-    """Create a scan row + enqueue a Prowler scan of an AWS account. Returns the
+    """Create a scan row + enqueue an account scan of an AWS account. Returns the
     scan id. Raises ValueError if the account doesn't exist."""
     require_scan_worker()
     account = desk.account("aws", account_id)
@@ -41,7 +41,7 @@ def run_account_scan_now(desk: ScanDesk, account_id: int, username: str) -> int:
         squad=account.squad,
         environment=account.environment,
         username=username,
-        scanner="prowler",
+        scanner="cloud",
     )
     desk.send_account(row)
     return row.id
@@ -87,7 +87,7 @@ def start_account_scan(desk: ScanDesk, provider: str, account, username: str):
         squad=account.squad,
         environment=account.environment,
         username=username,
-        scanner=ACCOUNT_SCANNER.get(provider, "prowler"),
+        scanner=ACCOUNT_SCANNER.get(provider, "cloud"),
     )
     desk.send_account(row)
     return row

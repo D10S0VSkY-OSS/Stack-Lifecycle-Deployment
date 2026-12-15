@@ -12,14 +12,14 @@ from sqlalchemy import text
 
 from test_unit.test_rls import _seed, pg  # noqa: F401  (fixture)
 
-WORKER = pathlib.Path(__file__).parents[2] / "sld-prowler-worker" / "worker.py"
+WORKER = pathlib.Path(__file__).parents[2] / "sld-scanner" / "worker.py"
 
 
 @pytest.fixture
 def worker(pg, monkeypatch):  # noqa: F811
     owner, app = pg
     monkeypatch.setenv("DB_ENGINE", "postgresql+psycopg")
-    spec = importlib.util.spec_from_file_location("sld_prowler_worker", WORKER)
+    spec = importlib.util.spec_from_file_location("sld_scanner", WORKER)
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
     spec.loader.exec_module(module)

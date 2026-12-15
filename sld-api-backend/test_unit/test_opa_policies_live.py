@@ -20,7 +20,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-OTHER = uuid.uuid4().hex
+OTHER = uuid.UUID(int=1).hex  # fixed: it is part of the test names, which xdist compares
 DIFFERENTIAL = [
     f"x := data.sld.ws_{OTHER}.p_1.deny",
     f'x := data.sld["ws_{OTHER}"]',

@@ -34,7 +34,7 @@ export function scansApi(ws: string) {
     },
     get: async (id: string | number) => toScan(await sld<ScanV2>(`${base()}/scans/${pathId(String(id))}`)),
     remove: (id: string | number) => sld(`${base()}/scans/${pathId(String(id))}`, { method: "DELETE" }),
-    /** Prowler against one binding of a cloud account (its v1 id). */
+    /** An account scan of one binding of a cloud account (its v1 id). */
     scanAccount: (provider: string, bindingId: number) =>
       sld<ScanV2>(`${base()}/scans`, keyed({ provider, binding_id: bindingId })),
     scanStack: (stackId: number) => sld<ScanV2>(`${base()}/stacks/${pathId(String(stackId))}/scans`, keyed({})),

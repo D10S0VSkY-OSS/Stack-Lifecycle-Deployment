@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 """Thin client to sld_notifications. Posts an approval request to the
 notifications microservice, authenticating as this service (sld-worker). Reads
 NOTIFY_URL / NOTIFY_SERVICE_KEY / from the env. Best-effort: never raises into

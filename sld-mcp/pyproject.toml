@@ -7,7 +7,7 @@ dependencies = [
     "fastmcp>=3.2,<4",
     "SQLAlchemy==2.0.50",
     "psycopg[binary]>=3.2",
-    "PyJWT==2.14.0",
+    "PyJWT==2.15.0",
     "sqlglot>=25",
     "httpx>=0.27",
 ]
@@ -21,3 +21,16 @@ dev = ["pytest>=8"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+# Quality gates, run by `make ci` (kibo). A listed debt can only shrink.
+[tool.kibo.limits]
+exclude = ["test_unit/**", "tests/**"]
+debt = [
+    { path = "server.py", since = "2026-12-15" },
+]
+
+[tool.kibo.complexity]
+paths = ["api_catalog.py", "overview_actions.py", "overview_tools.py", "server.py", "tenant_scope.py", "ui.py", "ui_actions.py"]
+
+[tool.kibo.security]
+paths = ["api_catalog.py", "overview_actions.py", "overview_tools.py", "server.py", "tenant_scope.py", "ui.py", "ui_actions.py"]

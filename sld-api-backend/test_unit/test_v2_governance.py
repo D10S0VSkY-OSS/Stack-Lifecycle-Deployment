@@ -8,7 +8,7 @@ import uuid
 import pytest
 
 from src.cloud_accounts.infrastructure.models import CloudAccountBindingRow, CloudAccountRow
-from src.policies.infrastructure import custodian_runner
+from src.policies.infrastructure import policy_runner
 from src.tenancy.infrastructure.models import ProjectRow, WorkspaceRow
 
 EBS = {"name": "ebs", "template_key": "aws-orphaned-ebs", "project": "team", "account_id": 7}
@@ -45,7 +45,7 @@ def custodian(monkeypatch, acme, sqlite_db):
     acme["call"]("alice", "POST", "/projects", {"name": "Team"})
     _bind(sqlite_db, "team")
     sent = []
-    monkeypatch.setattr(custodian_runner, "async_custodian_run", lambda **kw: sent.append(kw))
+    monkeypatch.setattr(policy_runner, "async_policy_run", lambda **kw: sent.append(kw))
     return sent
 
 

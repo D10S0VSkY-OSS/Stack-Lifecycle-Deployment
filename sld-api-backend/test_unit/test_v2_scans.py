@@ -26,7 +26,7 @@ def queue(monkeypatch):
     monkeypatch.setattr(
         scan_desk, "async_iac_scan", lambda **kw: sent.append(("iac", kw["scanner"]))
     )
-    monkeypatch.setattr(scan_desk, "async_prowler_scan", lambda **kw: sent.append(("prowler",)))
+    monkeypatch.setattr(scan_desk, "async_account_scan", lambda **kw: sent.append(("cloud",)))
     return sent
 
 

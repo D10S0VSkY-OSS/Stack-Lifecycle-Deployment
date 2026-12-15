@@ -52,7 +52,7 @@ TAGS = {
     "Schedules": "Runs on a cron: plans, drift checks, scans, power on and off.",
     "Scans": "Security scans of cloud accounts and stacks.",
     "OPA policies": "Rego rules that a plan must pass before it is applied.",
-    "Governance": "Cloud Custodian policies over the resources already running.",
+    "Governance": "Policies over the resources already running.",
     "Budgets": "Spending limits and how much of them is used.",
     "Cost recommendations": "Savings the cloud providers suggest.",
     "Dashboards": "Charts over a workspace's deployments, costs and scans.",

@@ -10,14 +10,14 @@ import sys
 
 import pytest
 
-WORKER = pathlib.Path(__file__).parents[2] / "sld-prowler-worker" / "worker.py"
+WORKER = pathlib.Path(__file__).parents[2] / "sld-scanner" / "worker.py"
 KEYS = {"id", "name", "type", "location", "state", "tags"}
 
 
 @pytest.fixture
 def worker(monkeypatch):
     monkeypatch.setenv("DB_ENGINE", "postgresql+psycopg")  # never connected here
-    spec = importlib.util.spec_from_file_location("sld_prowler_worker_inventory", WORKER)
+    spec = importlib.util.spec_from_file_location("sld_scanner_inventory", WORKER)
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
     spec.loader.exec_module(module)

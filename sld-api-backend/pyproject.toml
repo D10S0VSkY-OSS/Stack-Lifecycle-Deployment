@@ -34,8 +34,8 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "password-strength==0.0.3.post2",
     "pydantic==2.13.4",
-    "pydantic-settings==2.14.1",
-    "PyJWT==2.14.0",
+    "pydantic-settings==2.14.2",
+    "PyJWT==2.15.0",
     # HCL parsers used only by the worker; kept at current pins and revisited
     # (with worker tests) during the worker extraction. Bumping python-hcl2 to
     # 8.x changes the parse API and is not validated here.
@@ -111,3 +111,29 @@ disallow_untyped_defs = false
 disallow_incomplete_defs = false
 check_untyped_defs = false
 ignore_missing_imports = true
+
+# Quality gates, run by `make ci` (kibo). A listed debt can only shrink.
+[tool.kibo.limits]
+exclude = ["test_unit/**", "tests/**"]
+debt = [
+    { path = "config/api.py", since = "2026-12-15" },
+    { path = "config/celery_config.py", since = "2026-12-15" },
+    { path = "src/appsettings/infrastructure/repositories.py", since = "2026-12-15" },
+    { path = "src/assistant/infrastructure/http/assistant_v2.py", since = "2026-12-15" },
+    { path = "src/assistant/infrastructure/mcp_server.py", since = "2026-12-15" },
+    { path = "src/deploy/application/import_launch.py", since = "2026-12-15" },
+    { path = "src/opa_policies/domain/examples.py", since = "2026-12-15" },
+    { path = "src/integrations/infrastructure/connection_test.py", since = "2026-12-15" },
+    { path = "src/policies/application/templates.py", since = "2026-12-15" },
+    { path = "src/shared/helpers/get_data.py", since = "2026-12-15" },
+    { path = "src/workflows/application/deploy_step.py", since = "2026-12-15" },
+]
+
+[tool.kibo.complexity]
+paths = ["config", "src", "main.py", "first_admin.py"]
+
+[tool.kibo.security]
+paths = ["config", "src", "main.py", "first_admin.py"]
+
+[tool.kibo.duplication]
+paths = ["src"]

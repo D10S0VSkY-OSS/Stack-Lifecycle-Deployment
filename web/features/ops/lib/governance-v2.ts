@@ -3,7 +3,7 @@ import { projectSlugs, slugOf } from "@/features/workspaces/lib/project-slugs";
 import { sld, sldAll, type Policy } from "@/lib/sld";
 import type { PolicyRun, PolicyTemplateWithParams } from "../types";
 
-/** A Custodian policy as /api/v2 answers it (`project` is the v1 squad string). */
+/** A governance policy as /api/v2 answers it (`project` is the v1 squad string). */
 export interface GovernancePolicyV2 {
   id: string;
   name: string;
@@ -42,7 +42,7 @@ export function policyBody(form: Record<string, unknown> & { squad?: unknown }) 
   return { ...rest, project: String(squad ?? "") };
 }
 
-/** Governance (Cloud Custodian) of workspace `ws` in /api/v2. */
+/** Governance policies of workspace `ws` in /api/v2. */
 export function governanceApi(ws: string) {
   // Resolved per call: before the workspace loads, building the client must not throw.
   const base = () => `/api/v2/workspaces/${pathKey(ws)}/governance`;

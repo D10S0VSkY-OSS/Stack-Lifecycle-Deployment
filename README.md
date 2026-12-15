@@ -74,7 +74,7 @@ Both are open source and use the same images. You can [change from one to the ot
 | `sld-worker/` | Runs the IaC engines |
 | `sld-remote-state/` | Terraform state backend |
 | `sld-mcp/` | Read-only MCP server |
-| `sld-prowler-worker/` | Scans and governance policies (Pro) |
+| `sld-scanner/` | Scans and governance policies (Pro) |
 | `sld-cli/` | Terminal client (Go) |
 | `deploy/` | Docker Compose, Helm and Terraform |
 | `play-with-sld/` | Development environment, with emulated clouds |

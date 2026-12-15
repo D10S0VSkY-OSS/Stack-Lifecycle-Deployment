@@ -28,7 +28,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "SQLAlchemy==2.0.50",
     "pydantic==2.13.4",
-    "pydantic-settings==2.14.1",
+    "pydantic-settings==2.14.2",
     # HCL parsers: kept at current pins; bumping python-hcl2 to 8.x changes the
     # parse API and is not validated here (see api-backend note).
     "pyhcl==0.4.5",
@@ -89,3 +89,67 @@ disallow_untyped_defs = false
 disallow_incomplete_defs = false
 check_untyped_defs = false
 ignore_missing_imports = true
+
+# Quality gates, run by `make ci` (kibo). A listed debt can only shrink.
+[tool.kibo.limits]
+exclude = ["test_unit/**", "tests/**"]
+debt = [
+    { path = "config/api.py", since = "2026-12-15" },
+    { path = "config/celery_config.py", since = "2026-12-15" },
+    { path = "src/worker/application/trusted_show.py", since = "2026-12-15" },
+    { path = "src/worker/domain/services/command.py", since = "2026-12-15" },
+    { path = "src/worker/providers/engines/cloudformation.py", since = "2026-12-15" },
+    { path = "src/worker/security/providers_credentials.py", since = "2026-12-15" },
+    { path = "src/worker/tasks/helpers/reconcile.py", since = "2026-12-15" },
+]
+
+[tool.kibo.complexity]
+paths = ["config", "src"]
+
+[tool.kibo.security]
+paths = ["config", "src"]
+
+[tool.kibo.duplication]
+paths = ["src"]
+
+[tool.importlinter]
+root_packages = ["src", "config"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "domain knows nothing outside it"
+type = "forbidden"
+source_modules = ["src.worker.domain"]
+forbidden_modules = ["src.worker.application", "src.worker.providers", "src.worker.runners", "src.worker.security", "src.worker.tasks", "config", "boto3", "celery", "requests"]
+allow_indirect_imports = true
+# Debt with a name: an entry that is no longer needed fails, so the list only shrinks.
+ignore_imports = [
+    "src.worker.domain.services.command -> config.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "application does not import adapters"
+type = "forbidden"
+source_modules = ["src.worker.application"]
+forbidden_modules = ["src.worker.providers", "src.worker.runners", "src.worker.tasks", "config", "boto3", "celery", "requests"]
+allow_indirect_imports = true
+# Debt with a name: an entry that is no longer needed fails, so the list only shrinks.
+ignore_imports = [
+    "src.worker.application.account_check -> boto3",
+    "src.worker.application.account_check -> requests",
+    "src.worker.application.brownfield -> src.worker.providers.remote_state",
+    "src.worker.application.jobs -> src.worker.tasks.helpers.notify",
+    "src.worker.application.jobs -> src.worker.tasks.helpers.reconcile",
+    "src.worker.application.pipeline -> config.api",
+    "src.worker.application.pipeline -> src.worker.providers.engines",
+    "src.worker.application.pipeline -> src.worker.providers.hashicorp.artifact",
+    "src.worker.application.pipeline -> src.worker.tasks.helpers.run_dir",
+    "src.worker.application.policy_gate -> requests",
+    "src.worker.application.power -> boto3",
+    "src.worker.application.power -> src.worker.providers.power",
+    "src.worker.application.power -> src.worker.providers.power.resource",
+    "src.worker.application.power -> src.worker.providers.remote_state",
+    "src.worker.application.run_action -> src.worker.providers.remote_state",
+    "src.worker.application.run_action -> src.worker.tasks.helpers.run_dir",
+    "src.worker.application.tool_env -> config.api",
+]

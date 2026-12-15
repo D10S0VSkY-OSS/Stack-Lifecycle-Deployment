@@ -35,8 +35,8 @@ services:
   scanner:
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"]
-    image: ${SLD_REGISTRY:-d10s0vsky}/sld-prowler-worker:${SLD_VERSION:-4.0.0}
-    build: ../../sld-prowler-worker
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-scanner:${SLD_VERSION:-4.0.0}
+    build: ../../sld-scanner
     environment:
       <<: *rabbit
       BACKEND_SERVER: redis

@@ -15,7 +15,7 @@ def create_scan(
     squad,
     environment,
     username,
-    scanner="prowler",
+    scanner="cloud",
     target=None,
 ):
     row = models.ScanResult(

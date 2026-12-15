@@ -1,0 +1,5 @@
+[
+  "ruff:S104:server.py:488b5ab0f52e",
+  "ruff:S105:server.py:a60c0bea6c77",
+  "ruff:S608:tenant_scope.py:5ee606aec266"
+]

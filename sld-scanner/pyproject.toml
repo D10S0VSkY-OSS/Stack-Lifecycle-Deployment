@@ -1,0 +1,25 @@
+[project]
+name = "sld-scanner"
+version = "0.1.0"
+description = "Celery worker that runs security scans of cloud accounts"
+requires-python = ">=3.11"
+# NOTE: this service intentionally stays on pip (see Dockerfile). The scanners
+# declare non-overlapping cryptography ranges, so a unified uv
+# lockfile is unsatisfiable; pip installs c7n in a separate layer to sidestep it.
+# Runtime deps are pinned in the Dockerfile, not here.
+
+[tool.ruff]
+line-length = 100
+
+# Quality gates, run by `make ci` (kibo). A listed debt can only shrink.
+[tool.kibo.limits]
+exclude = ["test_unit/**", "tests/**"]
+debt = [
+    { path = "worker.py", since = "2026-12-15" },
+]
+
+[tool.kibo.complexity]
+paths = ["worker.py"]
+
+[tool.kibo.security]
+paths = ["worker.py"]

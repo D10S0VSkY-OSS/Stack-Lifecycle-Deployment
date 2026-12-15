@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""/workspaces/{ws}/governance of /api/v2: Custodian policy templates, policies, runs."""
+"""/workspaces/{ws}/governance of /api/v2: policy templates, policies, runs."""
 
 from typing import Annotated, Any
 
@@ -20,7 +20,7 @@ from src.policies.application.dto import (
 from src.policies.application.run import run_policy_now
 from src.policies.application.templates import template_catalog
 from src.policies.infrastructure.account_binding import check_bound
-from src.policies.infrastructure.custodian_runner import CustodianRunner
+from src.policies.infrastructure.policy_runner import PolicyRunner
 from src.policies.infrastructure.sql_governance import SqlGovernancePolicies, SqlPolicyRuns
 from src.shared_kernel.application.pagination import PageOut, PageQuery
 from src.shared_kernel.infrastructure.http import DbSession, error_responses
@@ -138,7 +138,7 @@ def run_governance_policy(
 ) -> PolicyRunQueued:
     repo = _repo(db, context, "governance:run")
     row = use_cases.runnable(repo, context, governance_policy_id, _account_of(db, context))
-    run_id = run_policy_now(CustodianRunner(db), row.id, context.principal.username)
+    run_id = run_policy_now(PolicyRunner(db), row.id, context.principal.username)
     return PolicyRunQueued(run_id=str(run_id), mode=row.mode)
 
 

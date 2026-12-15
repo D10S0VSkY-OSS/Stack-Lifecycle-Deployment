@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""Custodian policies and their runs, of one workspace (v2)."""
+"""Governance policies and their runs, of one workspace (v2)."""
 
 from src.policies.infrastructure import repositories as v1
 from src.policies.infrastructure.models import Policy, PolicyRun

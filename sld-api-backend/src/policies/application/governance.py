@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""Use cases of /workspaces/{ws}/governance (v2): Custodian policies and their runs.
+"""Use cases of /workspaces/{ws}/governance (v2): policies and their runs.
 
 Every check is at the policy's project. Enforce mode acts on cloud resources, so
 choosing it or running it also needs the permission standing for the template's

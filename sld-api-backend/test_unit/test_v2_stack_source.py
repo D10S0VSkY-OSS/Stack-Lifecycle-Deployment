@@ -151,7 +151,9 @@ def local_repo(tmp_path):
     (work / "vpc").mkdir(parents=True)
     (work / "vpc" / "main.tf").write_text('provider "aws" {}')
     os.symlink("/etc/passwd", work / "vpc" / "leak.tf")
-    env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
+    # Inside a git hook GIT_DIR points at the real repository: never inherit it.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env |= {"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"}
     for args in (["init", "-q", "-b", "main"], ["add", "-A"],
                  ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"],
                  ["tag", "v1.0.0"], ["tag", "v1.0+build"]):  # fmt: skip

@@ -42,6 +42,7 @@ from src.identity.infrastructure.role_rows import (
     refresh_v1_master,
 )
 from src.opa_policies.infrastructure.decision_store import add_policy_decision_column
+from src.scans.infrastructure.scanner_migration import rename_account_scanner
 from src.scheduler.infrastructure import migration as p8
 from src.shared_kernel.domain.clock import utc_now
 from src.shared_kernel.infrastructure.tenant import TENANT_TABLES
@@ -160,6 +161,7 @@ STEPS: tuple[tuple[str, Callable[[Connection], None]], ...] = (
     ("p11_03_locale", add_locale_columns),
     ("p12_01_assistant_look_wear", add_look_wear_columns),
     ("p13_01_invitation_environment", add_invitation_environment),
+    ("p14_01_account_scanner_name", rename_account_scanner),
 )
 
 

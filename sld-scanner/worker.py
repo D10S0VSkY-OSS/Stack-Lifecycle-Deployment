@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""Security-scan worker (queue: prowler).
+"""Security-scan worker (queue: scans).
 
 Two kinds of scan, both writing to the scan_results table (same shape, so the
 existing UI renders either):
-- "prowler scan": runs Prowler against a live cloud account using its stored
+- "account scan": runs the posture scanner against a live cloud account using its stored
   (vault-encrypted) credentials.
 - "iac scan": clones a stack's git repo and runs a static IaC scanner
-  (Checkov by default, or Trivy) against its terraform — no cloud creds needed.
+  against its terraform — no cloud creds needed.
 
 The security agent reads these results.
 """
@@ -57,9 +57,9 @@ DB_URL = "{engine}://{u}:{p}@{h}:{port}/{db}".format(
 SECRET_VAULT = os.getenv("SLD_SECRET_VAULT")
 if not SECRET_VAULT:
     raise RuntimeError("SLD_SECRET_VAULT must be set (must match the platform vault key).")
-SCAN_TIMEOUT = int(os.getenv("SLD_PROWLER_TIMEOUT", "1800"))
+SCAN_TIMEOUT = int(os.getenv("SLD_SCAN_TIMEOUT", "1800"))
 
-celery_app = Celery("prowler", broker=BROKER, backend=BACKEND)
+celery_app = Celery("scanner", broker=BROKER, backend=BACKEND)
 _engine = create_engine(DB_URL, pool_pre_ping=True, pool_recycle=280)
 _fernet = Fernet(SECRET_VAULT.encode() if isinstance(SECRET_VAULT, str) else SECRET_VAULT)
 
@@ -123,14 +123,18 @@ def _account(workspace_id, provider, account_id):
     """The account by its v1 id: since P5 a binding of a cloud account, whose
     credentials are one Fernet-sealed JSON document. Only the job's workspace."""
     with _tenant(workspace_id) as conn:
-        row = conn.execute(
-            text(
-                "SELECT a.sealed_secret, a.region, a.settings FROM cloud_account_bindings b "
-                "JOIN cloud_accounts a ON a.id = b.account_id "
-                "WHERE b.provider = :provider AND b.legacy_id = :id AND a.workspace_id = :ws"
-            ),
-            {"provider": provider, "id": account_id, "ws": str(workspace_id)},
-        ).mappings().first()
+        row = (
+            conn.execute(
+                text(
+                    "SELECT a.sealed_secret, a.region, a.settings FROM cloud_account_bindings b "
+                    "JOIN cloud_accounts a ON a.id = b.account_id "
+                    "WHERE b.provider = :provider AND b.legacy_id = :id AND a.workspace_id = :ws"
+                ),
+                {"provider": provider, "id": account_id, "ws": str(workspace_id)},
+            )
+            .mappings()
+            .first()
+        )
     if not row:
         raise RuntimeError(f"{provider.upper()} account not found")
     sealed = _decrypt(row["sealed_secret"])
@@ -204,11 +208,19 @@ def _scanner_base_env():
     return {k: os.environ[k] for k in keep if k in os.environ}
 
 
-_NO_PROXY = {"HTTPS_PROXY": "", "HTTP_PROXY": "", "https_proxy": "", "http_proxy": "", "NO_PROXY": "*"}
+_NO_PROXY = {
+    "HTTPS_PROXY": "",
+    "HTTP_PROXY": "",
+    "https_proxy": "",
+    "http_proxy": "",
+    "NO_PROXY": "*",
+}
 
 
 def _kube_trusted(host, port):
-    listed = {h.strip().lower() for h in os.getenv("SLD_KUBE_API_ALLOWLIST", "").split(",") if h.strip()}
+    listed = {
+        h.strip().lower() for h in os.getenv("SLD_KUBE_API_ALLOWLIST", "").split(",") if h.strip()
+    }
     return host in listed or f"{host}:{port}" in listed
 
 
@@ -239,7 +251,9 @@ def _pinned_server(server):
     if parts.scheme != "https" or not host or parts.username:
         raise RuntimeError("the cluster's server must be https://host[:port]")
     try:
-        addresses = [info[4][0] for info in socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)]
+        addresses = [
+            info[4][0] for info in socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+        ]
     except OSError:
         raise RuntimeError("the cluster's server does not resolve") from None
     public = all(_public_ip(a) for a in addresses)
@@ -328,7 +342,9 @@ def _parse_results(outdir):
                                     "service": _get(r, "SERVICE_NAME", "service_name", "SERVICE"),
                                     "check": _get(r, "CHECK_TITLE", "check_title", "CHECK_ID"),
                                     "region": _get(r, "REGION", "region", "LOCATION"),
-                                    "resource": _get(r, "RESOURCE_UID", "resource_uid", "RESOURCE_ID"),
+                                    "resource": _get(
+                                        r, "RESOURCE_UID", "resource_uid", "RESOURCE_ID"
+                                    ),
                                     "detail": _get(r, "STATUS_EXTENDED", "status_extended")[:400],
                                     "risk": _get(r, "RISK", "risk")[:400],
                                     "remediation": _get(
@@ -366,7 +382,9 @@ def _polaris_checks(item):
     pod = item.get("PodResult") or {}
     yield item.get("Results") or {}, ""
     yield pod.get("Results") or {}, ""
-    yield from ((c.get("Results") or {}, c.get("Name", "")) for c in pod.get("ContainerResults") or [])
+    yield from (
+        (c.get("Results") or {}, c.get("Name", "")) for c in pod.get("ContainerResults") or []
+    )
 
 
 def _polaris_finding(item, container, check):
@@ -398,7 +416,9 @@ def _parse_polaris(outdir):
         for check in checks.values()
     ]
     passc = sum(1 for *_, check in checked if check.get("Success"))
-    failed = [c for c in checked if not c[2].get("Success") and c[2].get("Severity") in _POLARIS_SEVERITY]
+    failed = [
+        c for c in checked if not c[2].get("Success") and c[2].get("Severity") in _POLARIS_SEVERITY
+    ]
     severity = _empty_severity()
     findings = [_polaris_finding(*c) for c in failed]
     for finding in findings:
@@ -415,7 +435,12 @@ def _fit_summary(severity, fail_total, findings, limit=2_000_000):
     """
     kept = list(findings)
     while True:
-        payload = {"severity": severity, "shown": len(kept), "total_fail": fail_total, "findings": kept}
+        payload = {
+            "severity": severity,
+            "shown": len(kept),
+            "total_fail": fail_total,
+            "findings": kept,
+        }
         text = json.dumps(payload)
         if len(text) <= limit or not kept:
             return text
@@ -424,8 +449,8 @@ def _fit_summary(severity, fail_total, findings, limit=2_000_000):
 
 
 # ---------------------------------------------------------------------------
-# Static IaC scanning (Checkov / Trivy) of a stack's terraform source. Unlike
-# Prowler (live cloud account), these clone the stack's git repo and analyse the
+# Static IaC scanning of a stack's terraform source. Unlike
+# An account scan (live), these clone the stack's git repo and analyse the
 # .tf files — no cloud credentials needed. Results land in the same scan_results
 # shape (severity breakdown + findings) so the existing UI renders them as-is.
 # ---------------------------------------------------------------------------
@@ -437,13 +462,17 @@ _SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "informational": 
 def _stack_source(workspace_id, stack_id):
     """(git_repo, branch, project_path) for a stack of the job's workspace."""
     with _tenant(workspace_id) as conn:
-        row = conn.execute(
-            text(
-                "SELECT git_repo, branch, project_path FROM stacks"
-                " WHERE id = :id AND workspace_id = :ws"
-            ),
-            {"id": stack_id, "ws": str(workspace_id)},
-        ).mappings().first()
+        row = (
+            conn.execute(
+                text(
+                    "SELECT git_repo, branch, project_path FROM stacks"
+                    " WHERE id = :id AND workspace_id = :ws"
+                ),
+                {"id": stack_id, "ws": str(workspace_id)},
+            )
+            .mappings()
+            .first()
+        )
     if not row or not row["git_repo"]:
         raise RuntimeError("Stack not found or has no git repo")
     return row["git_repo"], (row["branch"] or "main"), (row["project_path"] or "")
@@ -464,16 +493,26 @@ def _resolve_git_token(git_repo: str, workspace_id) -> str:
     defaults = {"github": "github.com", "gitlab": "gitlab.com"}
     try:
         with _tenant(workspace_id) as conn:
-            rows = conn.execute(
-                text("SELECT provider, base_url, token FROM integrations "
-                     "WHERE provider IN ('gitlab','github') AND workspace_id = :ws"),
-                {"ws": str(workspace_id)},
-            ).mappings().all()
+            rows = (
+                conn.execute(
+                    text(
+                        "SELECT provider, base_url, token FROM integrations "
+                        "WHERE provider IN ('gitlab','github') AND workspace_id = :ws"
+                    ),
+                    {"ws": str(workspace_id)},
+                )
+                .mappings()
+                .all()
+            )
     except Exception as err:
         log.warning("[iac-scan] could not read integrations for token: %s", err)
         return ""
     for r in rows:
-        ihost = (urllib.parse.urlparse(r["base_url"]).hostname or "").lower().rstrip(".") if r["base_url"] else ""
+        ihost = (
+            (urllib.parse.urlparse(r["base_url"]).hostname or "").lower().rstrip(".")
+            if r["base_url"]
+            else ""
+        )
         if not ihost:
             ihost = defaults.get(r["provider"], "")
         if ihost and ihost == host:
@@ -525,8 +564,10 @@ def _clone(git_repo, branch, workdir, workspace_id):
     if not _BRANCH_RE.match(branch):
         raise RuntimeError("Invalid branch name")
     token = _resolve_git_token(git_repo, workspace_id)
-    host = (urllib.parse.urlparse(git_repo).hostname or "")
-    log.info("[iac-scan] cloning %s (branch=%s) auth=%s", host, branch, "token" if token else "anonymous")
+    host = urllib.parse.urlparse(git_repo).hostname or ""
+    log.info(
+        "[iac-scan] cloning %s (branch=%s) auth=%s", host, branch, "token" if token else "anonymous"
+    )
     clone_url = _authed_url(git_repo, token)
     # GIT_TERMINAL_PROMPT=0: never block on an interactive username/password
     # prompt for a private repo — fail fast with a clear message instead.
@@ -560,8 +601,8 @@ def _finalize(severity, findings, passc):
     return passc, failc, _fit_summary(severity, failc, findings)
 
 
-def _run_checkov(scan_dir):
-    """Run Checkov against terraform in scan_dir; parse JSON into our shape."""
+def _run_default_iac(scan_dir):
+    """Run the default scanner against terraform in scan_dir; parse JSON into our shape."""
     proc = subprocess.run(
         ["checkov", "-d", scan_dir, "-o", "json", "--compact", "--quiet"],
         capture_output=True,
@@ -572,7 +613,7 @@ def _run_checkov(scan_dir):
     if not out:
         raise RuntimeError((proc.stderr or "checkov produced no output")[-400:])
     data = json.loads(out)
-    # Checkov emits a single object, or a list (one per framework). Normalize.
+    # It emits a single object, or a list (one per framework). Normalize.
     blocks = data if isinstance(data, list) else [data]
     severity, findings, passc = _empty_severity(), [], 0
     for block in blocks:
@@ -603,12 +644,12 @@ def _run_checkov(scan_dir):
     return _finalize(severity, findings, passc)
 
 
-def _run_trivy(scan_dir):
-    """Run Trivy config (IaC misconfig) against scan_dir; parse JSON into shape."""
+def _run_alternative_iac(scan_dir):
+    """Run the alternative scanner against scan_dir; parse JSON into shape."""
     if not shutil.which("trivy"):
         raise RuntimeError(
-            "Trivy is not installed in this image. Use the Checkov scanner, or provide a "
-            "trivy binary (operators can install it via the Aqua apt repo with their CA)."
+            "This scanner is not installed in this image: use the default one, or "
+            "install it in a derived image."
         )
     proc = subprocess.run(
         ["trivy", "config", "--quiet", "-f", "json", scan_dir],
@@ -649,7 +690,7 @@ def _run_trivy(scan_dir):
     return _finalize(severity, findings, passc)
 
 
-_IAC_RUNNERS = {"checkov": _run_checkov, "trivy": _run_trivy}
+_IAC_RUNNERS = {"checkov": _run_default_iac, "trivy": _run_alternative_iac}
 
 
 @celery_app.task(name="iac scan")
@@ -665,7 +706,9 @@ def iac_scan(payload):
             ws,
             scan_id,
             status="FAILED",
-            summary=json.dumps({"severity": {}, "findings": [], "error": f"Unknown scanner {scanner}"}),
+            summary=json.dumps(
+                {"severity": {}, "findings": [], "error": f"Unknown scanner {scanner}"}
+            ),
         )
         return {"scan_id": scan_id, "status": "FAILED", "error": "unknown scanner"}
     workdir = tempfile.mkdtemp(prefix="iac-")
@@ -689,13 +732,13 @@ def iac_scan(payload):
 
 
 # ---------------------------------------------------------------------------
-# Governance/cost policies (engine binary: `custodian`). The API compiles a
+# Governance/cost policies . The API compiles a
 # policy document (filters, + destructive actions only in enforce mode) and
 # enqueues it here. detect mode = `custodian run --dryrun` (read-only: matches
 # resources but never acts). Results land in policy_runs (matched/acted counts +
 # a JSON sample of the matched resources).
 # ---------------------------------------------------------------------------
-CUSTODIAN_TIMEOUT = int(os.getenv("SLD_CUSTODIAN_TIMEOUT", "900"))
+POLICY_TIMEOUT = int(os.getenv("SLD_POLICY_TIMEOUT", "900"))
 
 
 def _update_run(workspace_id, run_id, **fields):
@@ -751,7 +794,7 @@ def _resource_row(raw):
     return row | {"tags": _tags(raw)}
 
 
-def _custodian_summary(outdir, policy_name):
+def _policy_summary(outdir, policy_name):
     """Read the policy engine's per-policy output: resources.json (what matched) + the count
     of resources an action ran against (enforce mode). Returns a compact,
     size-bounded JSON summary plus matched/acted counts."""
@@ -786,7 +829,7 @@ def _required(env, names, provider):
     return env
 
 
-def _custodian_aws(ws, account_id, _workdir, region):
+def _policy_env_aws(ws, account_id, _workdir, region):
     env, _args = _aws_env(ws, account_id, None)
     _required(env, ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"), "AWS")
     env["AWS_EC2_METADATA_DISABLED"] = "true"  # never the host's instance role
@@ -795,7 +838,7 @@ def _custodian_aws(ws, account_id, _workdir, region):
     return env, ["--region", env.get("AWS_DEFAULT_REGION", "us-east-1")]
 
 
-def _custodian_gcp(ws, account_id, workdir, _region):
+def _policy_env_gcp(ws, account_id, workdir, _region):
     """The project comes from the service-account key itself."""
     env, _args = _gcp_env(ws, account_id, workdir)
     with open(env["GOOGLE_APPLICATION_CREDENTIALS"]) as fh:
@@ -805,7 +848,7 @@ def _custodian_gcp(ws, account_id, workdir, _region):
     return env | {"GOOGLE_CLOUD_PROJECT": project}, []
 
 
-def _custodian_azure(ws, account_id, _workdir, _region):
+def _policy_env_azure(ws, account_id, _workdir, _region):
     """Service principal from the environment; the subscription from the account."""
     _, settings, _ = _account(ws, "azure", account_id)
     env, _args = _azure_env(ws, account_id, None)
@@ -824,11 +867,11 @@ def _policy_env(workdir, env):
 
 
 # The policy engine's credentials per provider; --region exists only for AWS.
-_CUSTODIAN_ENV = {"aws": _custodian_aws, "gcp": _custodian_gcp, "azure": _custodian_azure}
+_PROVIDER_ENV = {"aws": _policy_env_aws, "gcp": _policy_env_gcp, "azure": _policy_env_azure}
 
 
-@celery_app.task(name="custodian run")
-def custodian_run(payload):
+@celery_app.task(name="policy run")
+def policy_run(payload):
     ws = job_workspace(payload)
     run_id = payload["run_id"]
     account_id = payload["account_id"]
@@ -840,9 +883,9 @@ def custodian_run(payload):
     _update_run(ws, run_id, status="RUNNING")
     workdir = tempfile.mkdtemp(prefix="policy-")
     try:
-        if provider not in _CUSTODIAN_ENV:
+        if provider not in _PROVIDER_ENV:
             raise RuntimeError(f"Unsupported provider {provider}")
-        env, region_args = _CUSTODIAN_ENV[provider](ws, account_id, workdir, region)
+        env, region_args = _PROVIDER_ENV[provider](ws, account_id, workdir, region)
         policy_file = os.path.join(workdir, "policy.json")
         with open(policy_file, "w") as fh:
             json.dump(policy_doc, fh)
@@ -858,32 +901,46 @@ def custodian_run(payload):
             env=_policy_env(workdir, env),
             capture_output=True,
             text=True,
-            timeout=CUSTODIAN_TIMEOUT,
+            timeout=POLICY_TIMEOUT,
         )
-        matched, acted, summary = _custodian_summary(outdir, policy_name)
-        # custodian exits 0 on success, even with 0 matches. Any other exit is a failure
+        matched, acted, summary = _policy_summary(outdir, policy_name)
+        # The engine exits 0 on success, even with 0 matches. Any other exit is a failure
         # (a denied permission, a bad policy...), even when it left an output dir behind:
         # reporting it as "0 found" would hide a check that never ran.
         if proc.returncode == 0:
             _update_run(
                 ws,
-                run_id, status="SUCCESS", matched_count=matched, acted_count=acted, summary=summary
+                run_id,
+                status="SUCCESS",
+                matched_count=matched,
+                acted_count=acted,
+                summary=summary,
             )
             return {"run_id": run_id, "status": "SUCCESS", "matched": matched, "acted": acted}
         _update_run(
-            ws, run_id,
+            ws,
+            run_id,
             status="FAILED",
             matched_count=matched,
             acted_count=acted,  # an enforce run may have acted before it failed
-            summary=json.dumps({"matched": matched, "acted": acted, "resources": [],
-                                "error": ((proc.stderr or proc.stdout or "")[-800:]).strip()}),
+            summary=json.dumps(
+                {
+                    "matched": matched,
+                    "acted": acted,
+                    "resources": [],
+                    "error": ((proc.stderr or proc.stdout or "")[-800:]).strip(),
+                }
+            ),
         )
         return {"run_id": run_id, "status": "FAILED"}
     except Exception as err:
         _update_run(
-            ws, run_id,
+            ws,
+            run_id,
             status="FAILED",
-            summary=json.dumps({"matched": 0, "acted": 0, "resources": [], "error": str(err)[:800]}),
+            summary=json.dumps(
+                {"matched": 0, "acted": 0, "resources": [], "error": str(err)[:800]}
+            ),
         )
         return {"run_id": run_id, "status": "FAILED", "error": str(err)}
     finally:
@@ -909,13 +966,23 @@ def cloud_inventory(payload):
     workdir = tempfile.mkdtemp(prefix="inventory-")
     try:
         policy = _inventory_policy(provider, resource)
-        if provider not in _CUSTODIAN_ENV:
+        if provider not in _PROVIDER_ENV:
             raise RuntimeError(f"Unsupported provider {provider}")
-        env, region_args = _CUSTODIAN_ENV[provider](ws, payload["account_id"], workdir, None)
+        env, region_args = _PROVIDER_ENV[provider](ws, payload["account_id"], workdir, None)
         path, outdir = os.path.join(workdir, "policy.json"), os.path.join(workdir, "out")
         with open(path, "w") as fh:
             json.dump(policy, fh)
-        cmd = ["custodian", "run", "--dryrun", "--cache-period", "0", "-s", outdir, *region_args, path]
+        cmd = [
+            "custodian",
+            "run",
+            "--dryrun",
+            "--cache-period",
+            "0",
+            "-s",
+            outdir,
+            *region_args,
+            path,
+        ]
         proc = subprocess.run(cmd, env=_policy_env(workdir, env), capture_output=True, text=True,
                               timeout=INVENTORY_TIMEOUT)  # fmt: skip
         if proc.returncode != 0:  # a denied permission is an error, never an empty list
@@ -935,8 +1002,8 @@ _SCANNERS = {p: (_build, _parse_results) for p in _CLOUD_SCANNED} | {
 }
 
 
-@celery_app.task(name="prowler scan")
-def prowler_scan(payload):
+@celery_app.task(name="account scan")
+def account_scan(payload):
     ws = job_workspace(payload)
     scan_id = payload["scan_id"]
     provider = payload["provider"]
@@ -945,7 +1012,7 @@ def prowler_scan(payload):
     try:
         if provider not in _SCAN_ENV:
             raise RuntimeError(f"Unsupported provider {provider}")
-        outdir = tempfile.mkdtemp(prefix="prowler-")
+        outdir = tempfile.mkdtemp(prefix="scan-")
         secrets_dir = tempfile.mkdtemp(prefix="scan-auth-")
         try:
             env, extra = _SCAN_ENV[provider](ws, account_id, secrets_dir)

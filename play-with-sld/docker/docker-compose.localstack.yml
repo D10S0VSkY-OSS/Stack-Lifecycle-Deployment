@@ -35,7 +35,7 @@ services:
       SLD_GIT_TRUSTED_HOSTS: git-examples
 
   # The IaC scans clone the same examples, with the same rule.
-  sld-prowler-worker:
+  sld-scanner:
     environment:
       SLD_GIT_TRUSTED_HOSTS: git-examples
 

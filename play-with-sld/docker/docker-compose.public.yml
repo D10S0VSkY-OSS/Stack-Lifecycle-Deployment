@@ -47,7 +47,7 @@ services:
       # team; before sharing the host, move to SLD_JOB_RUNNER=container behind a
       # docker socket proxy and set SLD_SAAS_MODE=true.
       SLD_JOB_RUNNER: inline
-  sld-prowler-worker:
+  sld-scanner:
     restart: unless-stopped
     environment:
       <<: *broker

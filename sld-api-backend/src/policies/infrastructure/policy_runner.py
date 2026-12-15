@@ -8,10 +8,10 @@ from sqlalchemy.orm import Session
 from src.policies.infrastructure import repositories as crud
 from src.policies.infrastructure.account_binding import check_bound
 from src.policies.infrastructure.models import Policy, PolicyRun
-from src.shared.helpers.push_task import async_custodian_run
+from src.shared.helpers.push_task import async_policy_run
 
 
-class CustodianRunner:
+class PolicyRunner:
     def __init__(self, db: Session) -> None:
         self._db = db
 
@@ -27,7 +27,7 @@ class CustodianRunner:
         return crud.create_run(self._db, policy_id=policy.id, mode=policy.mode, username=username)
 
     def send(self, policy: Policy, run: PolicyRun, compiled: dict) -> None:
-        async_custodian_run(
+        async_policy_run(
             run_id=run.id,
             account_id=policy.account_id,
             region=policy.region or "",

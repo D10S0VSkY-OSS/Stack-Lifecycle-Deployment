@@ -1,0 +1,22 @@
+[
+  "ruff:S105:worker.py:3f187608b67e",
+  "ruff:S110:worker.py:bb669cb94482",
+  "ruff:S112:worker.py:bb669cb94482",
+  "ruff:S603:worker.py:6f83cb40c9a3",
+  "ruff:S603:worker.py:6f83cb40c9a3",
+  "ruff:S603:worker.py:6f83cb40c9a3",
+  "ruff:S603:worker.py:6f83cb40c9a3",
+  "ruff:S603:worker.py:6fa982aaf462",
+  "ruff:S603:worker.py:a14e94cfcedb",
+  "ruff:S603:worker.py:a14e94cfcedb",
+  "ruff:S603:worker.py:bea6182e4c0f",
+  "ruff:S603:worker.py:bea6182e4c0f",
+  "ruff:S607:worker.py:6378199187e2",
+  "ruff:S607:worker.py:9dc457be9b0f",
+  "ruff:S607:worker.py:a14e94cfcedb",
+  "ruff:S607:worker.py:a14e94cfcedb",
+  "ruff:S608:worker.py:cac5d2a93bfd",
+  "semgrep:avoid-sqlalchemy-text:worker.py:cac5d2a93bfd",
+  "semgrep:python-logger-credential-disclosure:worker.py:891a0b0af330",
+  "semgrep:python-logger-credential-disclosure:worker.py:f1bc56b527ab"
+]

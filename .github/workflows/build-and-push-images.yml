@@ -21,7 +21,7 @@ jobs:
           - {image: sld-worker, context: ./sld-worker}
           - {image: sld-remote-state, context: ./sld-remote-state}
           - {image: sld-mcp, context: ./sld-mcp}
-          - {image: sld-prowler-worker, context: ./sld-prowler-worker}
+          - {image: sld-scanner, context: ./sld-scanner}
     steps:
       - uses: actions/checkout@v4
       - name: Version from the release tag (v4.0.0 -> 4.0.0)

@@ -1,0 +1,11 @@
+# gitleaks' own rules; only test data is let through.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Made-up values in tests and lock files"
+paths = [
+  '''(^|/)(test_unit|tests)/''',
+  '''\.test\.tsx?$''',
+  '''\.kibo-[a-z]+-baseline\.json$''',
+]

@@ -90,8 +90,8 @@ locals {
 
   extra = {
     scanner = {
-      image   = "sld-prowler-worker", port = null, cpu = 2, memory = 4
-      command = ["celery", "-A", "worker.celery_app", "worker", "-Q", "prowler", "-l", "info", "--concurrency", "1"]
+      image   = "sld-scanner", port = null, cpu = 2, memory = 4
+      command = ["celery", "-A", "worker.celery_app", "worker", "-Q", "scans", "-l", "info", "--concurrency", "1"]
       env     = merge(local.database, local.broker, { BACKEND_SERVER = var.redis_host })
       secrets = { DB_PASS = "pg-password", SLD_SECRET_VAULT = "secret-vault" }
     }

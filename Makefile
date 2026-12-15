@@ -99,3 +99,47 @@ run-remote-state: ## Run remote-state natively with --reload (port 8080)
 .PHONY: run-schedule
 run-schedule: ## Run the schedule dispatcher (Celery beat + its worker) natively
 	cd sld-api-backend && $(UV) run --env-file .env celery -A src.scheduler.infrastructure.beat worker -B -Q sld-schedules -c 1
+
+# ---------------------------------------------------------------------------
+# Quality gates: the same on your machine and on GitHub
+# ---------------------------------------------------------------------------
+RUFF    := ruff@0.15.16
+KIBO    := uvx -q --from "git+https://github.com/D10S0VSkY-OSS/kibo_fwk@de49854207e2117c2dcd42cc9117c9f473fe7a3a" \
+	--with ruff==0.15.16 --with import-linter==2.15
+PYTHONS := sld-api-backend sld-worker sld-remote-state sld-mcp sld-scanner
+
+# A pre-push hook exports GIT_DIR: without this, the tests would write to this repository.
+unexport GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR
+
+.PHONY: ci
+ci: ci-secrets ci-quality ci-deploy ci-web ci-test ## Everything GitHub checks, before you push
+
+.PHONY: ci-secrets
+ci-secrets: ## No secret in the files of this commit (gitleaks)
+	@t=$$(mktemp -d) && git archive HEAD | tar x -C $$t && \
+	docker run --rm -v $$t:/repo:ro ghcr.io/gitleaks/gitleaks:v8.30.1 dir /repo --no-banner --redact -c /repo/.gitleaks.toml; \
+	code=$$?; rm -rf $$t; exit $$code
+
+.PHONY: ci-quality
+ci-quality: ## Lint, format, size, complexity, copies, layers and security (kibo)
+	@for s in $(PYTHONS); do echo ">> $$s"; (cd $$s && uvx $(RUFF) check . && uvx $(RUFF) format --check . && \
+		$(KIBO) kibo limits && $(KIBO) kibo complexity && $(KIBO) kibo duplication && $(KIBO) kibo security) || exit 1; done
+	@cd sld-worker && $(KIBO) lint-imports --no-cache
+	@cd sld-api-backend && $(UV) run --extra dev pytest -q test_unit/test_architecture.py
+
+.PHONY: ci-deploy
+ci-deploy: ## Helm chart, both editions, and the Terraform modules
+	@for e in values values-pro; do docker run --rm -v "$(CURDIR)/deploy/helm:/apps:ro" alpine/helm:3.16.4 \
+		lint cloudstack -f cloudstack/$$e.yaml --set secrets.existingSecret=x || exit 1; done
+	@docker run --rm -v "$(CURDIR)/deploy/terraform:/w:ro" -w /w hashicorp/terraform:1.13 fmt -check -recursive
+
+.PHONY: ci-web
+ci-web: ## Types and tests of the portal
+	@cd web && { [ -d node_modules ] || bun install --no-save; } && bunx tsc --noEmit && bun run test
+
+.PHONY: ci-test
+ci-test: ## Unit tests of every service
+	@cd sld-mcp && $(UV) run --group dev pytest -q
+	@cd sld-remote-state && $(UV) run --extra dev pytest -q
+	@cd sld-worker && $(UV) run --extra dev pytest -q
+	@cd sld-api-backend && $(UV) run --extra dev --with pytest-xdist pytest -q -n auto

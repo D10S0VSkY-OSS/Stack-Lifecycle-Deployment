@@ -93,6 +93,7 @@ gitignored — they are environment-specific and must not be committed.
 ## Quality gate
 
 ```bash
+make ci            # everything GitHub checks: secrets, quality, layers, security, tests
 make lint          # ruff check (every service)
 make format        # ruff format (every service)
 make test          # unit tests (api-backend)

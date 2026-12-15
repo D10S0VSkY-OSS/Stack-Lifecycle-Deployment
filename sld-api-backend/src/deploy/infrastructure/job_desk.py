@@ -120,7 +120,7 @@ class SqlJobDesk:
 
     def scan(self, stack, squad: str, environment: str, username: str) -> None:
         """Enqueue a static IaC security scan of the stack (best-effort). The scan
-        engine (Checkov) is an implementation detail — not surfaced to users."""
+        engine is an implementation detail — not surfaced to users."""
         if not settings.SCAN_WORKER:
             return
         try:

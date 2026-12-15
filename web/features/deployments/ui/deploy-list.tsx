@@ -23,7 +23,7 @@ interface ScanRow {
   scanner: string;
 }
 
-/** Latest Prowler scan per (squad, environment), for the security column. */
+/** Latest account scan per (squad, environment), for the security column. */
 function useSecurity() {
   const ws = useWorkspaces().current?.slug ?? "";
   const { data: scans } = useQuery({
@@ -34,7 +34,7 @@ function useSecurity() {
   });
   return (d: Deployment) =>
     scans?.find(
-      (s) => s.scanner === "prowler" && s.squad === d.squad && s.environment === d.environment,
+      (s) => s.scanner === "cloud" && s.squad === d.squad && s.environment === d.environment,
     );
 }
 

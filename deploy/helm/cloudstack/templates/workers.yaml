@@ -53,7 +53,7 @@ spec:
       {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
       containers:
         - name: scanner
-          image: {{ include "cs.image" (dict "root" . "name" "prowler-worker") }}
+          image: {{ include "cs.image" (dict "root" . "name" "scanner") }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
             {{- include "cs.env.database" . | nindent 12 }}

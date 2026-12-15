@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 """Builds the eyeless Kiboop bodies (public/kiboops/<name>-body.webp) from the OpenDots PNGs.
 
 The eyes are drawn live on top (features/assistant/ui/kiboop.tsx) so they can look, blink

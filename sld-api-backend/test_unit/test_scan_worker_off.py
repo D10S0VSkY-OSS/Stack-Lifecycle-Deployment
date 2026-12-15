@@ -10,7 +10,7 @@ import pytest
 from config.api import settings
 from src.cloud_inventory.infrastructure.inventory_queue import CeleryInventoryQueue
 from src.policies.application.run import run_policy_now
-from src.policies.infrastructure.custodian_runner import CustodianRunner
+from src.policies.infrastructure.policy_runner import PolicyRunner
 from src.scans.application import run
 from src.scans.infrastructure.models import ScanResult
 from src.scans.infrastructure.scan_desk import WorkerScanDesk
@@ -26,7 +26,7 @@ ACCOUNT = SimpleNamespace(id=1, squad="s", environment="dev")
         lambda db: run.start_iac_scan(WorkerScanDesk(db), STACK, "checkov", "ana"),
         lambda db: run.start_account_scan(WorkerScanDesk(db), "aws", ACCOUNT, "ana"),
         lambda db: run.run_account_scan_now(WorkerScanDesk(db), 1, "ana"),
-        lambda db: run_policy_now(CustodianRunner(db), 1, "ana"),
+        lambda db: run_policy_now(PolicyRunner(db), 1, "ana"),
         lambda db: CeleryInventoryQueue().listing({}),
     ],
 )

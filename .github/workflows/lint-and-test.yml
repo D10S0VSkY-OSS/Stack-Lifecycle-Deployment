@@ -1,3 +1,4 @@
+# The same targets as `make ci`, one job each.
 name: Lint and Test
 
 on:
@@ -10,69 +11,26 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: ruff (${{ matrix.service }})
+  ci:
+    name: ${{ matrix.target }}
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
-        service:
-          - sld-api-backend
-          - sld-worker
-          - sld-remote-state
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-      - name: ruff check
-        working-directory: ${{ matrix.service }}
-        run: uvx ruff@0.15.16 check .
-      - name: ruff format --check
-        working-directory: ${{ matrix.service }}
-        run: uvx ruff@0.15.16 format --check .
-
-  test:
-    name: pytest (sld-api-backend)
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          python-version: "3.14"
-      - name: Sync dependencies
-        working-directory: sld-api-backend
-        run: uv sync --extra dev
-      - name: Run tests
-        working-directory: sld-api-backend
-        run: uv run pytest
-
-  test-remote-state:
-    name: pytest (sld-remote-state)
-    runs-on: ubuntu-22.04
+        target: [ci-secrets, ci-quality, ci-deploy, ci-web, ci-test]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-        with:
-          python-version: "3.12"
-      - name: Run tests
-        working-directory: sld-remote-state
-        run: uv run --extra dev pytest
+      - uses: oven-sh/setup-bun@v2
+      - run: make ${{ matrix.target }}
 
-  deploy-files:
-    name: Helm chart and Terraform
+  terraform:
+    name: terraform validate
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Helm chart, both editions
-        run: |
-          for edition in values values-pro; do
-            helm lint deploy/helm/cloudstack -f deploy/helm/cloudstack/$edition.yaml --set secrets.existingSecret=x
-          done
       - uses: hashicorp/setup-terraform@v3
-      - name: Terraform
-        run: |
-          terraform fmt -check -recursive deploy/terraform
+      - run: |
           for cloud in gcp aws azure; do
             terraform -chdir=deploy/terraform/$cloud init -backend=false -input=false
             terraform -chdir=deploy/terraform/$cloud validate

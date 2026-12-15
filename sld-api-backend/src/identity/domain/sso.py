@@ -18,7 +18,7 @@ def canonical_username(email: str) -> str:
     a local account (existing SSO users keep theirs: same derivation as before)."""
     email = (email or "").strip().lower()
     local = re.sub(r"[^a-z0-9_.-]", "_", email.split("@")[0])[:24]
-    digest = hashlib.sha1(email.encode()).hexdigest()[:8]
+    digest = hashlib.sha1(email.encode(), usedforsecurity=False).hexdigest()[:8]
     return f"{SSO_USERNAME_PREFIX}{local}_{digest}"
 
 

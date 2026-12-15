@@ -10,7 +10,7 @@ describe("runTotals", () => {
     const scans = [
       { id: 1, scanner: "checkov", target: "aws_a", fail_count: 9 },
       { id: 3, scanner: "checkov", target: "aws_a", fail_count: 2 },
-      { id: 4, scanner: "prowler", target: "aws_b", fail_count: 50 },
+      { id: 4, scanner: "cloud", target: "aws_b", fail_count: 50 },
       { id: 5, scanner: "trivy", target: "other", fail_count: 7 },
     ];
     expect(runTotals(deploys, scans)).toEqual({ cost: 1, currency: "EUR", issues: 2 });
