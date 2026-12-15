@@ -216,5 +216,7 @@
   "install_h": "Minuten auf dem Laptop. Dieselben Images in Produktion.",
   "one": "Eine Maschine",
   "chart": "Helm-Chart",
-  "docs_h": "Lies den Teil, den du brauchst."
+  "docs_h": "Lies den Teil, den du brauchst.",
+  "formerly": "Früher Stack Lifecycle Deployment (SLD).",
+  "formerly_link": "Mehr zum neuen Namen"
 }

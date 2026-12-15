@@ -216,5 +216,7 @@
   "install_h": "Minutos en un portátil. Las mismas imágenes en producción.",
   "one": "Una máquina",
   "chart": "Chart de Helm",
-  "docs_h": "Lee la parte que necesitas."
+  "docs_h": "Lee la parte que necesitas.",
+  "formerly": "Antes, Stack Lifecycle Deployment (SLD).",
+  "formerly_link": "Sobre el cambio de nombre"
 }

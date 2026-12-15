@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">Cloud Stack</h1>
 <p align="center">
-  <strong>Stack Lifecycle Deployment (SLD).</strong> Deploy, govern, secure and pay for your<br>
+  Deploy, govern, secure and pay for your<br>
   infrastructure from one portal that runs on your own machines.
 </p>
 <p align="center">
@@ -17,6 +17,8 @@
   <a href="https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/releases"><img src="https://img.shields.io/github/v/release/D10S0VSkY-OSS/Stack-Lifecycle-Deployment?color=black" alt="Latest release"></a>
   <a href="https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/stargazers"><img src="https://img.shields.io/github/stars/D10S0VSkY-OSS/Stack-Lifecycle-Deployment?color=black" alt="Stars"></a>
 </p>
+
+> **Stack Lifecycle Deployment (SLD) is now Cloud Stack.** It is the same project with a new name. The repository keeps its address so that existing links and references still work, and the images and settings keep the `sld-` and `SLD_` prefixes.
 
 ![The deployments list, with the state of each one](docs/assets/img/deploys.jpg)
 

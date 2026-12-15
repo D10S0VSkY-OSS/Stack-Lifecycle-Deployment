@@ -216,5 +216,7 @@
   "install_h": "Minutes on a laptop. The same images in production.",
   "one": "One machine",
   "chart": "Helm chart",
-  "docs_h": "Read the part you need."
+  "docs_h": "Read the part you need.",
+  "formerly": "Formerly Stack Lifecycle Deployment (SLD).",
+  "formerly_link": "Why the name changed"
 }

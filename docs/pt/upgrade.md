@@ -2,6 +2,12 @@
 
 A versão 4 é uma plataforma nova com a mesma ideia. Leia isto antes de mexer em uma instalação em uso.
 
+## Stack Lifecycle Deployment agora é Cloud Stack
+
+O projeto se chamava Stack Lifecycle Deployment, ou SLD, até a versão 3. A partir da versão 4, ele se chama **Cloud Stack**. É o mesmo projeto, do mesmo autor.
+
+O repositório mantém o endereço `Stack-Lifecycle-Deployment` para que os links e as referências que outros sites e projetos já têm continuem funcionando. As imagens e as configurações também mantêm os prefixos `sld-` e `SLD_`. O que mudou na versão 4 está na lista a seguir.
+
 ## O que saiu
 
 | Na 3.x | Na 4.0 |
