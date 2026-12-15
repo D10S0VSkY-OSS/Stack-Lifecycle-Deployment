@@ -9,9 +9,9 @@ Both editions are the same open source code and the same images. Light runs fewe
 | Budgets and cost estimates | Yes | Yes |
 | Assistant, API and MCP | Yes | Yes |
 | Kubernetes clusters | Yes | Yes |
-| Cloud account posture scans (Prowler) | No | Yes |
-| IaC scans (Checkov, Trivy) | No | Yes |
-| Scheduled governance policies (Cloud Custodian) | No | Yes |
+| Cloud account posture scans | No | Yes |
+| IaC scans | No | Yes |
+| Scheduled governance policies | No | Yes |
 | OPA policies that can stop a deployment | No | Yes |
 | Queue | Redis | RabbitMQ (Redis in the managed clouds) |
 | Services | 8 | 11 |
@@ -31,7 +31,7 @@ A plan or an apply needs more memory while it runs: allow 4 GB for light and 8 G
 | mcp | `sld-mcp` | Yes | Yes | Read-only tools for the assistant and your own agents. |
 | postgres | `postgres` | Yes | Yes | The database. |
 | redis | `redis` | Yes | Yes | Locks, live logs and, in light, the queue. |
-| scanner | `sld-prowler-worker` | No | Yes | Scans and governance policies. |
+| scanner | `sld-scanner` | No | Yes | Scans and governance policies. |
 | opa | `openpolicyagent/opa` | No | Yes | Evaluates your policies. |
 | rabbitmq | `rabbitmq` | No | Yes | The queue, kept on disk. |
 

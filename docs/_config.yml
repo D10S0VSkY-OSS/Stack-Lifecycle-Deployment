@@ -1,14 +1,17 @@
 # GitHub Pages builds this folder (Settings > Pages > Deploy from a branch > /docs).
-# Every .md is a page; the menu is _data/nav.yml. Preview: see DEVELOP.md.
+# Every .md is a page; English lives at the root; es, fr, de and pt in their folders, with
+# the same file names. Menu and shared texts: _data/<lang>.json. Preview: see DEVELOP.md.
 title: Cloud Stack
-description: Deploy, govern, secure and pay for your infrastructure from one self-hosted portal.
 url: https://docs.cloudstack.kiboup.com
 baseurl: ""
 repository: D10S0VSkY-OSS/Stack-Lifecycle-Deployment
-lang: en
+languages: [en, es, fr, de, pt]
 exclude: [assistant-contract.md]
 defaults:
-  - scope: {path: ""}
-    values: {layout: doc}
+  - {scope: {path: ""}, values: {layout: doc, lang: en, prefix: "/"}}
+  - {scope: {path: es}, values: {lang: es, prefix: /es/}}
+  - {scope: {path: fr}, values: {lang: fr, prefix: /fr/}}
+  - {scope: {path: de}, values: {lang: de, prefix: /de/}}
+  - {scope: {path: pt}, values: {lang: pt, prefix: /pt/}}
 kramdown:
   toc_levels: 2..2

@@ -1,10 +1,17 @@
-<a class="skip" href="#main">Skip to content</a>
+{% assign t = site.data[page.lang] %}{% assign file = page.url | remove_first: page.prefix | remove: "index.html" %}
+<a class="skip" href="#main">{{ t.skip }}</a>
 <header class="header">
-  <a class="brand" href="{{ '/' | relative_url }}">{% include mark.html %}<strong>Cloud Stack</strong></a>
-  <nav aria-label="Main">
-    <a href="{{ '/editions.html' | relative_url }}">Editions</a>
-    <a href="{{ '/install-compose.html' | relative_url }}">Install</a>
-    <a href="{{ '/architecture.html' | relative_url }}">Architecture</a>
+  <a class="brand" href="{{ page.prefix }}">{% include mark.html %}<strong>Cloud Stack</strong></a>
+  <nav aria-label="{{ t.main }}">
+    <a class="wide" href="{{ page.prefix }}editions.html">{{ t.editions }}</a>
+    <a class="wide" href="{{ page.prefix }}install-compose.html">{{ t.install }}</a>
+    <a class="wide" href="{{ page.prefix }}architecture.html">{{ t.architecture }}</a>
     <a href="https://github.com/{{ site.repository }}">GitHub</a>
+    <details class="langs">
+      <summary aria-label="{{ t.language }}: {{ t.name }}">{{ page.lang }}</summary>
+      <ul>{% for code in site.languages %}{% if code == "en" %}{% assign base = "/" %}{% else %}{% assign base = "/" | append: code | append: "/" %}{% endif %}
+        <li><a lang="{{ code }}" hreflang="{{ code }}" href="{{ base }}{{ file }}"{% if code == page.lang %} aria-current="true"{% endif %}>{{ site.data[code].name }}</a></li>{% endfor %}
+      </ul>
+    </details>
   </nav>
 </header>

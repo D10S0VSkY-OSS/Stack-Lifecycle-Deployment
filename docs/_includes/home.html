@@ -1,0 +1,60 @@
+{% assign t = site.data[page.lang] %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="kicker">{{ t.kicker }}</p>
+    <h1 id="hero-title">{{ t.h1 }}</h1>
+    <p class="lead">{{ t.lead }}</p>
+    <p class="ctas"><a class="solid" href="#install">{{ t.install_it }}</a><a class="line" href="{{ page.prefix }}first-steps.html">{{ t.first }}</a></p>
+  </div>
+  <form class="stack" aria-label="{{ t.runs }}">
+    <fieldset>
+      <legend class="sr">{{ t.edition }}</legend>
+      <label><input type="radio" name="edition" value="light" checked><span>Light · 8</span></label>
+      <label><input type="radio" name="edition" value="pro"><span>Pro · 11</span></label>
+    </fieldset>
+    <ol>
+      {% for part in t.layers %}
+      <li style="--i:{{ forloop.index0 }}"{% if forloop.index > 8 %} class="extra"{% endif %}>
+        <svg viewBox="0 0 320 120" aria-hidden="true"><path pathLength="100" d="M160 4 316 60 160 116 4 60Z"/><path class="pulse" pathLength="100" d="M160 4 316 60 160 116 4 60Z"/></svg>
+        <span><b>{{ part[0] }}</b> {{ part[1] }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </form>
+</section>
+
+<section aria-labelledby="what-title">
+  <p class="kicker">{{ t.what }}</p>
+  <h2 id="what-title">{{ t.what_h }}</h2>
+  <div class="cells">
+    {% for cell in t.cells %}<div><h3>{{ cell[0] }}</h3><p>{{ cell[1] }}</p></div>
+    {% endfor %}
+  </div>
+  <figure><img src="{{ '/assets/img/deploys.jpg' | relative_url }}" width="1440" height="900" loading="lazy" alt="{{ t.shot }}"></figure>
+</section>
+
+<section class="dark" id="install" aria-labelledby="install-title">
+  <p class="kicker">{{ t.install }}</p>
+  <h2 id="install-title">{{ t.install_h }}</h2>
+  <pre><code>git clone https://github.com/{{ site.repository }}.git
+cd Stack-Lifecycle-Deployment/deploy/compose
+./init.sh light        # or: ./init.sh pro
+docker compose up -d</code></pre>
+  <ul class="targets">
+    <li><a href="{{ page.prefix }}install-compose.html"><b>Docker Compose</b><span>{{ t.one }}</span></a></li>
+    <li><a href="{{ page.prefix }}install-kubernetes.html"><b>Kubernetes</b><span>{{ t.chart }}</span></a></li>
+    <li><a href="{{ page.prefix }}deploy-gcp.html"><b>Google Cloud</b><span>Cloud Run, Cloud SQL, Memorystore</span></a></li>
+    <li><a href="{{ page.prefix }}deploy-aws.html"><b>AWS</b><span>ECS Fargate, RDS, ElastiCache</span></a></li>
+    <li><a href="{{ page.prefix }}deploy-azure.html"><b>Azure</b><span>Container Apps, PostgreSQL</span></a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="docs-title">
+  <p class="kicker">{{ t.documentation }}</p>
+  <h2 id="docs-title">{{ t.docs_h }}</h2>
+  <div class="index">
+    {% for group in t.nav %}
+    <div><h3>{{ group[0] }}</h3><ul>{% for item in group[1] %}<li><a href="{{ page.prefix }}{{ item[0] }}.html">{{ item[1] }}</a></li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div>
+</section>

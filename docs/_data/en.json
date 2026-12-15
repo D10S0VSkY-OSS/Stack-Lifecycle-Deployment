@@ -1,0 +1,220 @@
+{
+  "name": "English",
+  "language": "Language",
+  "skip": "Skip to content",
+  "main": "Main",
+  "contents": "Contents",
+  "documentation": "Documentation",
+  "edit": "Edit this page",
+  "editions": "Editions",
+  "install": "Install",
+  "architecture": "Architecture",
+  "license": "Open source under the <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">Apache License 2.0</a>. Created and maintained by Diego Hernan La Falce.",
+  "title": "Cloud Stack: your infrastructure's whole lifecycle",
+  "description": "Deploy, govern, secure and pay for your infrastructure from one self-hosted portal.",
+  "nav": [
+    [
+      "Start",
+      [
+        [
+          "editions",
+          "Editions"
+        ],
+        [
+          "first-steps",
+          "First steps"
+        ]
+      ]
+    ],
+    [
+      "Install",
+      [
+        [
+          "install-compose",
+          "Docker Compose"
+        ],
+        [
+          "install-kubernetes",
+          "Kubernetes"
+        ],
+        [
+          "deploy-gcp",
+          "Google Cloud"
+        ],
+        [
+          "deploy-aws",
+          "AWS"
+        ],
+        [
+          "deploy-azure",
+          "Azure"
+        ]
+      ]
+    ],
+    [
+      "Operate",
+      [
+        [
+          "configuration",
+          "Configuration"
+        ],
+        [
+          "sso",
+          "Single sign-on"
+        ],
+        [
+          "security",
+          "Security and backups"
+        ],
+        [
+          "upgrade",
+          "Upgrade from 3.x"
+        ]
+      ]
+    ],
+    [
+      "Use",
+      [
+        [
+          "portal",
+          "Around the portal"
+        ],
+        [
+          "assistant",
+          "Assistant"
+        ],
+        [
+          "workflows",
+          "Workflows"
+        ],
+        [
+          "events",
+          "Events and webhooks"
+        ],
+        [
+          "clusters",
+          "Kubernetes clusters"
+        ],
+        [
+          "ansible",
+          "Ansible over SSH"
+        ],
+        [
+          "vsphere",
+          "VMware vSphere"
+        ]
+      ]
+    ],
+    [
+      "Build",
+      [
+        [
+          "architecture",
+          "Architecture"
+        ],
+        [
+          "api",
+          "API"
+        ]
+      ]
+    ]
+  ],
+  "kicker": "Self-hosted · Apache 2.0",
+  "h1": "Every layer of your cloud.",
+  "lead": "Plan, approve, deploy, watch for drift and destroy: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Helm and Kustomize from one portal that runs on your own machines.",
+  "install_it": "Install it",
+  "first": "First deployment",
+  "runs": "What each edition runs",
+  "edition": "Edition",
+  "layers": [
+    [
+      "web",
+      "portal"
+    ],
+    [
+      "api",
+      "rules and data"
+    ],
+    [
+      "worker",
+      "runs your IaC"
+    ],
+    [
+      "schedule",
+      "the clock"
+    ],
+    [
+      "remote state",
+      "locks and history"
+    ],
+    [
+      "mcp",
+      "for your agents"
+    ],
+    [
+      "postgres",
+      "memory"
+    ],
+    [
+      "redis",
+      "queue"
+    ],
+    [
+      "scanner",
+      "posture and IaC"
+    ],
+    [
+      "opa",
+      "your policies"
+    ],
+    [
+      "rabbitmq",
+      "durable queue"
+    ]
+  ],
+  "what": "What it does",
+  "what_h": "From the repository to the cloud, and back.",
+  "cells": [
+    [
+      "Deployments",
+      "A stack is a folder in Git. The form comes from its variables, the plan waits for you, the log is live, and every run stays in the history."
+    ],
+    [
+      "Workflows",
+      "Chain stacks with dependencies, conditions and approvals. Outputs of one step feed the next, Terraform into Ansible included."
+    ],
+    [
+      "Schedules and drift",
+      "Start and stop environments on a timetable, and find out when something changed outside your code."
+    ],
+    [
+      "Access",
+      "Workspaces, projects and environments with a role in each. Sign in with a password, Google or Microsoft Entra ID."
+    ],
+    [
+      "FinOps",
+      "Cost estimates before the apply, budgets, spend per provider and savings recommendations."
+    ],
+    [
+      "Governance <em>Pro</em>",
+      "Account posture, static analysis of your IaC, scheduled policies, and OPA rules that can stop a deployment."
+    ],
+    [
+      "Assistant",
+      "Reads what your role reads and asks before it changes anything. Bring your own model: a Claude or Codex plan, or an API key."
+    ],
+    [
+      "Kubernetes",
+      "Workloads, logs, events, Helm releases and server-side apply for the clusters you connect."
+    ],
+    [
+      "API and MCP",
+      "The portal, the terminal client and your scripts use the same REST API. Your own agents read through MCP."
+    ]
+  ],
+  "shot": "The deployments list, with the state of each one",
+  "install_h": "Minutes on a laptop. The same images in production.",
+  "one": "One machine",
+  "chart": "Helm chart",
+  "docs_h": "Read the part you need."
+}

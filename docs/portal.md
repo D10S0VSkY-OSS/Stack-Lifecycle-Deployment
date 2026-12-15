@@ -22,7 +22,7 @@ A role applies where you give it: a workspace, a project or an environment.
 | Role | Can |
 | --- | --- |
 | Owner | Everything in the workspace |
-| DevOps | Manage stacks, deployments, members and integrations |
+| Administrator | Manage stacks, deployments, members and integrations |
 | Developer | Deploy and read |
 | Service | Deploy and read, for scripts and API keys |
 | FinOps | Manage budgets and costs, and read |

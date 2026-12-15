@@ -16,7 +16,7 @@ deployment configures it by reading the first one's outputs:
 | `target_host_key` | `${deployments.<id>.outputs.host_key}` (required) |
 | `target_port` | optional, 22 when absent |
 
-The run keeps the SSH account's user and key and moves only the host. Two rules:
+The run keeps the SSH account's user and key and moves only the host. Three rules:
 
 - **The account's admin decides where it may go.** The SSH account's `targets`
   setting lists the hosts or CIDR blocks (comma separated, at most 20) a run may

@@ -1,9 +1,12 @@
+{% assign t = site.data[page.lang] %}{% assign file = page.url | remove_first: page.prefix | remove: "index.html" %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% assign name = page.title | default: site.title %}
-<title>{% if page.url == "/" %}Cloud Stack: your infrastructure's whole lifecycle{% else %}{{ name | strip_html }} · Cloud Stack{% endif %}</title>
-<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<title>{% if file == "" %}{{ t.title }}{% else %}{{ name | strip_html }} · Cloud Stack{% endif %}</title>
+<meta name="description" content="{{ page.description | default: t.description | escape }}">
 <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/mark.svg' | relative_url }}">
 <link rel="preload" href="{{ '/assets/fonts/inter-tight.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{% for code in site.languages %}{% if code == "en" %}{% assign base = "/" %}{% else %}{% assign base = "/" | append: code | append: "/" %}{% endif %}<link rel="alternate" hreflang="{{ code }}" href="{{ base | append: file | absolute_url }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ "/" | append: file | absolute_url }}">

@@ -1,0 +1,220 @@
+{
+  "name": "Português",
+  "language": "Idioma",
+  "skip": "Ir para o conteúdo",
+  "main": "Principal",
+  "contents": "Conteúdo",
+  "documentation": "Documentação",
+  "edit": "Editar esta página",
+  "editions": "Edições",
+  "install": "Instalar",
+  "architecture": "Arquitetura",
+  "license": "Código aberto sob a <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">licença Apache 2.0</a>. Criado e mantido por Diego Hernan La Falce.",
+  "title": "Cloud Stack: todo o ciclo de vida da sua infraestrutura",
+  "description": "Implante, governe, proteja e controle o custo da sua infraestrutura em um portal nas suas próprias máquinas.",
+  "nav": [
+    [
+      "Começar",
+      [
+        [
+          "editions",
+          "Edições"
+        ],
+        [
+          "first-steps",
+          "Primeiros passos"
+        ]
+      ]
+    ],
+    [
+      "Instalar",
+      [
+        [
+          "install-compose",
+          "Docker Compose"
+        ],
+        [
+          "install-kubernetes",
+          "Kubernetes"
+        ],
+        [
+          "deploy-gcp",
+          "Google Cloud"
+        ],
+        [
+          "deploy-aws",
+          "AWS"
+        ],
+        [
+          "deploy-azure",
+          "Azure"
+        ]
+      ]
+    ],
+    [
+      "Operar",
+      [
+        [
+          "configuration",
+          "Configuração"
+        ],
+        [
+          "sso",
+          "Login único (SSO)"
+        ],
+        [
+          "security",
+          "Segurança e backups"
+        ],
+        [
+          "upgrade",
+          "Atualizar da 3.x"
+        ]
+      ]
+    ],
+    [
+      "Usar",
+      [
+        [
+          "portal",
+          "O portal"
+        ],
+        [
+          "assistant",
+          "Assistente"
+        ],
+        [
+          "workflows",
+          "Fluxos de trabalho"
+        ],
+        [
+          "events",
+          "Eventos e webhooks"
+        ],
+        [
+          "clusters",
+          "Clusters Kubernetes"
+        ],
+        [
+          "ansible",
+          "Ansible por SSH"
+        ],
+        [
+          "vsphere",
+          "VMware vSphere"
+        ]
+      ]
+    ],
+    [
+      "Construir",
+      [
+        [
+          "architecture",
+          "Arquitetura"
+        ],
+        [
+          "api",
+          "API"
+        ]
+      ]
+    ]
+  ],
+  "kicker": "Nas suas máquinas · Apache 2.0",
+  "h1": "Cada camada da sua nuvem.",
+  "lead": "Planeje, aprove, implante, acompanhe o drift e destrua: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Helm e Kustomize em um portal que roda nas suas próprias máquinas.",
+  "install_it": "Instalar",
+  "first": "Primeira implantação",
+  "runs": "O que cada edição executa",
+  "edition": "Edição",
+  "layers": [
+    [
+      "web",
+      "portal"
+    ],
+    [
+      "api",
+      "regras e dados"
+    ],
+    [
+      "worker",
+      "executa seu IaC"
+    ],
+    [
+      "schedule",
+      "o relógio"
+    ],
+    [
+      "remote state",
+      "bloqueios e histórico"
+    ],
+    [
+      "mcp",
+      "para seus agentes"
+    ],
+    [
+      "postgres",
+      "memória"
+    ],
+    [
+      "redis",
+      "fila"
+    ],
+    [
+      "scanner",
+      "postura e IaC"
+    ],
+    [
+      "opa",
+      "suas políticas"
+    ],
+    [
+      "rabbitmq",
+      "fila durável"
+    ]
+  ],
+  "what": "O que faz",
+  "what_h": "Do repositório à nuvem, e de volta.",
+  "cells": [
+    [
+      "Implantações",
+      "Uma stack é uma pasta no Git. O formulário vem das variáveis, o plan espera por você, o log é ao vivo e cada execução fica no histórico."
+    ],
+    [
+      "Fluxos de trabalho",
+      "Encadeie stacks com dependências, condições e aprovações. As saídas de uma etapa alimentam a próxima, inclusive do Terraform para o Ansible."
+    ],
+    [
+      "Horários e drift",
+      "Ligue e desligue ambientes em horários definidos e saiba quando algo mudou fora do seu código."
+    ],
+    [
+      "Acesso",
+      "Espaços de trabalho, projetos e ambientes com um papel em cada um. Entre com senha, Google ou Microsoft Entra ID."
+    ],
+    [
+      "FinOps",
+      "Custo estimado antes do apply, orçamentos, gasto por provedor e recomendações de economia."
+    ],
+    [
+      "Governança <em>Pro</em>",
+      "Postura das contas, análise estática do seu IaC, políticas agendadas e regras OPA que podem barrar uma implantação."
+    ],
+    [
+      "Assistente",
+      "Lê o que o seu papel lê e pergunta antes de mudar qualquer coisa. Traga seu modelo: um plano Claude ou Codex, ou uma API key."
+    ],
+    [
+      "Kubernetes",
+      "Cargas de trabalho, logs, eventos, releases do Helm e server-side apply para os clusters que você conectar."
+    ],
+    [
+      "API e MCP",
+      "O portal, o cliente de terminal e seus scripts usam a mesma API REST. Seus agentes leem por MCP."
+    ]
+  ],
+  "shot": "A lista de implantações, com o estado de cada uma",
+  "install_h": "Minutos em um notebook. As mesmas imagens em produção.",
+  "one": "Uma máquina",
+  "chart": "Chart do Helm",
+  "docs_h": "Leia a parte que você precisa."
+}
