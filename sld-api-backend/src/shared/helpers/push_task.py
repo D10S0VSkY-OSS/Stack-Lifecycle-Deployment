@@ -87,7 +87,12 @@ def async_prowler_scan(scan_id: int, provider: str, account_id: int, workspace_i
 
 
 def async_custodian_run(
-    run_id: int, account_id: int, region: str, policy: dict, mode: str, workspace_id,
+    run_id: int,
+    account_id: int,
+    region: str,
+    policy: dict,
+    mode: str,
+    workspace_id,
     provider: str = "aws",
 ):
     """Enqueue a governance/cost policy run on the prowler queue. `policy` is the

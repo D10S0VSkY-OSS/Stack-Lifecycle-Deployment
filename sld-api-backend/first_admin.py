@@ -3,7 +3,7 @@
 
 """Creates the first administrator of a new install, from inside the API container:
 
-    python first_admin.py     # asks for the password, so it stays out of the shell history
+python first_admin.py     # asks for the password, so it stays out of the shell history
 """
 
 import getpass

@@ -132,10 +132,28 @@ def test_table_over_time_with_groups():
 def test_chart_rows_from_sld_tables_respect_scope(v1_db):
     db = v1_db
     for id_, squad, cost in ((1, "red", {"monthly": 10}), (2, "blue", {"monthly": 7})):
-        db.add(Deploy(id=id_, name=f"d{id_}", squad=squad, username="u", stack_name="vpc",
-                      environment="prod", cost=cost, created_at=NOW))
-        db.add(Tasks(task_id=f"t{id_}", deploy_id=id_, username="u", squad=squad,
-                     action="Apply", created_at=NOW))
+        db.add(
+            Deploy(
+                id=id_,
+                name=f"d{id_}",
+                squad=squad,
+                username="u",
+                stack_name="vpc",
+                environment="prod",
+                cost=cost,
+                created_at=NOW,
+            )
+        )
+        db.add(
+            Tasks(
+                task_id=f"t{id_}",
+                deploy_id=id_,
+                username="u",
+                squad=squad,
+                action="Apply",
+                created_at=NOW,
+            )
+        )
         db.add(CeleryTaskMeta(task_id=f"t{id_}", status="FAILURE" if id_ == 1 else "SUCCESS"))
     db.commit()
     source = SqlChartFacts(db)
@@ -155,9 +173,7 @@ def test_chart_rows_from_sld_tables_respect_scope(v1_db):
 
 def test_chart_data_input_limits_filters():
     with pytest.raises(ValidationError):
-        ChartDataIn.model_validate(
-            {"spec": BAR_IO, "filters": {f"k{i}": ["v"] for i in range(11)}}
-        )
+        ChartDataIn.model_validate({"spec": BAR_IO, "filters": {f"k{i}": ["v"] for i in range(11)}})
 
 
 BAR_IO = {"type": "bar", "query": {"metric": "deployments", "dimension": "squad"}}

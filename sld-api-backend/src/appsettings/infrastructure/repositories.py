@@ -22,38 +22,189 @@ import src.appsettings.infrastructure.models as models
 #    resolve(); used for integration/credential secrets.
 CATALOG = [
     {"key": "SLD_BRAND_NAME", "category": "general", "label": "Application name", "secret": False},
-    {"key": "SLD_EXTERNAL_DNS_API", "category": "general", "label": "External API docs URL", "secret": False},
-    {"key": "SLD_DEFAULT_SCANNER", "category": "general", "label": "Default IaC scanner (checkov/trivy)", "secret": False},
-    {"key": "SLD_APPLY_GATE", "category": "general", "label": "Apply gate on security/cost (off / warn / enforce) — 'enforce' blocks an apply with critical/high findings or over-budget; the Infrastructure role can override", "secret": False},
+    {
+        "key": "SLD_EXTERNAL_DNS_API",
+        "category": "general",
+        "label": "External API docs URL",
+        "secret": False,
+    },
+    {
+        "key": "SLD_DEFAULT_SCANNER",
+        "category": "general",
+        "label": "Default IaC scanner (checkov/trivy)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_APPLY_GATE",
+        "category": "general",
+        "label": "Apply gate on security/cost (off / warn / enforce) — 'enforce' blocks an apply with critical/high findings or over-budget; the Infrastructure role can override",
+        "secret": False,
+    },
     # ---- Eventing: deployment lifecycle events → webhooks + message buses -----
-    {"key": "SLD_EVENTING_ENABLED", "category": "eventing", "label": "Enable deployment lifecycle events (1/true)", "secret": False},
-    {"key": "SLD_WEBHOOK_DEFAULT_URL", "category": "eventing", "label": "Global webhook URL (optional; per-deployment URLs also supported)", "secret": False},
-    {"key": "SLD_WEBHOOK_HMAC_SECRET", "category": "eventing", "label": "Webhook HMAC signing secret (X-SLD-Signature)", "secret": True, "encrypt": True},
-    {"key": "SLD_KAFKA_BOOTSTRAP_SERVERS", "category": "eventing", "label": "Kafka bootstrap servers (host:port,host:port)", "secret": False},
-    {"key": "SLD_KAFKA_TOPIC", "category": "eventing", "label": "Kafka topic (default sld.deployments)", "secret": False},
-    {"key": "SLD_KAFKA_SECURITY_PROTOCOL", "category": "eventing", "label": "Kafka security protocol (PLAINTEXT/SASL_SSL/SSL)", "secret": False},
-    {"key": "SLD_KAFKA_SASL_MECHANISM", "category": "eventing", "label": "Kafka SASL mechanism (PLAIN/SCRAM-SHA-512)", "secret": False},
-    {"key": "SLD_KAFKA_SASL_USERNAME", "category": "eventing", "label": "Kafka SASL username", "secret": False},
-    {"key": "SLD_KAFKA_SASL_PASSWORD", "category": "eventing", "label": "Kafka SASL password", "secret": True, "encrypt": True},
-    {"key": "SLD_PUBSUB_PROJECT", "category": "eventing", "label": "GCP Pub/Sub project id", "secret": False},
-    {"key": "SLD_PUBSUB_TOPIC", "category": "eventing", "label": "GCP Pub/Sub topic id", "secret": False},
-    {"key": "SLD_PUBSUB_CREDENTIALS_JSON", "category": "eventing", "label": "GCP service-account JSON (Pub/Sub Publisher)", "secret": True, "encrypt": True},
-    {"key": "SLD_EVENTBRIDGE_BUS", "category": "eventing", "label": "AWS EventBridge bus name (default 'default')", "secret": False},
-    {"key": "SLD_EVENTBRIDGE_REGION", "category": "eventing", "label": "AWS EventBridge region", "secret": False},
-    {"key": "SLD_EVENTBRIDGE_SOURCE", "category": "eventing", "label": "EventBridge event source (default sld)", "secret": False},
-    {"key": "SLD_EVENTBRIDGE_ACCESS_KEY_ID", "category": "eventing", "label": "EventBridge access key id (needs events:PutEvents)", "secret": False},
-    {"key": "SLD_EVENTBRIDGE_SECRET_ACCESS_KEY", "category": "eventing", "label": "EventBridge secret access key", "secret": True, "encrypt": True},
+    {
+        "key": "SLD_EVENTING_ENABLED",
+        "category": "eventing",
+        "label": "Enable deployment lifecycle events (1/true)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_WEBHOOK_DEFAULT_URL",
+        "category": "eventing",
+        "label": "Global webhook URL (optional; per-deployment URLs also supported)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_WEBHOOK_HMAC_SECRET",
+        "category": "eventing",
+        "label": "Webhook HMAC signing secret (X-SLD-Signature)",
+        "secret": True,
+        "encrypt": True,
+    },
+    {
+        "key": "SLD_KAFKA_BOOTSTRAP_SERVERS",
+        "category": "eventing",
+        "label": "Kafka bootstrap servers (host:port,host:port)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_KAFKA_TOPIC",
+        "category": "eventing",
+        "label": "Kafka topic (default sld.deployments)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_KAFKA_SECURITY_PROTOCOL",
+        "category": "eventing",
+        "label": "Kafka security protocol (PLAINTEXT/SASL_SSL/SSL)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_KAFKA_SASL_MECHANISM",
+        "category": "eventing",
+        "label": "Kafka SASL mechanism (PLAIN/SCRAM-SHA-512)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_KAFKA_SASL_USERNAME",
+        "category": "eventing",
+        "label": "Kafka SASL username",
+        "secret": False,
+    },
+    {
+        "key": "SLD_KAFKA_SASL_PASSWORD",
+        "category": "eventing",
+        "label": "Kafka SASL password",
+        "secret": True,
+        "encrypt": True,
+    },
+    {
+        "key": "SLD_PUBSUB_PROJECT",
+        "category": "eventing",
+        "label": "GCP Pub/Sub project id",
+        "secret": False,
+    },
+    {
+        "key": "SLD_PUBSUB_TOPIC",
+        "category": "eventing",
+        "label": "GCP Pub/Sub topic id",
+        "secret": False,
+    },
+    {
+        "key": "SLD_PUBSUB_CREDENTIALS_JSON",
+        "category": "eventing",
+        "label": "GCP service-account JSON (Pub/Sub Publisher)",
+        "secret": True,
+        "encrypt": True,
+    },
+    {
+        "key": "SLD_EVENTBRIDGE_BUS",
+        "category": "eventing",
+        "label": "AWS EventBridge bus name (default 'default')",
+        "secret": False,
+    },
+    {
+        "key": "SLD_EVENTBRIDGE_REGION",
+        "category": "eventing",
+        "label": "AWS EventBridge region",
+        "secret": False,
+    },
+    {
+        "key": "SLD_EVENTBRIDGE_SOURCE",
+        "category": "eventing",
+        "label": "EventBridge event source (default sld)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_EVENTBRIDGE_ACCESS_KEY_ID",
+        "category": "eventing",
+        "label": "EventBridge access key id (needs events:PutEvents)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_EVENTBRIDGE_SECRET_ACCESS_KEY",
+        "category": "eventing",
+        "label": "EventBridge secret access key",
+        "secret": True,
+        "encrypt": True,
+    },
     # ---- Plan cost estimates: the built-in price book or Coin (open FinOps) ----
-    {"key": "SLD_COST_ESTIMATOR", "category": "costs", "label": "Plan cost estimator (builtin / coin); anything but 'coin' keeps the built-in price book", "secret": False},
-    {"key": "SLD_COIN_URL", "category": "costs", "label": "Coin API URL (https://…)", "secret": False},
-    {"key": "SLD_COIN_WORKSPACE_ID", "category": "costs", "label": "Coin workspace id", "secret": False},
-    {"key": "SLD_COIN_API_KEY", "category": "costs", "label": "Coin agent key (only the iac:estimate permission)", "secret": True, "encrypt": True},
+    {
+        "key": "SLD_COST_ESTIMATOR",
+        "category": "costs",
+        "label": "Plan cost estimator (builtin / coin); anything but 'coin' keeps the built-in price book",
+        "secret": False,
+    },
+    {
+        "key": "SLD_COIN_URL",
+        "category": "costs",
+        "label": "Coin API URL (https://…)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_COIN_WORKSPACE_ID",
+        "category": "costs",
+        "label": "Coin workspace id",
+        "secret": False,
+    },
+    {
+        "key": "SLD_COIN_API_KEY",
+        "category": "costs",
+        "label": "Coin agent key (only the iac:estimate permission)",
+        "secret": True,
+        "encrypt": True,
+    },
     # ---- FinOps recommenders (read-only cloud recommendations) ---------------
-    {"key": "SLD_RECO_AWS_ENABLED", "category": "recommenders", "label": "Enable AWS cost recommendations (Cost Explorer rightsizing/savings)", "secret": False},
-    {"key": "SLD_RECO_TRUSTED_ADVISOR", "category": "recommenders", "label": "Include AWS Trusted Advisor checks (needs Business/Enterprise Support)", "secret": False},
-    {"key": "SLD_RECO_GCP_ENABLED", "category": "recommenders", "label": "Enable GCP Active Assist (Recommender)", "secret": False},
-    {"key": "SLD_RECO_GCP_PROJECT", "category": "recommenders", "label": "GCP project id for Recommender", "secret": False},
-    {"key": "SLD_RECO_GCP_CREDENTIALS_JSON", "category": "recommenders", "label": "GCP service-account JSON (Recommender Viewer)", "secret": True, "encrypt": True},
+    {
+        "key": "SLD_RECO_AWS_ENABLED",
+        "category": "recommenders",
+        "label": "Enable AWS cost recommendations (Cost Explorer rightsizing/savings)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_RECO_TRUSTED_ADVISOR",
+        "category": "recommenders",
+        "label": "Include AWS Trusted Advisor checks (needs Business/Enterprise Support)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_RECO_GCP_ENABLED",
+        "category": "recommenders",
+        "label": "Enable GCP Active Assist (Recommender)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_RECO_GCP_PROJECT",
+        "category": "recommenders",
+        "label": "GCP project id for Recommender",
+        "secret": False,
+    },
+    {
+        "key": "SLD_RECO_GCP_CREDENTIALS_JSON",
+        "category": "recommenders",
+        "label": "GCP service-account JSON (Recommender Viewer)",
+        "secret": True,
+        "encrypt": True,
+    },
 ]
 _KEYS = {c["key"] for c in CATALOG}
 _SECRET_KEYS = {c["key"] for c in CATALOG if c.get("secret")}
@@ -97,7 +248,11 @@ def upsert_many(db: Session, items: dict):
         cat = next((c["category"] for c in CATALOG if c["key"] == key), None)
         sec = key in _SECRET_KEYS
         if row is None:
-            db.add(models.AppSetting(key=key, value=stored, category=cat, is_secret=sec, updated_at=now))
+            db.add(
+                models.AppSetting(
+                    key=key, value=stored, category=cat, is_secret=sec, updated_at=now
+                )
+            )
         else:
             row.value = stored
             row.updated_at = now

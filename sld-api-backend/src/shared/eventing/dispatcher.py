@@ -133,8 +133,12 @@ def _validate_webhook_url(url: str) -> str:
         if ip.version == 6 and ip.ipv4_mapped:
             ip = ip.ipv4_mapped
         if (
-            ip.is_loopback or ip.is_private or ip.is_link_local
-            or ip.is_reserved or ip.is_multicast or ip.is_unspecified
+            ip.is_loopback
+            or ip.is_private
+            or ip.is_link_local
+            or ip.is_reserved
+            or ip.is_multicast
+            or ip.is_unspecified
         ):
             return f"host resolves to non-public address {ip}"
     return ""

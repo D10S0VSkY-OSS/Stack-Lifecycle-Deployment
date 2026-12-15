@@ -39,7 +39,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - name: Sync dependencies
         working-directory: sld-api-backend
         run: uv sync --extra dev

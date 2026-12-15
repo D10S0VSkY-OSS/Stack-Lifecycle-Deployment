@@ -25,6 +25,7 @@ from src.stacks.infrastructure.models import Stack
 def no_read(_row):  # these calls carry no output reference
     return False
 
+
 # Real output of the worker's read_variables (HCL2 path) on a varied variables.tf.
 VARS = json.loads((Path(__file__).parent / "fixtures/worker_variables.json").read_text())[
     "variable"
@@ -141,16 +142,22 @@ def test_sql_store_saves_the_reconciled_overlay(v1_db):
 def test_deploy_guard_refuses_invalid_variables(v1_db):
     stack = _stack(v1_db)
     with pytest.raises(HTTPException) as refused:
-        deploy_guard.checked_variables(v1_db, stack, {"nm": 1.5, "count_n": "x"}, "", reader=no_read)
+        deploy_guard.checked_variables(
+            v1_db, stack, {"nm": 1.5, "count_n": "x"}, "", reader=no_read
+        )
     assert refused.value.status_code == 422
-    assert deploy_guard.checked_variables(v1_db, stack, {"nm": "ok"}, None, reader=no_read) == {"nm": "ok"}
+    assert deploy_guard.checked_variables(v1_db, stack, {"nm": "ok"}, None, reader=no_read) == {
+        "nm": "ok"
+    }
 
 
 def test_preview_parses_without_saving(v1_db, monkeypatch):
     monkeypatch.setattr(form_edits, "resolve_git_token", lambda db, repo, squad: "")
     names = []
     monkeypatch.setattr(
-        form_edits, "sync_git", lambda **kw: names.append(kw["name"]) or ("task", {"variable": VARS})
+        form_edits,
+        "sync_git",
+        lambda **kw: names.append(kw["name"]) or ("task", {"variable": VARS}),
     )
     body = PreviewIn(git_repo="https://github.com/acme/vpc.git", branch="main")
     assert form_edits.preview(v1_db, body, "*").fields["region"]["widget"] == "select"

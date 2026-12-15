@@ -136,5 +136,7 @@ def test_an_environment_bound_to_a_cloud_account_cannot_be_deleted(v2_client, ow
         )
     )
     sqlite_db.commit()
-    response = v2_client.delete(f"{owner['base']}/environments/{env['id']}", headers=owner["headers"])
+    response = v2_client.delete(
+        f"{owner['base']}/environments/{env['id']}", headers=owner["headers"]
+    )
     assert response.status_code == 409 and response.json()["error"]["code"] == "ENVIRONMENT_IN_USE"

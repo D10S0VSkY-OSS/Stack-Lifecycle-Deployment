@@ -77,8 +77,13 @@ def test_branching_definition_valid_and_round_trips():
         ({"notify": {"kind": "notify", "when": "true", "needs": ["vpc"]}}, "upstream condition"),
         ({"rollback": {"kind": "rollback", "target": "check"}}, "target stack step"),
         (
-            {"vpc": {"stack_name": "aws_vpc", "environment": "dev",
-                     "variables": {"x": "${app.outputs.id}"}}},
+            {
+                "vpc": {
+                    "stack_name": "aws_vpc",
+                    "environment": "dev",
+                    "variables": {"x": "${app.outputs.id}"},
+                }
+            },
             "variables read app",
         ),
         (
