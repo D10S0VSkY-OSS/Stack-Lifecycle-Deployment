@@ -1,0 +1,19 @@
+# Writes one file on the SSH account's server; SLD names that server `server`.
+- hosts: server
+  gather_facts: false
+  vars:
+    message: hello from SLD
+  tasks:
+    - name: Write the message on the server
+      ansible.builtin.copy:
+        dest: "/home/{{ ansible_user }}/sld-ansible.txt"
+        content: "{{ message }}\n"
+        mode: "0644"
+
+    - name: Publish the file path as a deployment output
+      ansible.builtin.copy:
+        dest: "{{ lookup('env', 'SLD_OUTPUTS_FILE') }}"
+        content: "{{ {'file': '/home/' ~ ansible_user ~ '/sld-ansible.txt'} | to_json }}"
+        mode: "0600"
+      delegate_to: localhost
+      when: lookup('env', 'SLD_OUTPUTS_FILE') | length > 0

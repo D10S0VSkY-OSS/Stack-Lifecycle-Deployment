@@ -1,0 +1,33 @@
+SLD web
+Copyright the Stack Lifecycle Deployment authors. Licensed under the Apache License, Version 2.0.
+
+The agentic UI (assistant companion and chat, A2UI rendering, WebMCP bridge, dashboard
+chart builders and grid) is adapted from the openfinops project,
+Copyright the openfinops authors, licensed under the Apache License, Version 2.0.
+Modified for SLD: original mascot art, SLD tools and components, no FinOps features.
+A copy of the Apache License 2.0 is available at https://www.apache.org/licenses/LICENSE-2.0
+
+Brand marks in packages/ui/src/tech-logos.tsx (Terraform, OpenTofu, Pulumi, Ansible, Kubernetes,
+Cloudflare, DigitalOcean, Docker, Helm, Jira, Grafana, Hetzner, OpenStack, VMware, GitHub,
+GitLab) are vendored from Simple
+Icons 16.40.0 (https://simpleicons.org), released under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). CC0 does not cover trademarks:
+each name and mark belongs to its owner and is used only to identify the technology.
+
+The Terragrunt mark in packages/ui/src/engine-marks.tsx comes from
+https://github.com/gruntwork-io/terragrunt (docs/public/favicon.svg at commit
+a26c2a3f4283388af5acf28d49a85b5e1e1002e8), Copyright (c) 2016 Gruntwork, LLC, licensed
+under the MIT License. Terragrunt and its mark are Gruntwork's trademarks, used only to
+identify the technology. CloudFormation and CDK are shown as text monograms: AWS
+licenses its service icons for architecture diagrams, not product interfaces.
+
+The world map of the overview (features/analytics/lib/world-land.json) is Natural Earth's
+1:110m land polygons (ne_110m_land.geojson, natural-earth-vector v5.1.2,
+https://github.com/nvkelso/natural-earth-vector), public domain
+(https://www.naturalearthdata.com/about/terms-of-use/). Modified for SLD: properties
+removed and coordinates rounded to two decimals. Made with Natural Earth.
+
+The Kiboop avatars in public/kiboops/ (blue, mint, orange, purple) come from
+https://github.com/CopilotKit/OpenDots (public/dots/ at commit
+238627326b1467e8a052e984628002acbff1029e), Copyright (c) Atai Barkai, licensed under the
+MIT License (full text in public/kiboops/LICENSE).

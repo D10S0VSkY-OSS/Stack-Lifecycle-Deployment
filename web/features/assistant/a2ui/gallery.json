@@ -1,0 +1,369 @@
+{
+ "title": "Todos los componentes",
+ "components": [
+  {
+   "id": "root",
+   "component": "Column",
+   "children": [
+    "intro",
+    "tabs",
+    "table",
+    "deploy",
+    "plan",
+    "stack",
+    "log",
+    "modal",
+    "send"
+   ]
+  },
+  {
+   "id": "intro",
+   "component": "Row",
+   "justify": "spaceBetween",
+   "align": "center",
+   "children": [
+    "icon",
+    "title",
+    "kpi"
+   ]
+  },
+  {
+   "id": "icon",
+   "component": "Icon",
+   "name": "info"
+  },
+  {
+   "id": "title",
+   "component": "Text",
+   "text": {
+    "@path": "/title"
+   }
+  },
+  {
+   "id": "kpi",
+   "component": "Kpi",
+   "label": "Despliegues del mes",
+   "value": {
+    "@path": "/spend"
+   },
+   "footer": "apply + plan"
+  },
+  {
+   "id": "tabs",
+   "component": "Tabs",
+   "tabs": [
+    {
+     "title": "Datos",
+     "child": "form"
+    },
+    {
+     "title": "Gráfica",
+     "child": "chart"
+    }
+   ]
+  },
+  {
+   "id": "form",
+   "component": "Card",
+   "child": "fields"
+  },
+  {
+   "id": "fields",
+   "component": "Column",
+   "children": [
+    "name",
+    "notes",
+    "amount",
+    "start",
+    "teams",
+    "alerts",
+    "line"
+   ]
+  },
+  {
+   "id": "name",
+   "component": "TextField",
+   "label": "Nombre",
+   "value": {
+    "@path": "/name"
+   },
+   "checks": [
+    {
+     "condition": {
+      "@call": "required",
+      "args": {
+       "value": {
+        "@path": "/name"
+       }
+      }
+     },
+     "message": "Pon un nombre"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "component": "TextField",
+   "label": "Notas",
+   "variant": "longText",
+   "value": {
+    "@path": "/notes"
+   }
+  },
+  {
+   "id": "amount",
+   "component": "Slider",
+   "label": "Instancias",
+   "min": 0,
+   "max": 20,
+   "steps": 20,
+   "value": {
+    "@path": "/amount"
+   }
+  },
+  {
+   "id": "start",
+   "component": "DateTimeInput",
+   "label": "Inicio",
+   "enableDate": true,
+   "value": {
+    "@path": "/start"
+   }
+  },
+  {
+   "id": "teams",
+   "component": "ChoicePicker",
+   "label": "Entornos",
+   "variant": "multipleSelection",
+   "displayStyle": "chips",
+   "options": [
+    {
+     "label": "Producción",
+     "value": "prod"
+    },
+    {
+     "label": "Desarrollo",
+     "value": "dev"
+    }
+   ],
+   "value": {
+    "@path": "/teams"
+   }
+  },
+  {
+   "id": "alerts",
+   "component": "CheckBox",
+   "label": "Avisarme si falla",
+   "value": {
+    "@path": "/alerts"
+   }
+  },
+  {
+   "id": "line",
+   "component": "Divider"
+  },
+  {
+   "id": "chart",
+   "component": "Chart",
+   "spec": {
+    "type": "bar",
+    "title": "Por entorno",
+    "query": {
+     "metric": "deployments",
+     "dimension": "environment"
+    },
+    "options": {}
+   },
+   "chart": {
+    "spec": {
+     "type": "bar",
+     "title": "Por entorno",
+     "query": {
+      "metric": "deployments",
+      "dimension": "environment"
+     },
+     "options": {}
+    },
+    "table": {
+     "columns": [
+      "environment",
+      "deployments"
+     ],
+     "rows": [
+      [
+       "prod",
+       4
+      ],
+      [
+       "dev",
+       9
+      ]
+     ],
+     "category_column": "environment",
+     "value_columns": [
+      "deployments"
+     ],
+     "group_column": null
+    }
+   }
+  },
+  {
+   "id": "table",
+   "component": "DataTable",
+   "caption": "Stacks",
+   "columns": [
+    {
+     "key": "stack",
+     "header": "Stack"
+    },
+    {
+     "key": "deploys",
+     "header": "Despliegues",
+     "numeric": true
+    }
+   ],
+   "rows": {
+    "@path": "/rows"
+   }
+  },
+  {
+   "id": "modal",
+   "component": "Modal",
+   "trigger": "more",
+   "content": "list"
+  },
+  {
+   "id": "more",
+   "component": "Button",
+   "variant": "borderless",
+   "child": "more_text",
+   "action": {
+    "event": {
+     "name": "Ver entornos"
+    }
+   }
+  },
+  {
+   "id": "more_text",
+   "component": "Text",
+   "text": "Ver entornos"
+  },
+  {
+   "id": "list",
+   "component": "List",
+   "children": {
+    "componentId": "account",
+    "path": "/accounts"
+   }
+  },
+  {
+   "id": "account",
+   "component": "Text",
+   "variant": "caption",
+   "text": {
+    "@path": "name"
+   }
+  },
+  {
+   "id": "send",
+   "component": "Button",
+   "variant": "primary",
+   "child": "send_text",
+   "action": {
+    "event": {
+     "name": "Lanzar plan",
+     "context": {
+      "name": {
+       "@path": "/name"
+      },
+      "amount": {
+       "@path": "/amount"
+      },
+      "teams": {
+       "@path": "/teams"
+      },
+      "alerts": {
+       "@path": "/alerts"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "send_text",
+   "component": "Text",
+   "text": "Lanzar"
+  },
+  {
+   "id": "deploy",
+   "component": "DeploymentCard",
+   "deploy_id": 42,
+   "name": "web-prod",
+   "stack": "web",
+   "environment": "prod",
+   "squad": "core",
+   "action": "Apply",
+   "state": "FAILURE"
+  },
+  {
+   "id": "plan",
+   "component": "PlanSummary",
+   "title": "Plan de web-prod",
+   "add": 2,
+   "change": 1,
+   "destroy": 0,
+   "resources": [
+    {
+     "address": "aws_instance.web",
+     "action": "update"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "component": "StackCard",
+   "name": "web",
+   "iac_type": "terraform",
+   "branch": "main",
+   "git_repo": "https://git.example/web.git",
+   "tf_version": "1.6.5"
+  },
+  {
+   "id": "log",
+   "component": "LogExcerpt",
+   "title": "Error del apply",
+   "state": "FAILURE",
+   "lines": [
+    "Error: creating EC2 Instance: UnauthorizedOperation"
+   ]
+  }
+ ],
+ "data": {
+  "title": "Despliegue de web-prod",
+  "spend": "14",
+  "name": "",
+  "notes": "",
+  "amount": 3,
+  "start": "2026-12-01",
+  "teams": [],
+  "alerts": true,
+  "rows": [
+   {
+    "stack": "web",
+    "deploys": 8
+   },
+   {
+    "stack": "db",
+    "deploys": 5
+   }
+  ],
+  "accounts": [
+   {
+    "name": "prod"
+   },
+   {
+    "name": "dev"
+   }
+  ]
+ }
+}

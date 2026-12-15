@@ -1,15 +1,16 @@
 # syntax=docker/dockerfile:1.4
 # ===== Stage 1: Builder =====
-FROM python:3.12-slim as builder
+FROM python:3.12-slim AS builder
 
 LABEL maintainer="D10S0VSkY"
 
-# Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv
 
-# Install system dependencies needed for building Python packages
+# Build dependencies
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && \
@@ -17,9 +18,6 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     build-essential \
     libssl-dev \
     libffi-dev \
-    libmariadb-dev-compat \
-    libmariadb-dev \
-    pkg-config \
     curl \
     ca-certificates
 
@@ -28,53 +26,49 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
     cp /root/.local/bin/uv /usr/local/bin/uv && \
     chmod +x /usr/local/bin/uv
 
-# Copy dependency files
 WORKDIR /app
-COPY ./requirements.txt .
 
-# Install dependencies with uv usando cache mount
+# Reproducible install from the lockfile; project runs from the working dir.
+COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    /usr/local/bin/uv pip install --system -r requirements.txt
+    uv sync --frozen --no-install-project --no-dev
 
 # ===== Stage 2: Runtime =====
 FROM python:3.12-slim
 
 LABEL maintainer="D10S0VSkY"
 
-# Set environment variables
 ENV LC_ALL=C.UTF-8 \
     LANG=C.UTF-8 \
     TZ=Europe/Madrid \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH"
 
 # Set timezone
 RUN echo $TZ > /etc/timezone && \
     ln -snf /usr/share/zoneinfo/$TZ /etc/localtime
 
-# Install runtime dependencies only
+# Runtime dependencies only
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-    libmariadb3 \
     tzdata && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Create user and group
+# Create non-root user
 RUN groupadd --gid 10000 sld && \
     useradd --uid 10000 --gid sld --shell /bin/bash --create-home sld
 
-# Set working directory
 WORKDIR /app
 
-# Copy Python packages from builder
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
-COPY --from=builder /usr/local/bin /usr/local/bin
+# Copy the prebuilt virtualenv from the builder (kept root-owned, outside /app)
+COPY --from=builder /opt/venv /opt/venv
 
 # Copy application code
 COPY . /app/
-RUN chown -R sld:sld /app
+# /data: where the local backend keeps states; a new volume takes this owner.
+RUN mkdir /data && chown -R sld:sld /app /data
 
-# Switch to non-root user
 USER sld

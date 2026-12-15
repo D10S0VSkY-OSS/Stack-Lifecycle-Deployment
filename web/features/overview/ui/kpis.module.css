@@ -1,0 +1,51 @@
+.row {
+  display: grid;
+  /* Fits the room left by the sidebar and the logs panel, not the viewport. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  grid-column: span 2;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.funnelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.funnelTitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.funnelSummary {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.funnelBody {
+  flex: 1;
+}
+
+@media (max-width: 420px) {
+  .funnel {
+    grid-column: 1 / -1;
+  }
+}

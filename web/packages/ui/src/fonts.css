@@ -1,0 +1,8 @@
+/* Font stacks. The app self-hosts the faces with next/font and exposes them as
+   --font-face-sans / --font-face-display / --font-face-mono; these fall back to
+   system fonts when they are absent (tests, other hosts). */
+:root {
+  --font-sans: var(--font-face-sans, "Inter"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-face-display, "Source Serif 4"), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-face-mono, "JetBrains Mono"), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}

@@ -1,0 +1,158 @@
+import type { Messages } from "../types";
+
+/** French copy of the admin screens (roles, settings, account, users, integrations). */
+export const admin: Messages["admin"] = {
+  roles: {
+    title: "Rôles et capacités",
+    intro:
+      "Un rôle est un ensemble de capacités. Les rôles intégrés couvrent les niveaux d'accès standard ; créez vos propres rôles en choisissant des capacités.",
+    new: "Nouveau rôle",
+    editTitle: "Modifier le rôle {key}",
+    key: "Clé",
+    keyHint: "Lettres, chiffres, tiret ou tiret bas (ex. : platform_ro)",
+    label: "Nom",
+    description: "Description",
+    capabilities: "Capacités",
+    create: "Créer le rôle",
+    builtin: "intégré",
+    custom: "personnalisé",
+    kind: "Type",
+    empty: "Aucun rôle",
+    deleteTitle: "Supprimer le rôle {key} ?",
+    deleteBody: "Les utilisateurs qui l'ont perdront leurs capacités.",
+    invalid: "Vérifiez la clé et le nom du rôle.",
+    role: "Rôle",
+    /** Built-in roles: the API key stays in English, people read these. */
+    builtins: {
+      owner: {
+        label: "Propriétaire",
+        description: "Administre toute la plateforme, y compris les autres propriétaires.",
+      },
+      admin: {
+        label: "Administrateur",
+        description: "Gère les utilisateurs, les stacks, les deployments et les intégrations.",
+      },
+      developer: { label: "Développement", description: "Déploie et consulte dans ses {terms}." },
+      service: { label: "Compte de service", description: "Bots et clients de l'API." },
+      viewer: { label: "Lecteur", description: "Lecture seule dans ses {terms}." },
+      auditor: { label: "Auditeur", description: "Lecture seule partout ; scans de sécurité." },
+      finops: { label: "FinOps", description: "Supervise les coûts et les budgets." },
+    },
+    caps: {
+      admin: "Administration complète",
+      manage_users: "Utilisateurs",
+      manage_stacks: "Stacks",
+      deploy: "Déployer",
+      manage_integrations: "Intégrations",
+      manage_security: "Sécurité",
+      manage_billing: "Coûts",
+      read: "Lecture",
+    },
+  },
+  settings: {
+    title: "Configuration",
+    intro:
+      "Les valeurs enregistrées ici sont stockées en base de données et priment sur les variables d'environnement. Les secrets sont en écriture seule : laissez-les vides pour conserver la valeur actuelle.",
+    secretSet: "•••••• (enregistré ; vide pour le conserver)",
+    secretUnset: "aucune valeur",
+    saved: "Configuration enregistrée.",
+    categories: "Catégories de configuration",
+  },
+  account: {
+    title: "Mon compte",
+    profile: "Profil",
+    username: "Identifiant",
+    password: "Changer le mot de passe",
+    currentPassword: "Mot de passe actuel",
+    newPassword: "Nouveau mot de passe",
+    confirmPassword: "Répétez le mot de passe",
+    passwordRules:
+      "8 caractères minimum, avec une majuscule, un chiffre et un symbole.",
+    changePassword: "Changer le mot de passe",
+    passwordChanged: "Mot de passe mis à jour.",
+    errors: {
+      minLength: "Doit contenir au moins 8 caractères.",
+      upper: "Il manque une lettre majuscule.",
+      number: "Il manque un chiffre.",
+      special: "Il manque un symbole.",
+      mismatch: "Les deux mots de passe sont différents.",
+    },
+  },
+  linkedAccounts: {
+    title: "Comptes associés",
+    link: "Associer un compte {provider}",
+    unlink: "Dissocier",
+    unlinkTitle: "Dissocier {email} ?",
+    unlinkBody: "Vous ne pourrez plus vous connecter avec ce compte.",
+    empty: "Vous n’avez aucun compte associé.",
+    lastMethod: "C’est votre seul moyen de connexion : associez un autre compte avant de retirer celui-ci.",
+    outcome: {
+      done: "Compte associé : vous pouvez maintenant vous connecter avec.",
+      taken: "Ce compte est déjà associé à un autre utilisateur.",
+      error: "Impossible d’associer le compte. Réessayez.",
+    },
+  },
+  apiKeys: {
+    title: "Mes clés API",
+    name: "Nom",
+    create: "Créer une clé",
+    copyNow: "Copiez-la maintenant : elle ne sera plus affichée.",
+    revoked: "révoquée",
+    revoke: "Révoquer",
+    revokeTitle: "Révoquer la clé {name} ?",
+    revokeBody: "Toute intégration qui l'utilise cessera de fonctionner.",
+    empty: "Aucune clé API",
+  },
+  skill: {
+    title: "Skill Claude + MCP",
+    intro:
+      "Permet à Claude de consulter SLD en lecture seule avec votre clé API. Téléchargez les deux fichiers, remplacez <YOUR_SLD_API_KEY> dans .mcp.json et copiez SKILL.md dans ~/.claude/skills/sld-platform/.",
+    downloadSkill: "Télécharger SKILL.md",
+    downloadMcp: "Télécharger .mcp.json",
+    readme: "Instructions",
+  },
+  pending: {
+    title: "Utilisateurs en attente",
+    link: "En attente",
+    intro:
+      "Utilisateurs inscrits automatiquement (par SSO, par exemple) sans accès tant que vous ne leur avez pas attribué un rôle et {terms}.",
+    role: "Rôle",
+    squads:
+      "{Terms} ({gender, select, f {séparées} other {séparés}} par des virgules)",
+    approve: "Approuver",
+    reject: "Refuser",
+    empty: "Aucun utilisateur en attente.",
+    approved: "{username} approuvé.",
+  },
+  users: {
+    deactivate: "Désactiver",
+    deactivateTitle: "Désactiver l'utilisateur {username} ?",
+    deactivateBody:
+      "Il ne pourra plus se connecter ni utiliser ses clés API. Vous pourrez le réactiver en le modifiant.",
+    account: "Mon compte et mes clés API",
+  },
+  integrations: {
+    title: "Intégrations",
+    new: "Nouvelle intégration",
+    editTitle: "Modifier {name}",
+    name: "Nom",
+    provider: "Provider",
+    baseUrl: "URL de base (auto-hébergé, facultatif)",
+    username: "Identifiant (ex. : e-mail Jira)",
+    token: "Jeton",
+    tokenKeep: "Jeton (vide = conserver l'actuel)",
+    squads:
+      "{Terms} ({gender, select, f {séparées} other {séparés}} par des virgules, ou * pour {gender, select, f {toutes} other {tous}})",
+    create: "Créer l'intégration",
+    test: "Tester",
+    testing: "Test en cours…",
+    failed: "échec",
+    tokenSet: "défini",
+    tokenMissing: "absent",
+    url: "URL",
+    empty: "Aucune intégration",
+    deleteTitle: "Supprimer l'intégration {name} ?",
+    deleteBody:
+      "Les stacks qui l'utilisent pour cloner des dépôts privés ne pourront plus le faire.",
+  },
+};

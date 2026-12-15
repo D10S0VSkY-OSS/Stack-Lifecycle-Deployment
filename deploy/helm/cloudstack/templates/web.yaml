@@ -1,0 +1,48 @@
+{{- $name := include "cs.name" . }}
+{{- $ctx := dict "root" . "component" "web" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-web
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ .Values.web.replicas }}
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 1000) | nindent 6 }}
+      containers:
+        - name: web
+          image: {{ include "cs.image" (dict "root" . "name" "web") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{name: http, containerPort: 3100}]
+          env:
+            - {name: API_BASE_URL, value: "http://{{ $name }}-api:8000"}
+            - {name: SLD_WEB_URL, value: {{ .Values.publicUrl | quote }}}
+          readinessProbe: {tcpSocket: {port: http}}
+          livenessProbe: {tcpSocket: {port: http}, periodSeconds: 30}
+          resources: {{ toJson .Values.web.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+{{- if .Values.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $name }}
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations: {{ toJson . }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tlsSecret }}
+  tls: [{hosts: [{{ $.Values.ingress.host }}], secretName: {{ . }}}]
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths: [{path: /, pathType: Prefix, backend: {service: {name: {{ $name }}-web, port: {name: http}}}}]
+{{- end }}

@@ -1,0 +1,64 @@
+{{- $name := include "cs.name" . }}
+{{- $ctx := dict "root" . "component" "remote-state" }}
+{{- $disk := eq .Values.remoteState.backend "local" }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}-remote-state
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+  {{- with .Values.remoteState.serviceAccountAnnotations }}
+  annotations: {{ toJson . }}
+  {{- end }}
+---
+{{- if $disk }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}-states
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+  annotations: {helm.sh/resource-policy: keep}  # losing it orphans what was deployed
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with .Values.remoteState.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: {requests: {storage: {{ .Values.remoteState.persistence.size }}}}
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-remote-state
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: {{ ternary "Recreate" "RollingUpdate" $disk }}}
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      serviceAccountName: {{ $name }}-remote-state
+      containers:
+        - name: remote-state
+          image: {{ include "cs.image" (dict "root" . "name" "remote-state") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [python, -m, uvicorn, "main:app", --host, 0.0.0.0, --port, "8080"]
+          ports: [{name: http, containerPort: 8080}]
+          env:
+            {{- include "cs.fromSecret" (dict "root" . "name" "SLD_REMOTE_STATE_TOKEN") | nindent 12 }}
+            {{- include "cs.fromSecret" (dict "root" . "name" "SLD_STATE_TOKEN_KEY") | nindent 12 }}
+            - {name: SLD_STORAGE_BACKEND, value: {{ .Values.remoteState.backend }}}
+            - {name: SLD_STATE_DIR, value: /data}
+            {{- include "cs.extraEnv" .Values.remoteState.extraEnv | nindent 12 }}
+          {{- with .Values.remoteState.extraEnvFrom }}
+          envFrom: {{ toJson . }}
+          {{- end }}
+          readinessProbe: {httpGet: {path: /, port: http}}
+          livenessProbe: {httpGet: {path: /, port: http}, periodSeconds: 30}
+          resources: {{ toJson .Values.remoteState.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+          {{- if $disk }}
+          volumeMounts: [{name: states, mountPath: /data}]
+      volumes: [{name: states, persistentVolumeClaim: {claimName: {{ $name }}-states}}]
+          {{- end }}

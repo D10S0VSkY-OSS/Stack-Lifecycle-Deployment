@@ -1,0 +1,129 @@
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-surface-terminal: #0d1020;
+  --color-terminal-text: #d6dcf5;
+  --color-terminal-accent: #4ade80;
+}
+.sld-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--card-shadow, none); }
+.sld-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  border-radius: var(--radius-control, 10px); border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer;
+  padding: .5rem .95rem; font-size: .875rem; line-height: 1.2; white-space: nowrap;
+  transition: background .15s, border-color .15s, opacity .15s; }
+.sld-btn svg { flex-shrink: 0; }
+.sld-btn:disabled { opacity: .55; cursor: not-allowed; }
+.sld-btn:focus-visible, .sld-input:focus-visible, .sld-select:focus-visible, .sld-switch:focus-visible,
+.sld-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sld-btn-sm { padding: .32rem .65rem; font-size: .8rem; border-radius: calc(var(--radius-control, 10px) * .8); }
+.sld-btn-default, .sld-btn-cta { background: var(--primary); color: var(--primary-foreground); }
+.sld-btn-default:hover:not(:disabled), .sld-btn-cta:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 86%, var(--card)); }
+.sld-btn-destructive { background: var(--destructive); color: #fff; }
+.sld-btn-outline { background: var(--card); border-color: var(--border); color: var(--foreground); }
+.sld-btn-secondary { background: var(--muted); color: var(--foreground); }
+.sld-btn-ghost { background: transparent; color: var(--foreground); }
+.sld-btn-ghost:hover:not(:disabled), .sld-btn-outline:hover:not(:disabled),
+.sld-btn-secondary:hover:not(:disabled) { background: var(--accent); }
+.sld-badge { display: inline-flex; align-items: center; gap: .25rem; border-radius: 6px; padding: .12rem .45rem;
+  font-size: .72rem; font-weight: 600; line-height: 1.3; white-space: nowrap; background: var(--accent); color: var(--foreground); }
+.sld-badge-secondary { background: var(--muted); color: var(--muted-foreground); }
+.sld-badge-destructive { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+.sld-badge-outline { background: transparent; border: 1px solid var(--border); color: var(--foreground); }
+.sld-badge-success { background: color-mix(in srgb, var(--status-green) 16%, transparent); color: var(--success); }
+.sld-badge-warning { background: color-mix(in srgb, var(--status-orange) 18%, transparent); color: var(--warning); }
+.sld-input, .sld-select { height: 2.5rem; width: 100%; border-radius: var(--radius-control, 10px); border: 1px solid var(--border);
+  background: var(--card); color: var(--foreground); padding: 0 .75rem; font: inherit; font-size: .875rem; }
+.sld-input::placeholder { color: var(--muted-foreground); }
+.sld-input:hover, .sld-select:hover { border-color: var(--input); }
+.sld-select { appearance: none; padding-right: 2rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1rem center, right .7rem center; background-size: 4px 4px; background-repeat: no-repeat; }
+/* Selects inside a toolbar size to their text; in forms they fill the column. */
+.sld-select-inline { width: auto; height: 2.25rem; font-size: .82rem; font-weight: 500; }
+.sld-textarea { height: auto; min-height: 6rem; padding: .6rem .75rem; line-height: 1.45; }
+.sld-textarea-code { font-family: var(--font-mono, ui-monospace, monospace); font-size: .75rem; }
+.sld-textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sld-label { font-size: .8rem; font-weight: 600; color: var(--muted-foreground); }
+.sld-switch { width: 2.4rem; height: 1.35rem; border-radius: 999px; border: none; background: var(--input);
+  position: relative; cursor: pointer; transition: background .15s; flex-shrink: 0; }
+.sld-switch[aria-checked="true"] { background: var(--primary); }
+.sld-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1rem; height: 1rem;
+  border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform .15s; }
+.sld-switch[aria-checked="true"]::after { transform: translateX(1.05rem); }
+.sld-table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+/* Nested in a card or a figure the frame is already there. */
+.sld-card .sld-table-wrap, figure .sld-table-wrap, .sld-flat .sld-table-wrap { border: 0; border-radius: 0; background: transparent; }
+.sld-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.sld-table th { text-align: left; font-weight: 600; font-size: .75rem; color: var(--muted-foreground);
+  padding: .65rem .85rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.sld-table td { padding: .7rem .85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.sld-table tbody tr:last-child td { border-bottom: 0; }
+.sld-table-hover tbody tr:hover { background: var(--muted); }
+.sld-table-sentinel { height: 1px; }
+/* Logo spinner: the three layers drop onto the stack in turn, bottom first, then fade to start again. */
+/* The logo on light cards is pure black, white in dark mode; elsewhere it takes the text colour. */
+.sld-mark-ink > svg, .sld-mark-ink > .sld-brand-spinner { color: #000; }
+[data-theme="dark"] .sld-mark-ink > svg, [data-theme="dark"] .sld-mark-ink > .sld-brand-spinner { color: #fff; }
+.sld-brand-spinner { display: inline-grid; place-items: center; flex-shrink: 0; }
+.sld-brand-spinner path { transform-box: view-box; animation: sld-stack 1.4s cubic-bezier(.4, 0, .2, 1) infinite both; }
+.sld-brand-spinner path:nth-of-type(3) { animation-delay: 0s; }
+.sld-brand-spinner path:nth-of-type(2) { animation-delay: .14s; }
+.sld-brand-spinner path:nth-of-type(1) { animation-delay: .28s; }
+@keyframes sld-stack {
+  0% { opacity: 0; transform: translateY(-4px); }
+  30%, 70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: .15; transform: translateY(0); }
+}
+@keyframes sld-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  .sld-brand-spinner path { animation: none; }
+  .sld-brand-spinner svg { animation: sld-pulse 1.6s ease-in-out infinite; }
+}
+.sld-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(40rem 20rem at 10% 0%, color-mix(in srgb, var(--brand-b) 18%, transparent), transparent),
+              radial-gradient(30rem 18rem at 90% 10%, color-mix(in srgb, var(--brand-a) 14%, transparent), transparent); }
+.sld-ambient-subtle { opacity: .55; }
+.sld-tabs { display: inline-flex; align-self: flex-start; gap: .15rem; padding: .2rem; border-radius: var(--radius-control, 10px);
+  background: var(--card); border: 1px solid var(--border); }
+.sld-tab { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: transparent;
+  color: var(--muted-foreground); font: inherit; padding: .35rem .75rem; border-radius: 7px; cursor: pointer;
+  font-size: .82rem; font-weight: 500; }
+.sld-tab:hover { color: var(--foreground); }
+.sld-tab[aria-selected="true"], .sld-tab[aria-pressed="true"] { background: var(--accent); color: var(--foreground);
+  font-weight: 600; }
+.sld-chip { display: inline-flex; align-items: center; gap: .35rem; height: 2.25rem; padding: 0 .8rem;
+  border-radius: var(--radius-control, 10px); border: 1px solid var(--border); background: var(--card); color: var(--muted-foreground);
+  font: inherit; font-size: .82rem; cursor: pointer; }
+.sld-chip:hover { color: var(--foreground); }
+.sld-chip[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--foreground); font-weight: 600; }
+.sld-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Provider logo with its optional name; the AWS wordmark is ink in light mode, near white in dark. */
+.sld-provider { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; line-height: 1; }
+.sld-provider > svg { flex-shrink: 0; color: var(--muted-foreground); }
+.sld-provider[data-provider="aws"] > svg { color: #232f3e; }
+[data-theme="dark"] .sld-provider[data-provider="aws"] > svg { color: #f2f3f5; }
+
+/* A value with its copy button: the button shows on hover or keyboard focus. */
+.sld-copy { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; }
+.sld-copy-value { font-family: var(--font-mono, ui-monospace, monospace); font-size: .75rem; overflow-wrap: anywhere; }
+.sld-copy-button { display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border: 0; border-radius: 4px; background: transparent; color: var(--muted-foreground);
+  cursor: pointer; opacity: 0; }
+.sld-copy:hover .sld-copy-button, .sld-copy-button:focus-visible, tr:hover .sld-copy-button { opacity: 1; }
+.sld-copy-button:hover { background: var(--muted); color: var(--foreground); }
+.sld-copy-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+@media (hover: none) { .sld-copy-button { opacity: 1; } }
+

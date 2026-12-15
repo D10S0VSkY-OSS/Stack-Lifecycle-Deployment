@@ -1,0 +1,117 @@
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.preset {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.preset:hover {
+  border-color: var(--input);
+}
+
+.preset:has(.presetInput:checked) {
+  border-color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.preset:has(.presetInput:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.presetInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.presetName {
+  margin-top: 6px;
+  padding: 0 4px;
+  font-weight: 700;
+  font-size: var(--text-md);
+}
+
+.presetDescription {
+  padding: 0 4px;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+/* The preview reads only primitive tokens: those are the ones its data-flavor redefines. */
+.preview {
+  display: flex;
+  height: 96px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.previewSidebar {
+  width: 26px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+}
+
+.previewBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.previewSample {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.previewLine {
+  height: 5px;
+  width: 70%;
+  border-radius: 99px;
+  background: var(--muted);
+}
+
+.previewPills {
+  display: flex;
+  gap: 6px;
+}
+
+.previewPrimary,
+.previewMuted {
+  width: 34px;
+  height: 12px;
+  border-radius: var(--radius-control);
+}
+
+.previewPrimary {
+  background: var(--primary);
+}
+
+.previewMuted {
+  width: 22px;
+  background: var(--brand-a);
+}

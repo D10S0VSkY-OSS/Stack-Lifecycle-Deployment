@@ -1,0 +1,54 @@
+/* Rendered on the Minimal preset only (filter-bar.tsx). */
+.trigger {
+  border: 0;
+  padding: 0.4rem 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--minimal-label, 0.8125rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-size var(--minimal-slow, 450ms) var(--minimal-ease, ease);
+}
+
+.trigger:hover,
+.trigger:focus-visible {
+  background-size: 100% 1px;
+  outline: none;
+}
+
+.panel {
+  width: min(400px, 100vw);
+  box-shadow: none;
+  border-left: 1px solid var(--foreground);
+}
+
+/* The board stays readable behind the panel: its count is what the filters change. */
+.panel::backdrop {
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+}
+
+.count {
+  margin: 0 0 2rem;
+  color: var(--muted-foreground);
+  font-size: var(--minimal-label, 0.8125rem);
+}
+
+/* The board's inline controls, stacked one per line. */
+.controls {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.controls > :global(.sld-select-inline),
+.controls > :global(.sld-select),
+.controls > div {
+  width: 100%;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}

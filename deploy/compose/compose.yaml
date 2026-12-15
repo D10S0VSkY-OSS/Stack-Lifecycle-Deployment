@@ -1,0 +1,154 @@
+# Cloud Stack, light edition: deploy, approve, schedule and keep state on one host.
+# ./init.sh writes .env with strong secrets; compose.pro.yaml adds the Pro services.
+name: cloudstack
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+
+x-database: &database
+  DB_ENGINE: postgresql+psycopg
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: cloudstack
+  DB_USERNAME: cloudstack
+  DB_PASS: ${SLD_PG_PASSWORD:?run ./init.sh first}
+
+x-queue: &queue
+  BROKER_TYPE: redis
+  BROKER_SERVER: redis
+  BROKER_SERVER_PORT: "6379"
+  BACKEND_TYPE: db+postgresql+psycopg
+  BACKEND_SERVER: postgres
+  BACKEND_DB: cloudstack
+  BACKEND_USER: cloudstack
+  BACKEND_PASSWD: ${SLD_PG_PASSWORD:?run ./init.sh first}
+  SLD_CACHE_SERVER: redis
+
+x-platform: &platform
+  SLD_SECRET_KEY: ${SLD_SECRET_KEY:?run ./init.sh first}
+  SLD_SECRET_VAULT: ${SLD_SECRET_VAULT:?run ./init.sh first}
+  SLD_REMOTE_STATE: http://remote-state:8080
+
+x-api: &api
+  <<: [*database, *queue, *platform]
+  SLD_REMOTE_STATE_TOKEN: ${SLD_REMOTE_STATE_TOKEN:?run ./init.sh first}
+  SLD_STATE_TOKEN_KEY: ${SLD_STATE_TOKEN_KEY:?run ./init.sh first}
+  SLD_MCP_DELEGATION_KEY: ${SLD_MCP_DELEGATION_KEY:?run ./init.sh first}
+  SLD_CLAUDE_CODE_MCP_URL: http://mcp:9009/mcp
+  SLD_SCAN_WORKER: "false"
+  SLD_SSO_WEB_URL: ${SLD_PUBLIC_URL:-http://localhost:3110}
+  SLD_SSO_SIGNUP: ${SLD_SSO_SIGNUP:-false}
+  SLD_SSO_GOOGLE_CLIENT_ID: ${SLD_SSO_GOOGLE_CLIENT_ID:-}
+  SLD_SSO_GOOGLE_CLIENT_SECRET: ${SLD_SSO_GOOGLE_CLIENT_SECRET:-}
+  SLD_SSO_ENTRA_TENANT_ID: ${SLD_SSO_ENTRA_TENANT_ID:-}
+  SLD_SSO_ENTRA_CLIENT_ID: ${SLD_SSO_ENTRA_CLIENT_ID:-}
+  SLD_SSO_ENTRA_CLIENT_SECRET: ${SLD_SSO_ENTRA_CLIENT_SECRET:-}
+
+services:
+  web:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-web:${SLD_VERSION:-4.0.0}
+    build: ../../web
+    environment:
+      API_BASE_URL: http://api:8000
+      SLD_WEB_URL: ${SLD_PUBLIC_URL:-http://localhost:3110}
+      SLD_MCP_PUBLIC_URL: ${SLD_MCP_PUBLIC_URL:-}
+    # Only the portal is published. Behind a TLS proxy keep it on loopback.
+    ports: ["${SLD_WEB_BIND:-127.0.0.1:3110}:3100"]
+    depends_on:
+      api: {condition: service_healthy}
+
+  api:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-api:${SLD_VERSION:-4.0.0}
+    build: ../../sld-api-backend
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v2/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+
+  # Starts the schedules. Same image as the API: it applies the same rules.
+  schedule:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-api:${SLD_VERSION:-4.0.0}
+    command: ["python", "-m", "celery", "-A", "src.scheduler.infrastructure.beat", "worker", "-B", "-Q", "sld-schedules", "-c", "1", "-s", "/tmp/celerybeat-schedule", "--loglevel=INFO"]
+    environment: *api
+    depends_on:
+      api: {condition: service_healthy}
+
+  # Runs the IaC engines. `inline` runs every job next to the vault key: whoever may
+  # deploy can read the stored credentials. Right for one trusted team.
+  worker:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-worker:${SLD_VERSION:-4.0.0}
+    build: ../../sld-worker
+    command: ["celery", "--app", "src.worker.tasks.terraform_worker", "worker", "--loglevel=info", "-c", "${SLD_WORKER_CONCURRENCY:-4}", "-E", "-Q", "any,squad,squad1,squad2"]
+    stop_grace_period: 10m  # let a running apply finish
+    environment:
+      <<: [*queue, *platform]
+      SLD_JOB_RUNNER: inline
+      SLD_GIT_TMOUT: "300"
+    depends_on:
+      api: {condition: service_healthy}
+      remote-state: {condition: service_started}
+
+  remote-state:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-remote-state:${SLD_VERSION:-4.0.0}
+    build: ../../sld-remote-state
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      SLD_REMOTE_STATE_TOKEN: ${SLD_REMOTE_STATE_TOKEN:?run ./init.sh first}
+      SLD_STATE_TOKEN_KEY: ${SLD_STATE_TOKEN_KEY:?run ./init.sh first}
+      SLD_STORAGE_BACKEND: local
+      SLD_STATE_DIR: /data
+    volumes: ["states:/data"]
+
+  # Read-only tools for the assistant and for external MCP clients.
+  mcp:
+    <<: *common
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-mcp:${SLD_VERSION:-4.0.0}
+    build: ../../sld-mcp
+    environment:
+      <<: *database
+      SLD_MCP_DELEGATION_KEY: ${SLD_MCP_DELEGATION_KEY:?run ./init.sh first}
+      SLD_API_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+
+  postgres:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cloudstack
+      POSTGRES_DB: cloudstack
+      POSTGRES_PASSWORD: ${SLD_PG_PASSWORD:?run ./init.sh first}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "cloudstack"]
+      interval: 5s
+      retries: 20
+
+  # Queue, locks and live logs. On disk, so queued jobs survive a restart.
+  redis:
+    <<: *common
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  postgres:
+  redis:
+  states:

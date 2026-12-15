@@ -1,0 +1,4 @@
+# built binary
+/sld-cli
+# exported data
+*.csv

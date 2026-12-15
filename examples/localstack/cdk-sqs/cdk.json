@@ -1,0 +1,7 @@
+{
+  "app": "python app.py",
+  "context": {
+    "queue_name": "sld-cdk-queue",
+    "bucket_name": "sld-cdk-bucket"
+  }
+}

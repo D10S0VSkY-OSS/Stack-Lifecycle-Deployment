@@ -1,37 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import datetime
 import logging
 import sys
 
-import bcrypt
 from sqlalchemy import exc
 from sqlalchemy.orm import Session
 
-import src.users.domain.entities.users as schemas
+import src.users.domain.users as schemas
 import src.users.infrastructure.models as models
 from config.api import settings
-from src.shared.security.vault import get_password_hash, vault_decrypt, vault_encrypt
+from src.assistant.infrastructure import mcp_tokens
+from src.identity.infrastructure import v1_access, v1_sync
+from src.identity.infrastructure.role_rollout import stored_role_keys
+from src.shared.security.vault import get_password_hash
 
 logging.getLogger("uvicorn.error").propagate = False
 logging.basicConfig(stream=sys.stdout, level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 hashing_passwd = get_password_hash
-
-
-@vault_encrypt
-def encrypt(secreto):
-    try:
-        return secreto
-    except Exception as err:
-        raise err
-
-
-@vault_decrypt
-def decrypt(secreto):
-    try:
-        return secreto
-    except Exception as err:
-        raise err
 
 
 def is_active(db: Session, user: schemas.UserCreate) -> bool:
@@ -42,17 +30,29 @@ def is_active(db: Session, user: schemas.UserCreate) -> bool:
 
 
 def is_superuser(db: Session, user: schemas.UserCreate) -> bool:
-    try:
-        super_role = ["yoda", "darth_vader"]
-        return bool(set(user.role).intersection(super_role))
-    except Exception as err:
-        raise err
+    """Owner or devops in the request's workspace (Casbin); no workspace, no rights."""
+    return v1_access.is_superuser(db, user)
 
 
 def is_master(db: Session, user: schemas.UserCreate) -> bool:
+    """Owner of the request's workspace (Casbin); no workspace, no rights."""
+    return v1_access.is_owner(db, user)
+
+
+def is_v1_master(db: Session, user: schemas.UserCreate) -> bool:
+    """Owner or v1 admin-capability holder: users list, integrations, activity."""
+    return v1_access.is_v1_master(db, user)
+
+
+def is_global_v1_master(db: Session, user: schemas.UserCreate) -> bool:
+    """is_v1_master in default only: settings are global rows."""
+    return v1_access.is_global_v1_master(db, user)
+
+
+def is_pending(db: Session, user: schemas.UserCreate) -> bool:
+    """A self-registered user awaiting an admin to grant a role and squad(s)."""
     try:
-        master_role = ["yoda"]
-        return bool(set(user.role).intersection(master_role))
+        return "pending" in set(user.role)
     except Exception as err:
         raise err
 
@@ -66,74 +66,29 @@ def get_user_by_username(db: Session, username: str):
 
 def get_user_by_id(db: Session, id: int):
     try:
-        return db.query(models.User).filter(models.User.id == id).first()
-    except Exception as err:
-        raise err
-
-
-def get_user_by_username_squad(db: Session, username: str):
-    try:
-        return db.query(models.User).filter(models.User.username == username).first()
-    except Exception as err:
-        raise err
-
-
-def get_user_by_id_squad(db: Session, id: int):
-    try:
-        return db.query(models.User).filter(models.User.id == id).first()
-    except Exception as err:
-        raise err
-
-
-def get_users_by_squad(db: Session, squad: str, skip: int = 0, limit: int = 100):
-    try:
-        from sqlalchemy import func
-
-        result = []
-        for i in squad:
-            a = f'["{i}"]'
-            result.extend(
-                db.query(models.User).filter(func.json_contains(models.User.squad, a) == 1).all()
-            )
-        return set(result)
-    except Exception as err:
-        raise err
-
-
-def get_users(db: Session, skip: int = 0, limit: int = 100):
-    try:
-        return db.query(models.User).offset(skip).limit(limit).all()
+        # `id` may arrive as a string (the JWT `sub`). Postgres won't coerce
+        # str->int in a comparison the way MySQL did, so cast explicitly.
+        return db.query(models.User).filter(models.User.id == int(id)).first()
+    except TypeError, ValueError:
+        return None
     except Exception as err:
         raise err
 
 
 def create_init_user(db: Session, password: str):
-    db_user_schedule = models.User(
-        username=settings.BOT,
-        fullname="Bot sld-schedule service",
-        email=f"{settings.BOT}@internal.local",
-        squad=["*"],
-        role=["yoda", "R2-D2"],
-        is_active=True,
-        created_at=datetime.datetime.now(),
-        password=hashing_passwd(settings.BOTC),
-    )
-
     db_user = models.User(
         username=settings.INIT_USER.get("username"),
         fullname=settings.INIT_USER.get("fullname"),
         email=settings.INIT_USER.get("email"),
         squad=["*"],
-        role=["yoda"],
+        role=stored_role_keys(db.connection(), ["owner"]),
         is_active=True,
         created_at=datetime.datetime.now(),
         password=hashing_passwd(password),
     )
     try:
-        db.add(db_user_schedule)
         db.add(db_user)
         db.commit()
-        db.refresh(db_user_schedule)
         db.refresh(db_user)
         return db_user
     except Exception as err:
@@ -142,6 +97,7 @@ def create_init_user(db: Session, password: str):
 
 def create_user(db: Session, user: schemas.UserCreate):
     db_user = models.User(**user.dict())
+    # user.role holds the keys the handler checked (v1_access.stored_roles): as given.
     db_user.password = hashing_passwd(user.password)
     db_user.created_at = datetime.datetime.now()
     try:
@@ -156,8 +112,11 @@ def create_user(db: Session, user: schemas.UserCreate):
 
 
 def update_user(db: Session, user_id: int, user: schemas.UserUpdate):
-    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    # Coerce to int: PostgreSQL won't compare integer id == varchar (the id may
+    # arrive as a string from the path param / JWT sub), unlike MySQL.
+    db_user = db.query(models.User).filter(models.User.id == int(user_id)).first()
     db_user.updated_at = datetime.datetime.now()
+    previous_roles = db_user.role  # as stored: sync_member reads it with as_list
     check_None = [None, "", "string"]
     if user.password not in check_None:
         db_user.password = hashing_passwd(user.password)
@@ -170,20 +129,23 @@ def update_user(db: Session, user_id: int, user: schemas.UserUpdate):
     if user.squad not in check_None:
         db_user.squad = user.squad
     if user.role not in check_None:
-        db_user.role = user.role
+        db_user.role = user.role  # already the checked, stored keys (stored_roles)
     if user.is_active not in check_None:
         db_user.is_active = user.is_active
+    if db_user.is_active is False:  # a deactivated user's MCP tokens die at once
+        mcp_tokens.revoke_all_of(db.connection(), db_user.id)
     try:
         db.add(db_user)
         db.commit()
         db.refresh(db_user)
+        v1_sync.resync_user(db, db_user, previous_roles)
         return db_user
     except Exception as err:
         raise err
 
 
 def password_reset(db: Session, user_id: int, password: schemas.PasswordReset):
-    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    db_user = db.query(models.User).filter(models.User.id == int(user_id)).first()
     db_user.updated_at = datetime.datetime.now()
 
     check_None = [None, "", "string"]
@@ -199,7 +161,7 @@ def password_reset(db: Session, user_id: int, password: schemas.PasswordReset):
 
 
 def delete_user_by_id(db: Session, id: int):
-    db.query(models.User).filter(models.User.id == id).delete()
+    db.query(models.User).filter(models.User.id == int(id)).delete()
     try:
         db.commit()
         return {id: "deleted"}
@@ -216,9 +178,55 @@ def delete_user_by_name(db: Session, username: str):
         raise err
 
 
-def check_username_password(db: Session, user: schemas.UserAuthenticate):
-    db_user_info: models.User = get_user_by_username(db, username=user.username)
+# --- API keys ---------------------------------------------------------------
+import hashlib  # noqa: E402
+import secrets  # noqa: E402
+
+
+def hash_api_key(raw: str) -> str:
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def create_api_key(db: Session, user_id: int, name: str) -> tuple[models.ApiKey, str]:
+    raw = "sld_" + secrets.token_urlsafe(32)
+    db_key = models.ApiKey(
+        user_id=user_id,
+        name=name,
+        prefix=raw[:12],
+        key_hash=hash_api_key(raw),
+        created_at=datetime.datetime.now(),
+    )
+    db.add(db_key)
+    db.commit()
+    db.refresh(db_key)
+    return db_key, raw
+
+
+def get_api_key_by_hash(db: Session, raw: str):
+    return (
+        db.query(models.ApiKey)
+        .filter(models.ApiKey.key_hash == hash_api_key(raw))
+        .filter(models.ApiKey.revoked == False)  # noqa: E712
+        .first()
+    )
+
+
+def revoke_api_key(db: Session, user_id: int, key_id: int):
+    key = (
+        db.query(models.ApiKey)
+        .filter(models.ApiKey.id == key_id, models.ApiKey.user_id == user_id)
+        .first()
+    )
+    if key is None:
+        return None
+    key.revoked = True
+    db.commit()
+    return key
+
+
+def touch_api_key(db: Session, key: models.ApiKey):
     try:
-        return bcrypt.checkpw(user.password.encode("utf-8"), db_user_info.password.encode("utf-8"))
-    except Exception as err:
-        raise err
+        key.last_used_at = datetime.datetime.now()
+        db.commit()
+    except Exception:
+        db.rollback()

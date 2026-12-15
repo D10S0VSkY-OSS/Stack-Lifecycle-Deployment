@@ -1,0 +1,203 @@
+/* The Kiboop. The launcher sets --lx/--ly (-1..1) to where the pointer is: the eyes follow. */
+.kiboop {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 95%;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+.torso,
+.hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Behind the body: when it turns, the cut edge tucks in under the torso. */
+.hand {
+  transition: transform 0.4s ease;
+}
+
+.eye {
+  position: absolute;
+  transform: translate(calc(var(--lx, 0) * 14%), calc(var(--ly, 0) * 10%));
+  transition: transform 0.25s ease-out;
+}
+
+.pupil {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #3a2a24 0 35%, #120c0a 75%);
+  transform-origin: 50% 60%;
+  animation: blink 5.2s infinite;
+  transition: transform 0.3s ease, border-radius 0.3s ease;
+}
+
+/* The glint that makes the eyes look wet and alive. */
+.pupil::after {
+  position: absolute;
+  top: 16%;
+  left: 22%;
+  width: 34%;
+  height: 28%;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  opacity: 0.95;
+}
+
+.zzz {
+  position: absolute;
+  top: -4%;
+  right: -2%;
+  display: none;
+  font: 700 1em / 1 system-ui, sans-serif;
+  color: var(--foreground);
+  text-shadow: 0 1px 2px var(--background);
+}
+
+.zzz span {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  animation: drift 3.6s ease-in infinite;
+}
+
+.zzz span:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.zzz span:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+/* Asleep: eyes shut into thin lids, slow deep breaths, z's floating off. */
+.kiboop[data-mood="sleeping"] .pupil {
+  border-radius: 0 0 50% 50%;
+  transform: scaleY(0.14);
+  animation: none;
+}
+
+.kiboop[data-mood="sleeping"] .pupil::after {
+  opacity: 0;
+}
+
+.kiboop[data-mood="sleeping"] .eye {
+  transform: translateY(18%);
+}
+
+.kiboop[data-mood="sleeping"] .body {
+  animation: snore 4.8s ease-in-out infinite;
+}
+
+.kiboop[data-mood="sleeping"] .zzz {
+  display: block;
+}
+
+/* Thinking while it replies: the eyes wander, the body bobs along. */
+.kiboop[data-mood="counting"] .eye {
+  animation: ponder 2.4s ease-in-out infinite;
+}
+
+.kiboop[data-mood="counting"] .body {
+  animation: bob 0.9s ease-in-out infinite;
+}
+
+/* A reply that drags on: a cross squint and a little shake. */
+.kiboop[data-mood="angry"] .pupil {
+  transform: scaleY(0.55) translateY(18%);
+  border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
+}
+
+.kiboop[data-mood="angry"] .body {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+/* Notices waiting: wide eyes. */
+.kiboop[data-mood="worried"] .pupil {
+  transform: scale(1.12);
+}
+
+.kiboop[data-waving] .hand {
+  animation: wave 2.4s ease-in-out;
+}
+
+.kiboop[data-waving] .body {
+  animation: lean 2.4s ease-in-out;
+}
+
+.kiboop[data-still] *,
+.kiboop[data-still] .body {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kiboop *,
+  .kiboop .body,
+  .kiboop[data-mood] .body,
+  .kiboop[data-mood] .eye,
+  .kiboop[data-waving] .hand {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 0.985); }
+}
+
+@keyframes snore {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  50% { transform: scale(1.035, 0.97) translateY(1.5%); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4%); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes lean {
+  0%, 100% { transform: rotate(0); }
+  20%, 80% { transform: rotate(-4deg); }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes ponder {
+  0%, 100% { transform: translate(-16%, -14%); }
+  50% { transform: translate(16%, -14%); }
+}
+
+/* --reach (set per avatar) is the top of the wave; the hand swings 25 degrees below it. */
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  18%, 42%, 66% { transform: rotate(var(--reach, -125deg)); }
+  30%, 54%, 82% { transform: rotate(calc(var(--reach, -125deg) + 25deg)); }
+}
+
+@keyframes drift {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(40%, -160%) scale(1.2); }
+}

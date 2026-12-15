@@ -1,0 +1,83 @@
+.sld-shell { display: grid; grid-template-columns: auto 1fr; min-height: 100vh; }
+/* Only the link list scrolls; brand, footer and toggle stay pinned. Inside the sidebar the
+   shadcn tokens are re-scoped to the --sidebar-* ones, so anything placed there (search,
+   menus, avatars, badges) reads on a paper or a dark brand band alike. */
+.sld-sidebar { position: sticky; top: var(--sidebar-inset); height: calc(100vh - 2 * var(--sidebar-inset));
+  margin: var(--sidebar-inset) 0 var(--sidebar-inset) var(--sidebar-inset); width: 256px;
+  display: flex; flex-direction: column; padding: .9rem .75rem .75rem;
+  --foreground: var(--sidebar-fg); --muted-foreground: var(--sidebar-muted); --border: var(--sidebar-border);
+  --input: var(--sidebar-border); --muted: var(--sidebar-hover); --accent: var(--sidebar-active);
+  --card: var(--sidebar-surface); --focus: var(--sidebar-fg);
+  background: var(--sidebar-bg); color: var(--sidebar-fg); border-right: 1px solid var(--sidebar-border);
+  border-radius: var(--sidebar-radius); font-family: var(--font-sidebar, inherit);
+  transition: width .2s var(--ease); }
+.sld-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  min-height: 40px; padding: 0 .15rem 0 .4rem; margin-bottom: .9rem; }
+.sld-sidebar-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -.25rem; padding: 0 .25rem;
+  scrollbar-width: thin; scrollbar-color: var(--sidebar-border) transparent; }
+.sld-sidebar-footer { display: flex; flex-direction: column; gap: .5rem; padding-top: .6rem;
+  border-top: 1px solid var(--sidebar-border); }
+.sld-sidebar-toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 32px; height: 32px; border: 0; border-radius: var(--radius-control, 10px); background: transparent;
+  color: var(--sidebar-muted); cursor: pointer; }
+.sld-sidebar-toggle:hover { background: var(--sidebar-hover); color: var(--sidebar-fg); }
+.sld-sidebar-toggle:focus-visible, .sld-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sld-brand { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.sld-brand-icon { display: inline-flex; flex-shrink: 0; }
+.sld-brand-icon img { display: block; width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+.sld-brand-title { font-family: var(--font-sidebar, var(--font-display)); font-weight: 700; font-size: 1.2rem;
+  line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sld-brand-subtitle { font-size: .7rem; color: var(--sidebar-muted); }
+.sld-section { margin-bottom: .9rem; display: flex; flex-direction: column; gap: 2px; }
+.sld-section-label { font-size: .75rem; font-weight: 600;
+  color: var(--sidebar-muted); padding: .3rem .65rem; }
+.sld-link { position: relative; display: flex; align-items: center; gap: .7rem; width: 100%; height: 38px;
+  padding: 0 .65rem; border: 0; border-radius: var(--radius-control, 10px); background: transparent;
+  color: var(--sidebar-fg); text-decoration: none; font: inherit; font-size: .875rem; white-space: nowrap;
+  text-align: left; cursor: pointer; }
+.sld-link-icon { display: inline-flex; flex-shrink: 0; width: 20px; height: 20px; align-items: center;
+  justify-content: center; color: var(--sidebar-muted); }
+.sld-link-icon svg { width: 20px; height: 20px; stroke-width: 1.75; }
+.sld-link-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sld-link:hover { background: var(--sidebar-hover); }
+.sld-link[data-active="true"] { background: var(--sidebar-active); font-weight: 650; }
+.sld-link[data-active="true"]::before { content: ""; position: absolute; left: -.25rem; top: 9px; bottom: 9px;
+  width: 3px; border-radius: 3px; background: var(--sidebar-marker); }
+.sld-link[data-active="true"] .sld-link-icon { color: var(--sidebar-fg); }
+.sld-link-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-flex;
+  align-items: center; justify-content: center; font-size: .7rem; font-weight: 600; font-family: var(--font-mono);
+  background: var(--sidebar-active); color: var(--sidebar-fg); }
+/* The icon rail exists on desktop only; the mobile drawer always shows labels. */
+@media (min-width: 901px) {
+  .sld-sidebar[data-collapsed="true"] { width: 68px; padding-inline: .6rem; }
+  .sld-sidebar[data-collapsed="true"] .sld-hide-collapsed { display: none; }
+  .sld-sidebar[data-collapsed="true"] .sld-sidebar-head { flex-direction: column; justify-content: center; padding: 0; }
+  .sld-sidebar[data-collapsed="true"] .sld-link { justify-content: center; padding: 0; width: 44px; margin: 0 auto; }
+  .sld-sidebar[data-collapsed="true"] .sld-section { padding-top: .5rem; border-top: 1px solid var(--sidebar-border); }
+  .sld-sidebar[data-collapsed="true"] .sld-link-badge { position: absolute; top: 3px; right: 3px; min-width: 8px;
+    height: 8px; padding: 0; font-size: 0; background: var(--status-orange); }
+}
+.sld-main { min-width: 0; }
+.sld-mobile-toggle { display: none; position: fixed; left: 1rem; top: 1rem; z-index: 50; width: 36px; height: 36px; padding: 0; }
+@media (max-width: 900px) {
+  .sld-shell { grid-template-columns: 1fr; }
+  .sld-sidebar { position: fixed; z-index: 40; left: 0; top: 0; height: 100vh; margin: 0; border-radius: 0; width: 280px;
+    padding-inline: .75rem; transform: translateX(-100%); transition: transform .2s var(--ease); box-shadow: var(--shadow-card); }
+  .sld-sidebar[data-mobile-open="true"] { transform: none; }
+  .sld-sidebar-toggle { display: none; }
+  .sld-sidebar-head { padding-left: 3rem; }
+  .sld-mobile-toggle { display: inline-flex; }
+}
+/* Page content plus the optional right-hand panel (live logs). */
+.sld-workspace { display: flex; min-height: 100vh; align-items: stretch; }
+/* Every page title uses the display face, with or without PageHeader. */
+.sld-main h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.85rem; line-height: 1.15;
+  letter-spacing: -.01em; margin: 0; color: var(--foreground); }
+/* Links read as text with a soft underline; buttons that are links never underline. */
+/* In the base layer, so utilities and component styles still colour a link when they mean to. */
+@layer base {
+  .sld-main a:not(.sld-btn) { color: inherit; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+  .sld-main a:not(.sld-btn):hover { text-decoration-color: currentColor; }
+  a.sld-btn { text-decoration: none; }
+}

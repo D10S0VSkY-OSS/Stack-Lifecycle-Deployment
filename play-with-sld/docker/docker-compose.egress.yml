@@ -1,0 +1,25 @@
+# Egress proxy for the container job runner.
+# Opt-in with SLD_JOB_RUNNER=container: add this file to COMPOSE_FILE in docker/.env.
+# The worker gives every job its own internal network and attaches this container
+# (by name, SLD_RUNNER_EGRESS=sld-egress) to it; jobs reach only the hosts below.
+# Private addresses are refused unless an exact host:port names them (remote-state).
+# SLD_COIN_HOST (e.g. finops.example.com): Coin's API host, only when plan costs use Coin.
+services:
+  sld-egress:
+    image: d10s0vsky/sld-worker:latest
+    container_name: sld-egress
+    entrypoint: ["python", "-m", "src.worker.runners.egress_proxy"]
+    environment:
+      SLD_EGRESS_ALLOW: >-
+        .amazonaws.com,.azure.com,.microsoftonline.com,.googleapis.com,registry.terraform.io,releases.hashicorp.com,registry.opentofu.org,github.com,.githubusercontent.com,galaxy.ansible.com,remote-state:8080,${SLD_COIN_HOST:-}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "10000:10000"
+    restart: unless-stopped
+    depends_on: [remote-state]
+
+  worker:
+    environment:
+      SLD_RUNNER_EGRESS: sld-egress
+    depends_on: [sld-egress]

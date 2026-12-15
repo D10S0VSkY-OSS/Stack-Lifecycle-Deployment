@@ -1,0 +1,14 @@
+# GitHub Pages builds this folder (Settings > Pages > Deploy from a branch > /docs).
+# Every .md is a page; the menu is _data/nav.yml. Preview: see DEVELOP.md.
+title: Cloud Stack
+description: Deploy, govern, secure and pay for your infrastructure from one self-hosted portal.
+url: https://d10s0vsky-oss.github.io
+baseurl: /Stack-Lifecycle-Deployment
+repository: D10S0VSkY-OSS/Stack-Lifecycle-Deployment
+lang: en
+exclude: [assistant-contract.md]
+defaults:
+  - scope: {path: ""}
+    values: {layout: doc}
+kramdown:
+  toc_levels: 2..2

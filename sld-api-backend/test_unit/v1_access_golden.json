@@ -1,0 +1,2690 @@
+{
+ "service@all": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "service@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "auditor@all": {
+  "DELETE /stacks/no-such-stack": [
+   403,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": true,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   403,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   403,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   403,
+   null,
+   null
+  ]
+ },
+ "auditor@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   403,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": true,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   403,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   403,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   403,
+   null,
+   null
+  ]
+ },
+ "cap_admin@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": true,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   1,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   200,
+   0,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   200,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   201,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   201,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_deploy@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_manage_billing@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": true,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_manage_integrations@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": true,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_manage_security@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": true,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_manage_stacks@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": true,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_manage_users@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": true,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "cap_read@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "admin+auditor@all": {
+  "DELETE /stacks/no-such-stack": [
+   403,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": false,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   0,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   403,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   403,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   403,
+   null,
+   null
+  ]
+ },
+ "admin@all": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": false,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   0,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   200,
+   1,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "admin@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": false,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   1,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   1,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   201,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "finops@all": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": true,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "finops@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": true,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "developer+finops@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "developer@all": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   200,
+   0,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "developer@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": true,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "unknown_role@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": false,
+    "manage_billing": false,
+    "manage_integrations": false,
+    "manage_security": false,
+    "manage_stacks": false,
+    "manage_users": false,
+    "master": false,
+    "read": false,
+    "superuser": false
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   403,
+   null,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   403,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   403,
+   null,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "owner+auditor@all": {
+  "DELETE /stacks/no-such-stack": [
+   403,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": true,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   0,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   200,
+   0,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   200,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   403,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   403,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   403,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/": [
+   403,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   403,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   403,
+   null,
+   null
+  ]
+ },
+ "owner@all": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": true,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   1,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   200,
+   0,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   200,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   201,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   201,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ },
+ "owner@squad1": {
+  "DELETE /stacks/no-such-stack": [
+   404,
+   null,
+   null
+  ],
+  "GET /_gates": [
+   200,
+   null,
+   {
+    "deploy": true,
+    "manage_billing": true,
+    "manage_integrations": true,
+    "manage_security": true,
+    "manage_stacks": true,
+    "manage_users": true,
+    "master": true,
+    "read": true,
+    "superuser": true
+   }
+  ],
+  "GET /accounts/aws/": [
+   200,
+   0,
+   null
+  ],
+  "GET /activity/all": [
+   200,
+   1,
+   null
+  ],
+  "GET /budgets/": [
+   200,
+   0,
+   null
+  ],
+  "GET /integrations/": [
+   200,
+   0,
+   null
+  ],
+  "GET /roles/": [
+   200,
+   15,
+   null
+  ],
+  "GET /scans/": [
+   200,
+   0,
+   null
+  ],
+  "GET /settings/": [
+   200,
+   null,
+   null
+  ],
+  "GET /stacks/": [
+   500,
+   null,
+   null
+  ],
+  "GET /users/": [
+   200,
+   2,
+   null
+  ],
+  "GET /users/api-keys": [
+   200,
+   0,
+   null
+  ],
+  "GET /workflows/": [
+   200,
+   0,
+   null
+  ],
+  "POST /budgets/": [
+   422,
+   null,
+   null
+  ],
+  "POST /integrations/": [
+   422,
+   null,
+   null
+  ],
+  "POST /roles/": [
+   201,
+   null,
+   null
+  ],
+  "POST /stacks/": [
+   422,
+   null,
+   null
+  ],
+  "POST /users/": [
+   201,
+   null,
+   null
+  ],
+  "POST /users/api-keys": [
+   201,
+   null,
+   null
+  ],
+  "POST /workflows/": [
+   422,
+   null,
+   null
+  ]
+ }
+}

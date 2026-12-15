@@ -1,0 +1,90 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.unread {
+  border-inline-start: 3px solid var(--primary);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.title {
+  margin: var(--space-2) 0 var(--space-1);
+  font-weight: 600;
+}
+
+.body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.drivers {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.driversTitle {
+  margin: 0 0 var(--space-1);
+  font-weight: 600;
+}
+
+.driverList {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.driverDimension {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.link {
+  font-size: var(--text-sm);
+  margin-inline-end: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.switchRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}

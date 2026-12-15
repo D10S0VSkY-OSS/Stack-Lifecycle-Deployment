@@ -1,0 +1,29 @@
+# Pulumi YAML (no language runtime needed). State lives in a LocalStack S3
+# bucket (the stack's backend_url engine option); LocalStack-only provider.
+name: sld-localstack-sqs
+runtime: yaml
+description: SQS queue on LocalStack, deployed by SLD's pulumi engine
+config:
+  queueName:
+    type: string
+resources:
+  localstack:
+    type: pulumi:providers:aws
+    properties:
+      region: us-east-1
+      accessKey: test
+      secretKey: test
+      skipCredentialsValidation: true
+      skipRequestingAccountId: true
+      skipMetadataApiCheck: true
+      endpoints:
+        - sqs: http://localstack:4566
+          sts: http://localstack:4566
+  queue:
+    type: aws:sqs:Queue
+    properties:
+      name: ${queueName}
+    options:
+      provider: ${localstack}
+outputs:
+  queueUrl: ${queue.url}

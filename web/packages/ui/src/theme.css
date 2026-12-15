@@ -1,0 +1,130 @@
+/* SLD tokens (light + dark). Names follow the shadcn convention the app uses. These are the
+   "Embudo" preset; the others live in themes/*.css, scoped by data-flavor. The selector on
+   [data-flavor="embudo"] lets a settings card preview it inside another preset. */
+:root, [data-flavor="embudo"] {
+  --background: #f6f7f9;
+  --foreground: #14161b;
+  --card: #ffffff;
+  --muted: #f1f2f5;
+  --muted-foreground: #5f6573;
+  --border: #e6e8ec;
+  --input: #dcdfe5;
+  --primary: #16181d;
+  --primary-foreground: #ffffff;
+  --accent: #eff0f3;
+  --destructive: #dc2626;
+  --success: #15803d;
+  --warning: #c2410c;
+  /* Status palette: slate, cyan, ink, green, orange. */
+  --status-slate: #64748b;
+  --status-cyan: #06b6d4;
+  --status-ink: #1e2230;
+  --status-green: #10b981;
+  --status-orange: #f59e0b;
+  --brand-a: #ef4565;
+  --brand-b: #7c3aed;
+  --radius: 14px;
+  --radius-control: 10px;
+  /* Cards stay flat here; presets with raised cards set a soft shadow. */
+  --card-shadow: none;
+  --font-display: var(--font-face-display, "Source Serif 4"), ui-serif, Georgia, serif;
+  /* The sidebar: paper by default, a brand band in Volt and kiboUP. Background may be a
+     gradient; the rest re-scope the shadcn tokens inside it (layout.css). */
+  --sidebar-bg: var(--card);
+  --sidebar-fg: var(--foreground);
+  --sidebar-muted: var(--muted-foreground);
+  --sidebar-hover: var(--muted);
+  --sidebar-active: var(--accent);
+  --sidebar-border: var(--border);
+  --sidebar-surface: var(--card);
+  --sidebar-marker: transparent;
+  --sidebar-inset: 0px;
+  --sidebar-radius: 0px;
+}
+[data-theme="dark"], [data-flavor="embudo"][data-theme="dark"] {
+  --background: #0f1115;
+  --foreground: #eceef2;
+  --card: #171a20;
+  --muted: #1f2229;
+  --muted-foreground: #a0a6b2;
+  --border: #272b33;
+  --input: #343944;
+  --primary: #f1f2f5;
+  --primary-foreground: #121418;
+  --accent: #252830;
+  --success: #4ade80;
+  --warning: #fb923c;
+  --status-ink: #c9ced8;
+  --sidebar-bg: var(--card);
+  --sidebar-fg: var(--foreground);
+  --sidebar-muted: var(--muted-foreground);
+  --sidebar-hover: var(--muted);
+  --sidebar-active: var(--accent);
+  --sidebar-border: var(--border);
+  --sidebar-surface: var(--card);
+}
+
+/* Shared layout tokens used by the floating panels, dialogs, charts and the assistant. */
+:root {
+  --surface: var(--card);
+  --card-raised: var(--card);
+  --fg: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --primary-fg: var(--primary-foreground);
+  --focus: var(--primary);
+  --danger: var(--destructive);
+  --bg: var(--background);
+  --bg-green: color-mix(in srgb, var(--success) 14%, var(--card));
+  --pink: color-mix(in srgb, var(--brand-a) 16%, var(--card));
+  --accent-teal: #0e7490;
+  --primary-dimmed: color-mix(in srgb, var(--primary) 16%, transparent);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --text-xs: 0.72rem;
+  --text-sm: 0.82rem;
+  --text-md: 0.92rem;
+  --text-lg: 1.05rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Cards stay flat; this shadow is for popovers, dialogs and drawers. */
+  --shadow-card: 0 1px 2px rgb(20 22 27 / 0.05), 0 12px 32px -12px rgb(20 22 27 / 0.22);
+  --chart-1: #7c3aed;
+  --chart-2: #ef4565;
+  --chart-3: #0ea5e9;
+  --chart-4: #16a34a;
+  --chart-5: #f59e0b;
+  --chart-6: #db2777;
+  --chart-7: #64748b;
+  --chart-8: #14b8a6;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --accent-teal: #67e8f9;
+  --chart-1: #a78bfa;
+  --chart-2: #fb7185;
+  --chart-3: #38bdf8;
+  --chart-4: #4ade80;
+  --chart-5: #fbbf24;
+  --chart-6: #f472b6;
+  --chart-7: #94a3b8;
+  --chart-8: #2dd4bf;
+  color-scheme: dark;
+}
+.sld-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sld-icon-btn { width: 36px; min-height: 36px; padding: 0; }
+.sld-icon-btn.sld-btn-sm { width: 30px; min-height: 30px; }

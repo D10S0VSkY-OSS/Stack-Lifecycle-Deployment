@@ -1,12 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import datetime
 
-from sqlalchemy import Column, DateTime, Integer, LargeBinary, String, Text
+from sqlalchemy import Column, DateTime, Integer, LargeBinary, Sequence, String, Text
 
 from config.database import Base
+from src.shared_kernel.infrastructure.tenant import project_column, workspace_column
 
 
 class Tasks(Base):
     __tablename__ = "tasks"
+    workspace_id = workspace_column()
+    project_id = project_column()
     task_id = Column(String(300), primary_key=True)
     task_name = Column(String(100))
     user_id = Column(Integer)
@@ -19,7 +25,12 @@ class Tasks(Base):
 
 class CeleryTaskMeta(Base):
     __tablename__ = "celery_taskmeta"
-    id = Column(Integer, primary_key=True, autoincrement=True)
+    # Celery's DB backend inserts the id via nextval('task_id_sequence'). On Postgres
+    # a bare autoincrement creates a *different* sequence (celery_taskmeta_id_seq), so
+    # Celery's INSERT fails with 'relation "task_id_sequence" does not exist' and task
+    # results never persist (deploys/imports hang). Bind the same named sequence so
+    # create_all() provisions it. (MySQL ignored this — AUTO_INCREMENT, no sequences.)
+    id = Column(Integer, Sequence("task_id_sequence"), primary_key=True, autoincrement=True)
     task_id = Column(String(155), unique=True)
     status = Column(String(50))
     result = Column(LargeBinary)

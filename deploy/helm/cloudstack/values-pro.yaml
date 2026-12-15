@@ -1,0 +1,6 @@
+# Cloud Stack, Pro edition: scans and governance, OPA policies and a durable queue.
+scanner: {enabled: true}
+opa: {enabled: true}
+rabbitmq: {enabled: true}
+worker: {replicas: 2}
+web: {replicas: 2}

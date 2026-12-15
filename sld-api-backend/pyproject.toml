@@ -1,9 +1,9 @@
 [project]
 name = "sld-api-backend"
-version = "3.6.3"
+version = "3.7.0"
 description = "Stack Lifecycle Deployment API Backend"
-requires-python = ">=3.11"
-license = { text = "MIT" }
+requires-python = ">=3.14"
+license = { text = "Apache-2.0" }
 authors = [
     { name = "D10S0VSkY" }
 ]
@@ -11,49 +11,57 @@ keywords = ["terraform", "ansible", "cloud", "deployment", "lifecycle"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
 ]
 
 dependencies = [
-    "bcrypt==4.0.1",
-    "boto3==1.35.80",
-    "celery==5.5.3",
-    "click==8.1.8",
-    "cryptography==46.0.2",
-    "dependency-injector==4.43.0",
-    "email-validator==2.2.0",
-    "fastapi==0.118.0",
-    "Jinja2==3.1.4",
-    "mysqlclient==2.2.6",
-    "passlib[bcrypt]==1.7.4",
+    "bcrypt==5.0.0",
+    "boto3==1.43.24",
+    "celery==5.7.0",
+    "click==8.4.1",
+    "croniter==6.2.2",
+    "tzdata>=2025.1",
+    "cryptography==50.0.0",
+    "dependency-injector==4.49.0",
+    "email-validator==2.3.0",
+    "ag-ui-protocol==1.0.0",
+    "fastapi==0.136.3",
+    "httpx==0.28.1",
+    "Jinja2==3.1.6",
+    "packaging>=24",  # kombu needs it when the queue is Redis and does not declare it
+    "psycopg[binary]>=3.2",
     "password-strength==0.0.3.post2",
-    "pydantic==2.10.3",
-    "pydantic-settings==2.6.1",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.14.1",
+    "PyJWT==2.14.0",
+    # HCL parsers used only by the worker; kept at current pins and revisited
+    # (with worker tests) during the worker extraction. Bumping python-hcl2 to
+    # 8.x changes the parse API and is not validated here.
     "pyhcl==0.4.5",
-    "python-dateutil==2.9.0.post0",
-    "python-dotenv==1.0.1",
     "python-hcl2==7.3.1",
-    "python-jose==3.5.0",
-    "python-multipart==0.0.20",
-    "PyYAML==6.0.2",
-    "redis==6.4.0",
-    "requests==2.32.3",
-    "SQLAlchemy==2.0.36",
-    "uvicorn==0.37.0",
-    "croniter==6.0.0",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.2.2",
+    "python-multipart==0.0.32",
+    "PyYAML==6.0.3",
+    "redis==8.0.0",
+    "requests==2.34.2",
+    "SQLAlchemy==2.0.50",
+    "uvicorn==0.49.0",
+    "pycasbin>=2.8,<3",
+    "pillow==13.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest==8.3.4",
-    "pytest-cov",
-    "pytest-asyncio",
-    "black",
-    "ruff",
-    "mypy",
+    "pytest==9.0.3",
+    "pytest-cov==7.1.0",
+    "pytest-asyncio==1.4.0",
+    "httpx==0.28.1",
+    "PyMySQL==1.1.1",
+    "ruff==0.15.16",
+    "mypy==2.1.0",
 ]
 
 [build-system]
@@ -63,14 +71,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
 
-[tool.uv]
-dev-dependencies = [
-    "pytest==8.3.4",
-]
-
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [
@@ -86,25 +89,22 @@ ignore = [
     "E501", # line too long
     "B008", # do not perform function calls in argument defaults
     "C901", # too complex
+    "B904", # exception chaining (raise ... from) — not enforced project-wide
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
 
-[tool.black]
-line-length = 100
-target-version = ['py311']
-include = '\.pyi?$'
-
 [tool.pytest.ini_options]
-testpaths = ["test"]
+testpaths = ["test_unit"]
+pythonpath = ["."]
 python_files = "test_*.py"
 python_classes = "Test*"
 python_functions = "test_*"
 addopts = "-v --strict-markers"
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.14"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false

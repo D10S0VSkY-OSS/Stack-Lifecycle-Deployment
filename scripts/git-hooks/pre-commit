@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#
+# pre-commit guard — block committing real secrets.
+#
+# Rejects the commit if any STAGED file is a dotenv file (.env, .env.local,
+# foo.env …) other than a *.env.example template, or if staged content contains
+# obvious secret material (private keys, AWS keys, OpenAI/Anthropic keys, etc.).
+#
+# Install once:  ./scripts/install-git-hooks.sh   (or: git config core.hooksPath scripts/git-hooks)
+set -euo pipefail
+
+fail=0
+red() { printf "\033[1;31m%s\033[0m\n" "$1" >&2; }
+
+# Staged file paths (added/copied/modified/renamed).
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR)
+
+for f in "${staged[@]}"; do
+    base="$(basename "$f")"
+    # Allow templates.
+    case "$base" in
+        *.env.example|.env.example) continue ;;
+    esac
+    # Block dotenv files by name: ".env", ".env.<x>", "<x>.env".
+    if [[ "$base" == ".env" || "$base" == .env.* || "$base" == *.env ]]; then
+        red "✗ Refusing to commit env file: $f"
+        red "  Env files hold secrets and must stay local (use a .env.example template)."
+        fail=1
+    fi
+done
+
+# Content scan of staged blobs for high-signal secret patterns.
+SECRET_RE='(-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})'
+for f in "${staged[@]}"; do
+    case "$(basename "$f")" in
+        *.env.example|.env.example) continue ;;
+    esac
+    # Only scan text blobs; skip binaries/images.
+    if git show ":$f" 2>/dev/null | grep -qIE "$SECRET_RE"; then
+        red "✗ Possible hardcoded secret in staged file: $f"
+        red "  (matched a private key / cloud / LLM API-key pattern)"
+        fail=1
+    fi
+done
+
+if [[ "$fail" -ne 0 ]]; then
+    red ""
+    red "Commit blocked by scripts/git-hooks/pre-commit."
+    red "If this is a false positive, bypass once with: git commit --no-verify"
+    exit 1
+fi
+exit 0

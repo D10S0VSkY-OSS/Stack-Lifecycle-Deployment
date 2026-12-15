@@ -1,0 +1,208 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 980px;
+}
+
+/* The settings' controls: disabled as a whole for a read-only member. */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.section,
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.section {
+  gap: 22px;
+}
+
+/* A legend sits outside the fieldset's flex flow, so its gap is its own margin. */
+.fieldset > legend {
+  margin-bottom: 12px;
+}
+
+.section + .section {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.sectionTitle {
+  margin: 0;
+  padding: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* A section's help line belongs to its title, closer than the gap between fields. */
+.sectionTitle + .help {
+  margin-top: -16px;
+}
+
+.help,
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.note {
+  font-size: var(--text-xs);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px 32px;
+}
+
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoBox {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--muted);
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.logoBox img {
+  max-width: 64px;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+.gradientCustom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.inlineColor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.inlineColor input {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.inlineColor input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status,
+.error {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.status {
+  color: var(--success);
+}
+
+.error {
+  color: var(--destructive);
+}
+
+/* The drawer: the page stays visible and undimmed behind it, since it shows the preview. */
+.sheet {
+  width: min(460px, 100vw);
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.drawer .columns {
+  grid-template-columns: 1fr;
+}
+
+/* Save and discard stay in reach while the drawer scrolls. */
+.drawerFooter {
+  position: sticky;
+  bottom: calc(-1 * var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-4));
+  padding: 12px var(--space-4) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.resetButton {
+  align-self: flex-start;
+}

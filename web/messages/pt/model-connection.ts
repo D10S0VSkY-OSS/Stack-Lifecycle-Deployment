@@ -1,0 +1,45 @@
+import type { Messages } from "../types";
+
+/** Portuguese copy of the card where a person connects their own model to the assistant. */
+export const modelConnection: Messages["modelConnection"] = {
+  title: "O teu modelo para o Kiboop",
+  intro: "O Kiboop responde com a tua própria conta de IA. É usada apenas nas tuas perguntas, nunca nas de outra pessoa.",
+  connected: "Ligado",
+  updated: "Guardado em {date}",
+  change: "Alterar",
+  delete: "Desligar",
+  deleteTitle: "Desligar o teu modelo?",
+  deleteBody: "O segredo guardado é apagado e o Kiboop deixa de te responder até ligares outro.",
+  saved: "Modelo ligado. Já podes perguntar ao Kiboop.",
+  kind: "Com que queres ligar",
+  kinds: {
+    claude_subscription: "Subscrição do Claude",
+    anthropic_api: "API da Anthropic",
+    anthropic_gateway: "LiteLLM ou outro gateway",
+    codex_subscription: "Subscrição do ChatGPT (Codex)",
+    openai_api: "API da OpenAI",
+  },
+  help: {
+    claude_subscription: "Executa este comando no teu computador, inicia sessão e cola o token que aparece.",
+    anthropic_api: "Cria uma chave na consola da Anthropic e cola-a aqui. Pagas por utilização.",
+    anthropic_gateway: "Um gateway compatível com a API da Anthropic. Se estiver numa rede privada, quem administra a instalação tem de permitir o seu endereço.",
+    codex_subscription: "Inicia sessão com este comando no teu computador e cola o conteúdo completo de ~/.codex/auth.json. É melhor uma sessão só para o Kiboop: é renovada aqui e a cópia do teu computador pode expirar.",
+    openai_api: "Cria uma chave na plataforma da OpenAI e cola-a aqui. Pagas por utilização.",
+  },
+  secret: {
+    claude_subscription: "Token",
+    anthropic_api: "Chave de API",
+    anthropic_gateway: "Chave do gateway",
+    codex_subscription: "Conteúdo de auth.json",
+    openai_api: "Chave de API",
+  },
+  keep: "Guardado. Deixa vazio para o manter",
+  stored: "É guardado cifrado e não volta a ser mostrado.",
+  baseUrl: "URL do gateway",
+  baseUrlHelp: "Sem /v1 no fim.",
+  model: "Modelo",
+  modelOptional: "Modelo (opcional)",
+  modelHelp: "Vazio: o predefinido.",
+  terms: "Uma subscrição é pessoal: só tu a deves usar, e confirma se os termos do teu fornecedor permitem esta utilização.",
+  connect: "Ligar",
+};

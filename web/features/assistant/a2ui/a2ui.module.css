@@ -1,0 +1,160 @@
+.surface {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.text,
+.caption {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  font-size: var(--text-sm);
+}
+
+.caption {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+.card {
+  padding: var(--space-3);
+}
+
+.divider,
+.dividerVertical {
+  margin: 0;
+  border: 0;
+  background: var(--border);
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+}
+
+.dividerVertical {
+  width: 1px;
+  align-self: stretch;
+}
+
+.trigger {
+  display: contents;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  width: 100%;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Chips hide the native control but keep it focusable and labelled. */
+.hiddenInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choices label:has(.hiddenInput:focus-visible) {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.slider {
+  width: 100%;
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--accent-teal);
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.textarea {
+  height: auto;
+  min-height: 5rem;
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.kpi {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.log {
+  max-height: 220px;
+  margin: 0;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: #0d1020;
+  color: #d6dcf5;
+  font-family: ui-monospace, monospace;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.resources {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}

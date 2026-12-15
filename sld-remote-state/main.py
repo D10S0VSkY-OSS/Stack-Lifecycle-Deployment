@@ -1,62 +1,72 @@
-import json
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-from fastapi import FastAPI, HTTPException
+import base64
+import importlib
+import logging
+import os
+import re
+import secrets
+
+from fastapi import Depends, FastAPI, Header, HTTPException
 
 from configs.storage import settings
+from helpers import state_token
 
-print(
-    f"""
-#####################################################################
-Stack LifeCycle Deployment RemoteState  {settings.SLD_RM_VER}       #
-#####################################################################
-
-------------------------------------------------
-remote state = {settings.SLD_STORAGE_BACKEND}            
-------------------------------------------------
-"""
-)
+# Two credentials. The shared SLD_REMOTE_STATE_TOKEN is the API's and opens any key
+# (Bearer). A job gets a per-job token (helpers/state_token.py, minted by the API with
+# SLD_STATE_TOKEN_KEY) that opens only its own state key and lock, until it expires;
+# terraform sends it as the HTTP Basic password. Neither set = every call is refused
+# (fail closed); there is no open mode.
+_RM_TOKEN = (os.getenv("SLD_REMOTE_STATE_TOKEN") or "").strip()
+_JOB_KEY = (os.getenv("SLD_STATE_TOKEN_KEY") or "").strip().encode()
+_STATE_ID = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,299}$")
 
 
-class StorageStrategy:
-    def __init__(self, mod) -> None:
-        self.mod = mod.lower()
+def _presented(authorization: str | None) -> str:
+    if not authorization:
+        return ""
+    if authorization.startswith("Bearer "):
+        return authorization[7:].strip()
+    if authorization.startswith("Basic "):
+        try:
+            decoded = base64.b64decode(authorization[6:]).decode("utf-8", "ignore")
+        except ValueError:
+            return ""
+        return decoded.split(":", 1)[1] if ":" in decoded else decoded
+    return ""
 
-    def load_mod(self):
-        return __import__(f"storage.{self.mod}", fromlist=[None])
+
+def require_token(id: str, authorization: str | None = Header(default=None)):
+    if not _STATE_ID.match(id):  # a key is a single path segment, never a path
+        raise HTTPException(status_code=404)
+    presented = _presented(authorization)
+    if _RM_TOKEN and presented and secrets.compare_digest(presented, _RM_TOKEN):
+        return
+    if _JOB_KEY and presented and state_token.opens(_JOB_KEY, presented, id):
+        return
+    raise HTTPException(status_code=401, detail="remote-state: unauthorized")
 
 
-storage_setting = StorageStrategy(settings.SLD_STORAGE_BACKEND)
-load_mod = storage_setting.load_mod()
-Storage = load_mod.Storage
+logging.basicConfig(format="%(levelname)s: %(message)s", level=logging.INFO)
+logging.info("remote state backend: %s", settings.SLD_STORAGE_BACKEND)
 
-
-remote_state = Storage("/tmp/.remote_states")
+# local | s3 | gcp | azure | mongodb: one module each under storage/, imported on demand.
+remote_state = importlib.import_module(f"storage.{settings.SLD_STORAGE_BACKEND.lower()}").build()
 app = FastAPI(
-    title=f"RemoteState Stack Lifecycle Deployment {settings.SLD_RM_VER} ",
+    title=f"RemoteState {settings.BRAND_NAME} {settings.SLD_RM_VER} ",
     version=f"{settings.SLD_RM_VER}",
-    description="ARM - API RemoteState Mapping - Remote State for many backends, analogous to an ORM",
+    description="Terraform HTTP state backend over a disk, S3, GCS, Azure Blob or MongoDB",
 )
-
-
-tags_metadata = [
-    {
-        "name": "Remote-state",
-        "description": "ARM - API RemoteState MAPPING - Remote State for many backends, analogous to an ORM",
-        "externalDocs": {
-            "description": "Items external docs",
-            "url": "https://sld.io/",
-        },
-    }
-]
 
 
 @app.get("/", tags=["Remote_state"])
-async def health():
+def health():
     return {"status": "healthy"}
 
 
 @app.get("/terraform_state/{id}", tags=["Remote_state"])
-async def get_tfstate(id: str):
+def get_tfstate(id: str, _=Depends(require_token)):
     result = remote_state.get(id)
     if not result:
         raise HTTPException(status_code=404)
@@ -64,13 +74,13 @@ async def get_tfstate(id: str):
 
 
 @app.post("/terraform_state/{id}", tags=["Remote_state"])
-async def post_tfstate(id: str, tfstate: dict):
-    json.dumps(remote_state.put(id, tfstate))
+def post_tfstate(id: str, tfstate: dict, _=Depends(require_token)):
+    remote_state.put(id, tfstate)
     return {}
 
 
 @app.put("/terraform_lock/{id}", tags=["Remote_state"])
-async def put_tfstate(id: str, tfstate: dict):
+def put_tfstate(id: str, tfstate: dict, _=Depends(require_token)):
     success, info = remote_state.lock(id, tfstate)
     if not success:
         raise HTTPException(status_code=423)
@@ -78,7 +88,7 @@ async def put_tfstate(id: str, tfstate: dict):
 
 
 @app.delete("/terraform_lock/{id}", tags=["Remote_state"])
-async def delete_tfstate(id: str):
+def delete_tfstate(id: str, _=Depends(require_token)):
     tfstate = {}
     if not remote_state.unlock(id, tfstate):
         raise HTTPException(status_code=404)

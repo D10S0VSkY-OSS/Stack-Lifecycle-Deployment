@@ -1,0 +1,81 @@
+{{- /* One StatefulSet with one volume per datastore the chart runs. */}}
+{{- $name := include "cs.name" . }}
+{{- $stores := list
+  (dict "key" "postgres" "port" 5432 "uid" 70 "path" "/var/lib/postgresql/data")
+  (dict "key" "redis" "port" 6379 "uid" 999 "gid" 1000 "path" "/data")
+  (dict "key" "rabbitmq" "port" 5672 "uid" 100 "gid" 101 "path" "/var/lib/rabbitmq") }}
+{{- range $store := $stores }}
+{{- $v := index $.Values $store.key }}
+{{- if $v.enabled }}
+{{- $ctx := dict "root" $ "component" $store.key }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $name }}-{{ $store.key }}
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  serviceName: {{ $name }}-{{ $store.key }}
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" $ "uid" $store.uid "gid" $store.gid) | nindent 6 }}
+      containers:
+        - name: {{ $store.key }}
+          image: {{ $v.image }}
+          ports: [{name: tcp, containerPort: {{ $store.port }}}]
+          {{- if eq $store.key "redis" }}
+          command: [redis-server, --appendonly, "yes"]
+          readinessProbe: {exec: {command: [redis-cli, ping]}}
+          {{- else if eq $store.key "postgres" }}
+          env:
+            - {name: POSTGRES_USER, value: {{ $v.user | quote }}}
+            - {name: POSTGRES_DB, value: {{ $v.database | quote }}}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+            {{- include "cs.fromSecret" (dict "root" $ "name" "POSTGRES_PASSWORD" "key" "SLD_PG_PASSWORD") | nindent 12 }}
+          readinessProbe: {exec: {command: [pg_isready, -U, {{ $v.user | quote }}]}}
+          {{- else }}
+          env:
+            - {name: RABBITMQ_DEFAULT_USER, value: cloudstack}
+            {{- include "cs.fromSecret" (dict "root" $ "name" "RABBITMQ_DEFAULT_PASS" "key" "SLD_RABBIT_PASSWORD") | nindent 12 }}
+          readinessProbe: {exec: {command: [rabbitmq-diagnostics, -q, check_port_connectivity]}, periodSeconds: 20, timeoutSeconds: 15}
+          {{- end }}
+          resources: {{ toJson $v.resources }}
+          {{- include "cs.container" $ | nindent 10 }}
+          volumeMounts: [{name: data, mountPath: {{ $store.path }}}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with $v.persistence.storageClass }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources: {requests: {storage: {{ $v.persistence.size }}}}
+{{- end }}
+{{- end }}
+{{- if .Values.opa.enabled }}
+{{- $ctx := dict "root" . "component" "opa" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-opa
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1  # it holds the policies in memory; the API sends them again after a restart
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 1000) | nindent 6 }}
+      containers:
+        - name: opa
+          image: {{ .Values.opa.image }}
+          args: [run, --server, "--addr=0.0.0.0:8181", --log-level=error]
+          ports: [{name: http, containerPort: 8181}]
+          readinessProbe: {httpGet: {path: /health, port: http}}
+          resources: {{ toJson .Values.opa.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+{{- end }}

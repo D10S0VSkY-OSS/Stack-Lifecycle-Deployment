@@ -1,0 +1,286 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.updated {
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+/* Columns with cards share the width; empty ones fold to a strip. When even that
+   does not fit (logs panel, narrow screen) the board scrolls with a visible bar. */
+.board {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+.column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+  padding: 12px 8px 8px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--muted) 70%, var(--background));
+}
+
+.column[data-collapsed="true"] {
+  flex: 0 0 44px;
+  min-width: 44px;
+  padding: 12px 4px;
+}
+
+.columnToggle {
+  display: inherit;
+  align-items: inherit;
+  gap: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.columnToggle:hover .columnName {
+  text-decoration: underline;
+}
+
+.columnToggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[data-collapsed="true"] .columnToggle {
+  flex-direction: column;
+  width: 100%;
+}
+
+[data-collapsed="true"] .columnName {
+  writing-mode: vertical-rl;
+}
+
+.columnHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.columnCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.columnSum {
+  padding-left: 16px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+/* Each column scrolls on its own under its header; more cards load near the end. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: max(360px, calc(100vh - 260px));
+  margin: 0;
+  padding: 2px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+.moreRow {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Out of sight until a keyboard reaches it; scrolling loads pages by itself. */
+.more:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.more {
+  padding: 6px 12px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.emptyColumn {
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  border: 1px dashed var(--input);
+  border-radius: 12px;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--input);
+  box-shadow: 0 6px 18px -10px rgb(20 22 27 / 0.25);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cardTitles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cardName {
+  overflow: hidden;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--foreground);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardName:hover {
+  text-decoration: underline;
+}
+
+.cardName:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.cardSub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.cardSubText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.amount small {
+  margin-left: 2px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.age {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+/* Minimal only: hairline columns and square cards, no fills or lifted shadows. */
+:global(html[data-flavor="minimal"]) .column {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+:global(html[data-flavor="minimal"]) .card {
+  border-radius: 0;
+  transition: border-color var(--minimal-slow) var(--minimal-ease);
+}
+
+:global(html[data-flavor="minimal"]) .card:hover,
+:global(html[data-flavor="minimal"]) .card:focus-within {
+  border-color: var(--foreground);
+  box-shadow: none;
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env.local
+tsconfig.tsbuildinfo
+
+# Playwright
+/test-results/
+/playwright-report/

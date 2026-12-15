@@ -1,0 +1,49 @@
+# Plain CloudFormation: an S3 bucket and an SQS queue. Region, keys and endpoint
+# come from the deployment's cloud account (LocalStack in the demo).
+AWSTemplateFormatVersion: "2010-09-09"
+Description: S3 bucket and SQS queue, deployed by SLD's cloudformation engine
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Name of the S3 bucket
+    AllowedPattern: "^[a-z0-9][a-z0-9.-]{2,62}$"
+  QueueName:
+    Type: String
+    Description: Name of the SQS queue
+  Environment:
+    Type: String
+    Default: dev
+    Description: Value of the Environment tag
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: ManagedBy
+          Value: sld
+
+  Queue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Ref QueueName
+      MessageRetentionPeriod: 345600
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: ManagedBy
+          Value: sld
+
+Outputs:
+  BucketArn:
+    Value: !GetAtt Bucket.Arn
+  QueueUrl:
+    Value: !Ref Queue
+  QueueArn:
+    Value: !GetAtt Queue.Arn

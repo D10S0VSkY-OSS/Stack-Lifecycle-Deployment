@@ -1,0 +1,74 @@
+.markdown {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown pre {
+  margin: 0 0 var(--space-2);
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.25rem;
+}
+
+.markdown a {
+  color: var(--accent-teal);
+  text-decoration: underline;
+}
+
+.markdown code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+  background: var(--card-raised);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.3em;
+}
+
+.markdown pre {
+  overflow-x: auto;
+  background: var(--card-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+}
+
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0 0 0.5rem;
+}
+
+.tableWrap table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap th,
+.tableWrap td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tableWrap th {
+  background: var(--card-raised);
+}

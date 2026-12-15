@@ -1,0 +1,93 @@
+# LocalStack + a read-only git server with the example stacks — test data only.
+# Opt-in: add this file to COMPOSE_FILE in docker/.env, e.g.
+#   COMPOSE_FILE=docker-compose.dev.yml:docker-compose.ports.local.yml:docker-compose.web.yml:docker-compose.localstack.yml
+# then start only these two (leaves the rest of the stack untouched):
+#   docker compose up -d --no-deps localstack git-examples
+# and seed SLD with ../seed-v2-workspace.py. No real cloud: dummy test/test keys only.
+services:
+  localstack:
+    # 4.14.0 is the last community release that runs without an auth token
+    # (the calendar-versioned 2026.x images require LOCALSTACK_AUTH_TOKEN).
+    image: localstack/localstack:4.14.0
+    hostname: localstack
+    environment:
+      # cloudformation + ssm: the CloudFormation and CDK engines (ssm holds the CDK
+      # bootstrap version).
+      SERVICES: s3,sqs,dynamodb,iam,sts,lambda,logs,ec2,rds,cloudformation,ssm
+      DISABLE_EVENTS: "1"  # no telemetry leaves the machine
+      SKIP_SSL_CERT_DOWNLOAD: "1"
+    ports:
+      - "127.0.0.1:4566:4566"
+
+  # Power jobs call AWS from the worker process: only this operator-listed endpoint
+  # is honoured (a tenant's AWS_ENDPOINT_URL alone is refused). LocalStack
+  # community serves EC2 and RDS because they are in SERVICES above.
+  worker:
+    environment:
+      SLD_POWER_ENDPOINT_ALLOWLIST: localstack:4566
+      # The local "VPS" below sits on the compose network (a private address).
+      SLD_SSH_HOST_ALLOWLIST: vps-sshd:22
+
+  # The stack form reads branches and IaC folders with git: git:// only from here.
+  api-backend:
+    environment:
+      SLD_SSH_HOST_ALLOWLIST: vps-sshd:22
+      SLD_GIT_TRUSTED_HOSTS: git-examples
+
+  # The IaC scans clone the same examples, with the same rule.
+  sld-prowler-worker:
+    environment:
+      SLD_GIT_TRUSTED_HOSTS: git-examples
+
+  # git daemon serving examples/localstack as git://git-examples/sld-examples.git.
+  # The repo is built inside the container from a read-only mount, so the
+  # worktree never gets a nested .git. Restart the service to pick up edits.
+  git-examples:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM alpine/git:2.47.2
+        RUN apk add --no-cache git-daemon
+    hostname: git-examples
+    volumes:
+      - ../../examples/localstack:/src:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        rm -rf /tmp/work /srv/sld-examples.git
+        cp -r /src /tmp/work && cd /tmp/work
+        git init -q -b main
+        git add -A
+        git -c user.name=sld-examples -c user.email=sld-examples@localhost \
+          commit -qm "LocalStack example stacks"
+        git clone -q --bare /tmp/work /srv/sld-examples.git
+        exec git daemon --reuseaddr --export-all --base-path=/srv /srv
+
+  # A stand-in VPS for ssh cloud accounts (examples/localstack/vps-ssh): sshd on the
+  # compose network only, no published port, key login as `deploy` only. Its host
+  # key is made on first start, so read the pin from the container:
+  #   docker compose exec vps-sshd cat /etc/ssh/ssh_host_ed25519_key.pub
+  # SLD_VPS_AUTHORIZED_KEY: the public half of a throwaway key (never committed).
+  vps-sshd:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM alpine/git:2.47.2
+        # python3: Ansible modules run with the server's Python (examples/localstack/ansible-vps).
+        RUN apk add --no-cache openssh-server python3 && adduser -D -s /bin/sh deploy && \
+            passwd -u deploy && mkdir -p /home/deploy/.ssh && chmod 700 /home/deploy/.ssh
+    hostname: vps-sshd
+    environment:
+      AUTHORIZED_KEY: ${SLD_VPS_AUTHORIZED_KEY:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        ssh-keygen -A
+        printf '%s\n' "$$AUTHORIZED_KEY" > /home/deploy/.ssh/authorized_keys
+        chown -R deploy:deploy /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys
+        # One host key only: terraform's SSH client offers ECDSA first and would see
+        # a key other than the pinned ed25519 one (knownhosts: key mismatch).
+        exec /usr/sbin/sshd -D -e -o PasswordAuthentication=no -o PermitRootLogin=no \
+          -o HostKey=/etc/ssh/ssh_host_ed25519_key

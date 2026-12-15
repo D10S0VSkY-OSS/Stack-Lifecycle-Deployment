@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% include head.html %}</head>
+<body class="doc">
+{% include header.html %}
+<div class="shell">
+  <details class="menu" open>
+    <summary>Contents</summary>
+    <nav aria-label="Documentation">
+      {% for group in site.data.nav %}
+      <p class="label">{{ group.title }}</p>
+      <ul>
+        {% for item in group.pages %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+  </details>
+  <main id="main" class="prose">
+    {{ content }}
+    <p class="edit"><a href="https://github.com/{{ site.repository }}/edit/master/docs/{{ page.path }}">Edit this page</a></p>
+  </main>
+</div>
+{% include footer.html %}
+<script>
+// The menu folds on small screens; without this script it just stays open.
+if (matchMedia("(max-width: 900px)").matches) document.querySelector(".menu").open = false;
+</script>
+</body>
+</html>

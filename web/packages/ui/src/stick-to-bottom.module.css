@@ -1,0 +1,11 @@
+.jump {
+  position: absolute;
+  bottom: var(--space-3, 12px);
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}

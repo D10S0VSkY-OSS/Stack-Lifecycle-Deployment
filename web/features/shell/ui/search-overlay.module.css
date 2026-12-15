@@ -1,0 +1,172 @@
+/* Rendered on the Minimal preset only (top-bar.tsx): black on white, hairlines, quiet labels. */
+.trigger {
+  border: 0;
+  padding: 0.4rem 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--minimal-label, 0.8125rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-size var(--minimal-slow, 450ms) var(--minimal-ease, ease);
+}
+
+.trigger:hover,
+.trigger:focus-visible {
+  background-size: 100% 1px;
+  outline: none;
+}
+
+.overlay {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  border: 0;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-y: auto;
+}
+
+.overlay[open] {
+  animation: arrive var(--minimal-slow, 450ms) var(--minimal-ease, ease);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[open] {
+    animation: none;
+  }
+}
+
+.overlay::backdrop {
+  background: var(--background);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.form {
+  flex: 1;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.label,
+.count,
+.kind,
+.close,
+.chip {
+  font-size: var(--minimal-label, 0.8125rem);
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  padding: 0.25rem 0 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--foreground);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+/* The words are cleared with the keyboard; no browser cross on a bare underline. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.close,
+.chip {
+  border: 0;
+  padding: 0.4rem 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color var(--minimal-slow, 450ms) var(--minimal-ease, ease);
+}
+
+.close:hover,
+.chip:hover,
+.chip[aria-pressed="true"] {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.close:focus-visible,
+.chip:focus-visible,
+.result:focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.count {
+  margin: 2.5rem 0 1rem;
+  color: var(--muted-foreground);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.result {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.name {
+  font-size: 1.15rem;
+  font-weight: 400;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  justify-self: start;
+  transition: background-size var(--minimal-slow, 450ms) var(--minimal-ease, ease);
+}
+
+.result:hover .name {
+  background-size: 100% 1px;
+}
+
+.kind,
+.meta {
+  color: var(--muted-foreground);
+}
+
+.meta {
+  font-size: 0.8rem;
+}

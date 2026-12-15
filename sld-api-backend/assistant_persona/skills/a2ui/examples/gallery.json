@@ -1,0 +1,291 @@
+{
+ "title": "All components",
+ "components": [
+  {
+   "id": "root",
+   "component": "Column",
+   "children": [
+    "intro",
+    "tabs",
+    "table",
+    "modal",
+    "send"
+   ]
+  },
+  {
+   "id": "intro",
+   "component": "Row",
+   "justify": "spaceBetween",
+   "align": "center",
+   "children": [
+    "icon",
+    "title",
+    "kpi"
+   ]
+  },
+  {
+   "id": "icon",
+   "component": "Icon",
+   "name": "info"
+  },
+  {
+   "id": "title",
+   "component": "Text",
+   "text": {
+    "@path": "/title"
+   }
+  },
+  {
+   "id": "kpi",
+   "component": "Kpi",
+   "label": "Failed runs",
+   "value": {
+    "@path": "/spend"
+   },
+   "footer": "30 days",
+   "tone": "lime"
+  },
+  {
+   "id": "tabs",
+   "component": "Tabs",
+   "tabs": [
+    {
+     "title": "Data",
+     "child": "form"
+    },
+    {
+     "title": "Chart",
+     "child": "chart"
+    }
+   ]
+  },
+  {
+   "id": "form",
+   "component": "Card",
+   "child": "fields"
+  },
+  {
+   "id": "fields",
+   "component": "Column",
+   "children": [
+    "name",
+    "notes",
+    "amount",
+    "start",
+    "teams",
+    "alerts",
+    "line"
+   ]
+  },
+  {
+   "id": "name",
+   "component": "TextField",
+   "label": "Name",
+   "value": {
+    "@path": "/name"
+   },
+   "checks": [
+    {
+     "condition": {
+      "@call": "required",
+      "args": {
+       "value": {
+        "@path": "/name"
+       }
+      }
+     },
+     "message": "Give it a name"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "component": "TextField",
+   "label": "Notes",
+   "variant": "longText",
+   "value": {
+    "@path": "/notes"
+   }
+  },
+  {
+   "id": "amount",
+   "component": "Slider",
+   "label": "Runs per day",
+   "min": 0,
+   "max": 10000,
+   "steps": 100,
+   "value": {
+    "@path": "/amount"
+   }
+  },
+  {
+   "id": "start",
+   "component": "DateTimeInput",
+   "label": "Start",
+   "enableDate": true,
+   "value": {
+    "@path": "/start"
+   }
+  },
+  {
+   "id": "teams",
+   "component": "ChoicePicker",
+   "label": "Squads",
+   "variant": "multipleSelection",
+   "displayStyle": "chips",
+   "options": [
+    {
+     "label": "Platform",
+     "value": "platform"
+    },
+    {
+     "label": "Data",
+     "value": "data"
+    }
+   ],
+   "value": {
+    "@path": "/teams"
+   }
+  },
+  {
+   "id": "alerts",
+   "component": "CheckBox",
+   "label": "Notify me on failure",
+   "value": {
+    "@path": "/alerts"
+   }
+  },
+  {
+   "id": "line",
+   "component": "Divider"
+  },
+  {
+   "id": "chart",
+   "component": "Chart",
+   "spec": {
+    "type": "line",
+    "title": "Failed runs",
+    "query": {
+     "metric": "failures",
+     "grain": "day",
+     "period": "last_30_days"
+    }
+   }
+  },
+  {
+   "id": "table",
+   "component": "DataTable",
+   "caption": "Deployments",
+   "columns": [
+    {
+     "key": "service",
+     "header": "Deployment"
+    },
+    {
+     "key": "usd",
+     "header": "USD",
+     "numeric": true
+    }
+   ],
+   "rows": {
+    "@path": "/rows"
+   }
+  },
+  {
+   "id": "modal",
+   "component": "Modal",
+   "trigger": "more",
+   "content": "list"
+  },
+  {
+   "id": "more",
+   "component": "Button",
+   "variant": "borderless",
+   "child": "more_text",
+   "action": {
+    "event": {
+     "name": "See deployments"
+    }
+   }
+  },
+  {
+   "id": "more_text",
+   "component": "Text",
+   "text": "See deployments"
+  },
+  {
+   "id": "list",
+   "component": "List",
+   "children": {
+    "componentId": "account",
+    "path": "/accounts"
+   }
+  },
+  {
+   "id": "account",
+   "component": "Text",
+   "variant": "caption",
+   "text": {
+    "@path": "name"
+   }
+  },
+  {
+   "id": "send",
+   "component": "Button",
+   "variant": "primary",
+   "child": "send_text",
+   "action": {
+    "event": {
+     "name": "Create schedule",
+     "context": {
+      "name": {
+       "@path": "/name"
+      },
+      "amount": {
+       "@path": "/amount"
+      },
+      "teams": {
+       "@path": "/teams"
+      },
+      "alerts": {
+       "@path": "/alerts"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "send_text",
+   "component": "Text",
+   "text": "Create"
+  }
+ ],
+ "data": {
+  "title": "Nightly apply of prod-vpc",
+  "spend": "12",
+  "name": "",
+  "notes": "",
+  "amount": 1000,
+  "start": "2026-12-01",
+  "teams": [],
+  "alerts": true,
+  "rows": [
+   {
+    "service": "prod-vpc",
+    "usd": 1703
+   },
+   {
+    "service": "staging-eks",
+    "usd": 717
+   }
+  ],
+  "accounts": [
+   {
+    "name": "prod"
+   },
+   {
+    "name": "dev"
+   }
+  ]
+ }
+}

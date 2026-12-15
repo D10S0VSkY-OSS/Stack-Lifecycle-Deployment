@@ -1,32 +1,24 @@
 services:
-  # Mysql database
-  db:
-    hostname: db
-    image: mysql:latest
-    cap_add:
-      - SYS_NICE 
+  # No host port: reachable only on the compose network.
+  pgdb:
+    hostname: pgdb
+    image: postgres:16
     volumes:
-      - sld-db_dev:/var/lib/mysql
-    ports:
-      - 3306:3306
-        #    command: --init-file init.sql
+      - sld-pgdb_dev:/var/lib/postgresql/data
     environment:
-      MYSQL_ROOT_PASSWORD: 123
-      MYSQL_DATABASE: restapi
-      MYSQL_USER: adm
-      MYSQL_PASSWORD: 123
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: "123"
+      POSTGRES_DB: restapi
     healthcheck:
-        test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+        test: ["CMD-SHELL", "pg_isready -U root -d restapi"]
         timeout: 20s
         retries: 10
 
   # Redis - result backend
   redis:
-    image: redis
+    image: redis:7.4
     hostname: redis
-    ports:
-      - 6379:6379
-
+    # Internal-only (no host port). Celery broker/result + token cache.
 
   # RabbitMQ - queue
   rabbit:
@@ -35,21 +27,20 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=admin
       - RABBITMQ_DEFAULT_PASS=admin
-    ports:
-      - "5672:5672"  
-      - "15672:15672"  # here, we can access rabbitmq management plugin
-     
+    # Internal-only: the broker grants task execution, so it must never be
+    # reachable from the host/ingress. Use `docker compose exec rabbit ...` or a
+    # gitignored override to publish 15672 locally if you need the mgmt UI.
+
   mongodb:
-    image: mongo
-    hostname: mongodb 
+    image: mongo:7.0
+    hostname: mongodb
     environment:
       - MONGO_INITDB_DATABASE=remote-state
       - MONGO_INITDB_ROOT_USERNAME=admin
       - MONGO_INITDB_ROOT_PASSWORD=admin
     volumes:
       - mongo-volume_dev:/data/db
-    ports:
-      - 27017:27017  
+    # Internal-only (no host port).
 
   # sd-remote-state
   remote-state:
@@ -57,83 +48,142 @@ services:
     #image: d10s0vsky/sld-remote-state:latest
     entrypoint: python -m uvicorn main:app --host 0.0.0.0 --port 8080 --workers 4
     hostname: remote-state
+    env_file:
+      - ../.env
     environment:
       SLD_STORAGE_BACKEND: mongodb
       SLD_MONGODB_URL: "mongodb:27017/"
     ports:
       - "8080:8080"
   
-  # sd-remote-state
-  schedule:
-    build: ../../sld-schedule/
-    #image: d10s0vsky/sld-schedule:latest
-    entrypoint: python -m uvicorn main:app --host 0.0.0.0 --port 10000 --workers 4
-    hostname: schedule
-    ports:
-      - "10000:10000"
+  # Schedules: Celery beat + the dispatcher task, from the API image (the dispatcher
+  # needs the API's code: Casbin, OPA admission, deploy locks). Its own queue, one
+  # replica; a second one is harmless (each occurrence is claimed once in Postgres).
+  schedule-beat:
+    build: ../../sld-api-backend/
+    entrypoint: >
+      python -m celery -A src.scheduler.infrastructure.beat worker -B
+      -Q sld-schedules -c 1 -s /tmp/celerybeat-schedule --loglevel=INFO
+    hostname: schedule-beat
+    env_file:
+      - ../.env
+    environment:
+      BROKER_TYPE: amqp
+      BROKER_SERVER: rabbit
+      BROKER_SERVER_PORT: "5672"
+      BROKER_USER: admin
+      BROKER_PASSWD: admin
     depends_on:
       - api-backend
-      - db
-      - redis
-      - remote-state
-      - worker
       - rabbit
+      - redis
+      - pgdb
 
 
   # Celery worker
   worker:
-    build: ../../sld-api-backend/
-    #image: d10s0vsky/sld-api:latest
+    build: ../../sld-worker/
+    #image: d10s0vsky/sld-worker:latest
     entrypoint: ["celery", "--app", "src.worker.tasks.terraform_worker", "worker", "--loglevel=info", "-c", "8", "-E", "-Q", "any,squad,squad1,squad2"]
+    # SLD_SECRET_VAULT lives here — the worker MUST have it to decrypt the cloud
+    # account credentials (AWS/GCP/Azure). Without it, decrypt() fails and
+    # terraform runs with no credentials. Mirrors api-backend / sld-prowler-worker.
+    env_file:
+      - ../.env
     environment:
+      BROKER_TYPE: amqp
+      BROKER_SERVER: rabbit
+      BROKER_SERVER_PORT: "5672"
       BROKER_USER: admin
       BROKER_PASSWD: admin
+      # Celery result backend on PostgreSQL (matches the platform DB).
+      BACKEND_TYPE: db+postgresql+psycopg
+      BACKEND_SERVER: pgdb
+      # Slow corporate git hosts can take >60s to clone; give git pulls more room.
+      SLD_GIT_TMOUT: "300"
     depends_on:
       - rabbit
       - redis
-      - db
+      - pgdb
       - remote-state
 
-  # SLD Dashboard - UI
-  sld-dashboard:
-    build: ../../sld-dashboard/
-    #image: d10s0vsky/sld-dashboard:latest
-    hostname: sld-dashboard
-    entrypoint: gunicorn --config gunicorn-cfg.py run:app
-    env_file: ../../sld-dashboard/.env
+
+  # Prowler security-scan worker (runs scans from cloud accounts)
+  sld-prowler-worker:
+    build: ../../sld-prowler-worker/
+    hostname: sld-prowler-worker
+    # SLD_SECRET_VAULT (to decrypt account creds) comes from ../.env (gitignored).
+    env_file:
+      - ../.env
+    environment:
+      BROKER_TYPE: amqp
+      BROKER_SERVER: rabbit
+      BROKER_SERVER_PORT: "5672"
+      BROKER_USER: admin
+      BROKER_PASSWD: admin
+      BACKEND_SERVER: redis
+      DB_ENGINE: postgresql+psycopg
+      DB_HOST: pgdb
+      DB_PORT: "5432"
+      DB_NAME: restapi
+      DB_USERNAME: root
+      DB_PASS: "123"
+    depends_on:
+      - redis
+      - rabbit
+      - pgdb
+
+  # Read-only database MCP server (FastMCP)
+  sld-mcp:
+    build: ../../sld-mcp/
+    hostname: sld-mcp
+    # SLD_MCP_DELEGATION_KEY comes from ../.env (gitignored). Every request needs a
+    # workspace assistant credential AND the API-signed user delegation (fail-closed).
+    env_file:
+      - ../.env
+    environment:
+      DB_ENGINE: postgresql+psycopg
+      DB_HOST: pgdb
+      DB_PORT: "5432"
+      DB_NAME: restapi
+      DB_USERNAME: root
+      DB_PASS: "123"
+      # Whole-platform read: platform_get forwards allowlisted GETs to the API
+      # carrying the caller's own token (API enforces scope + redacts secrets).
+      SLD_API_URL: http://api-backend:8000
     ports:
-      - "5000:5000"
+      - "9009:9009"
+    expose:
+      - "9009"
     depends_on:
-        #      - api-backend
-      - db
-      - redis
-      - remote-state
-        #    - worker
-      - rabbit
-        #- schedule
-
-
+      - pgdb
+      - api-backend
 
   # FastApi Stack Deploy
   api-backend:
     build: ../../sld-api-backend/
     #image: d10s0vsky/sld-api:latest
-    entrypoint: python -m uvicorn main:app --host 0.0.0.0 --port 8000 
+    entrypoint: python -m uvicorn main:app --host 0.0.0.0 --port 8000
     hostname: api-backend
+    # SLD_SECRET_KEY / SLD_SECRET_VAULT / SLD_SSO_* come from ../.env
+    # (gitignored) — never hardcode platform secrets in compose.
+    env_file:
+      - ../.env
     ports:
       - "8000:8000"
     environment:
-      MYSQL_USER: adm
-      MYSQL_PASSWORD: 123
+      BROKER_TYPE: amqp
+      BROKER_SERVER: rabbit
+      BROKER_SERVER_PORT: "5672"
       BROKER_USER: admin
       BROKER_PASSWD: admin
     depends_on:
-      - db
       - redis
       - remote-state
       - worker
       - rabbit
+      - pgdb
 
 volumes:
-  sld-db_dev:
+  sld-pgdb_dev:
   mongo-volume_dev:

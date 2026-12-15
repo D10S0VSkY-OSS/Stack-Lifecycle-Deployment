@@ -1,0 +1,16 @@
+# Override local: puertos (3000 lo ocupa otra app y 8000 otro servicio) y la
+# BD del api (Postgres pgdb).
+services:
+  api-backend:
+    ports: !override
+      - "8020:8000"
+    environment:
+      SQLALCHEMY_DATABASE_URL: postgresql+psycopg://root:123@pgdb:5432/restapi
+
+networks:
+  # Subred fija: la VPN corporativa enruta 172.29.0.0/16 (y otras 172.x) y pisa
+  # las redes autoasignadas de Docker — el host no llega a los contenedores.
+  default:
+    ipam:
+      config:
+        - subnet: 10.241.41.0/24

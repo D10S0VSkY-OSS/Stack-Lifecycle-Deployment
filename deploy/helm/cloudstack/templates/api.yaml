@@ -1,0 +1,55 @@
+{{- $name := include "cs.name" . }}
+{{- $ctx := dict "root" . "component" "api" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-api
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}  # two versions must not migrate at once
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      containers:
+        - name: api
+          image: {{ include "cs.image" (dict "root" . "name" "api") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [python, -m, uvicorn, "main:app", --host, 0.0.0.0, --port, "8000"]
+          ports: [{name: http, containerPort: 8000}]
+          env: {{- include "cs.env.api" . | nindent 12 }}
+          {{- with .Values.api.extraEnvFrom }}
+          envFrom: {{ toJson . }}
+          {{- end }}
+          startupProbe: {httpGet: {path: /api/v2/health, port: http}, periodSeconds: 5, failureThreshold: 60}
+          readinessProbe: {httpGet: {path: /api/v2/health, port: http}, timeoutSeconds: 5}
+          livenessProbe: {httpGet: {path: /api/v2/health, port: http}, timeoutSeconds: 10, periodSeconds: 30}
+          resources: {{ toJson .Values.api.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+---
+{{- $ctx = dict "root" . "component" "schedule" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-schedule
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      containers:
+        - name: schedule
+          image: {{ include "cs.image" (dict "root" . "name" "api") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [python, -m, celery, -A, src.scheduler.infrastructure.beat, worker, -B, -Q, sld-schedules, -c, "1", -s, /tmp/celerybeat-schedule, --loglevel=INFO]
+          env: {{- include "cs.env.api" . | nindent 12 }}
+          {{- with .Values.api.extraEnvFrom }}
+          envFrom: {{ toJson . }}
+          {{- end }}
+          resources: {{ toJson .Values.schedule.resources }}
+          {{- include "cs.container" . | nindent 10 }}

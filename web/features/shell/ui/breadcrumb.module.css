@@ -1,0 +1,52 @@
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--foreground);
+}
+
+/* Narrow screens name only the page you are on. */
+@media (max-width: 900px) {
+  .crumbs {
+    flex-wrap: nowrap;
+    font-size: var(--text-md, 1rem);
+    font-weight: 600;
+  }
+
+  .crumbs li:not(:last-child) {
+    display: none;
+  }
+
+  .crumbs li + li::before {
+    content: none;
+  }
+
+  .crumbs li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

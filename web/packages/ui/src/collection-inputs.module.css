@@ -1,0 +1,60 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 2.5rem;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 10px);
+  background: var(--card);
+}
+
+.tags:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-size: .8rem;
+}
+
+.tag button {
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.tag button:hover { color: var(--foreground); }
+.tag button:focus-visible { outline: 2px solid var(--focus); }
+
+.tagField {
+  flex: 1;
+  min-width: 8rem;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: .875rem;
+  outline: none;
+  height: 1.9rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.rows { display: flex; flex-direction: column; gap: 6px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}

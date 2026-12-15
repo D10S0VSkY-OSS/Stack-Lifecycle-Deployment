@@ -1,0 +1,9 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign name = page.title | default: site.title %}
+<title>{% if page.url == "/" %}Cloud Stack: your infrastructure's whole lifecycle{% else %}{{ name | strip_html }} · Cloud Stack{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/mark.svg' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/inter-tight.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">

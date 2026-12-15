@@ -1,0 +1,31 @@
+# OPA sidecar for per-workspace policies.
+# Opt-in: add this file to COMPOSE_FILE in docker/.env. The API pushes each
+# workspace's Rego to it and asks it at admission; the worker asks it at the plan
+# gate. OPA keeps nothing on disk: the API re-pushes after a restart. With
+# policies enabled and OPA down, applies are refused (plans still run).
+# OPA has no auth here: it sits on the `policy` network with the API and worker only.
+services:
+  opa:
+    image: openpolicyagent/opa:1.10.1-static@sha256:e1f196b5316301785d5251543c9d0f3f6c83ce6ac23263b494730427fa80e248
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-level=error"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [policy]
+    restart: unless-stopped
+
+  api-backend:
+    environment:
+      SLD_OPA_URL: http://opa:8181
+      SLD_OPA_TIMEOUT: "2"
+    networks: [default, policy]
+
+  worker:
+    environment:
+      SLD_OPA_URL: http://opa:8181
+      SLD_OPA_TIMEOUT: "5"
+    networks: [default, policy]
+
+networks:
+  policy:
+    internal: true  # OPA reaches nothing: http.send has nowhere to go

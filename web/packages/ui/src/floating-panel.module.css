@@ -1,0 +1,88 @@
+.panel {
+  position: fixed;
+  z-index: 55; /* above the launcher and the mobile menu button; dialogs use the top layer */
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 16px));
+  height: min(600px, calc(100dvh - 32px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow:
+    var(--shadow-card),
+    0 24px 48px -24px #1b1f2240;
+  overflow: hidden;
+  animation: rise 0.18s var(--ease);
+}
+
+.panel[data-maximized] {
+  inset: var(--space-2);
+  width: auto;
+  height: auto;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: 56px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.header[data-draggable] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.header[data-draggable]:active {
+  cursor: grabbing;
+}
+
+/* Room for the corner resize grip, so it never sits on what leads the title. */
+.panel[data-resizable] .header {
+  padding-left: 30px;
+}
+
+.title {
+  margin: 0 auto 0 var(--space-2); /* extra actions sit next to the close button */
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Actions sit close together, away from the title. */
+.header > :not(h2) {
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

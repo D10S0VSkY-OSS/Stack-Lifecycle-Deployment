@@ -1,0 +1,9 @@
+Cloud Stack {{ .Chart.AppVersion }}, {{ if .Values.scanner.enabled }}Pro{{ else }}light{{ end }} edition.
+
+1. Wait for the pods:
+     kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "cs.name" . }}-api
+2. Open the portal{{ if .Values.ingress.enabled }} at {{ .Values.publicUrl }}{{ else }}:
+     kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "cs.name" . }}-web 3110:3100
+   {{ .Values.publicUrl }}{{ end }}
+3. Create the first admin (refused once one exists):
+     kubectl -n {{ .Release.Namespace }} exec -it deploy/{{ include "cs.name" . }}-api -- python first_admin.py

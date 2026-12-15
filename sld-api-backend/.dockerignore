@@ -7,3 +7,10 @@ __pycache__
 *.pyc
 *.pyo
 *.pyd
+.venv
+venv/
+
+# Never bake local secrets into the image
+.env
+.env.*
+!.env.example

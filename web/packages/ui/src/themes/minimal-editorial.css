@@ -1,0 +1,195 @@
+/* Minimal's editorial layer: a light grotesque (Inter Tight), large light headings, small
+   sentence-case labels, black and white with hairlines, slow transitions and
+   underline-on-hover links. Every rule sits under html[data-flavor="minimal"]: no other
+   preset, and no settings preview card (a bare data-flavor), is ever reached. A workspace's
+   own font or colours (html[data-flavor][data-theme], 0,2,1) still win over these tokens. */
+html[data-flavor="minimal"] {
+  --font-sans: var(--font-face-tight, "Inter Tight"), var(--font-face-sans, "Inter"), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --minimal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --minimal-slow: 450ms;
+  --minimal-label: 0.8125rem;
+
+  /* Generous whitespace round every page. */
+  & .sld-workspace > div > div {
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 640px) {
+    & .sld-workspace > div > div {
+      padding: 2.5rem 3.5rem;
+    }
+  }
+
+  /* Large, light headings. */
+  & .sld-main h1 {
+    font-weight: 300;
+    font-size: clamp(2.2rem, 3.4vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  & .sld-main h2,
+  & .sld-main h3 {
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  /* Small sentence-case labels, a step under body: card labels, section labels, table heads, badges. */
+  & .sld-card > h2,
+  & .sld-section-label,
+  & .sld-table th,
+  & .sld-badge,
+  & .sld-btn,
+  & .sld-tab,
+  & .sld-chip,
+  & .sld-link {
+    font-size: var(--minimal-label);
+    font-weight: 500;
+  }
+
+  /* Hairlines, no fills or shadows. */
+  & .sld-card {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  & .sld-badge {
+    border: 1px solid currentColor;
+    background: transparent;
+  }
+
+  & .sld-btn,
+  & .sld-tab,
+  & .sld-chip,
+  & .sld-link,
+  & .sld-input,
+  & .sld-select {
+    transition:
+      color var(--minimal-slow) var(--minimal-ease),
+      background-color var(--minimal-slow) var(--minimal-ease),
+      border-color var(--minimal-slow) var(--minimal-ease);
+  }
+
+  & .sld-btn:focus-visible,
+  & .sld-input:focus-visible,
+  & .sld-select:focus-visible,
+  & .sld-tab:focus-visible,
+  & .sld-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Text-only switches and chips: the choice is underlined, not filled. */
+  & .sld-tabs {
+    background: transparent;
+    border: 0;
+    gap: 1.25rem;
+  }
+
+  & .sld-tab,
+  & .sld-chip {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding-inline: 0;
+    color: var(--muted-foreground);
+  }
+
+  & .sld-tab:hover,
+  & .sld-chip:hover,
+  & .sld-tab[aria-pressed="true"],
+  & .sld-tab[aria-selected="true"],
+  & .sld-chip[aria-pressed="true"] {
+    background: transparent;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  /* Links: no underline at rest, a hairline that draws in on hover. */
+  & .sld-main a:not(.sld-btn) {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size var(--minimal-slow) var(--minimal-ease);
+  }
+
+  & .sld-main a:not(.sld-btn):hover,
+  & .sld-main a:not(.sld-btn):focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* A discreet, text-only navigation: no icons, muted labels, the page underlined. */
+html[data-flavor="minimal"] {
+  & .sld-sidebar .sld-link {
+    height: 30px;
+    color: var(--sidebar-muted);
+  }
+
+  & .sld-sidebar .sld-link-icon {
+    display: none;
+  }
+
+  & .sld-sidebar .sld-link:hover,
+  & .sld-sidebar .sld-link[data-active="true"] {
+    background: transparent;
+    color: var(--sidebar-fg);
+  }
+
+  /* A thin bar before the page you are on: a quieter hint on hover. */
+  & .sld-sidebar .sld-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--sidebar-fg);
+    opacity: 0;
+  }
+
+  & .sld-sidebar .sld-link:hover::before {
+    opacity: 0.25;
+  }
+
+  & .sld-sidebar .sld-link[data-active="true"]::before {
+    opacity: 1;
+  }
+
+  & .sld-sidebar .sld-link .sld-link-label {
+    padding-left: 0.6rem;
+  }
+
+  & .sld-section {
+    margin-bottom: 1.4rem;
+  }
+
+  & .sld-section-label {
+    font-size: 0.75rem;
+  }
+
+  /* The collapsed rail has no room for words: it keeps its icons. */
+  @media (min-width: 901px) {
+    & .sld-sidebar[data-collapsed="true"] .sld-link-icon {
+      display: inline-flex;
+    }
+  }
+}
+
+/* Fade and rise on scroll (minimal-reveal.tsx marks the elements); motion lovers only. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-flavor="minimal"] [data-reveal] {
+    transition:
+      opacity 800ms var(--minimal-ease),
+      transform 800ms var(--minimal-ease);
+  }
+
+  html[data-flavor="minimal"] [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

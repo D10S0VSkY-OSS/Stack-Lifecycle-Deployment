@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import datetime
 
 from sqlalchemy.orm import Session
@@ -30,39 +33,6 @@ def create_task(
         db.commit()
         db.refresh(db_task)
         return db_task
-    except Exception as err:
-        raise err
-
-
-def get_all_tasks(db: Session, skip: int = 0, limit: int = 100):
-    try:
-        db_query = db.query(models.Tasks)
-
-        return db_query.order_by(models.Tasks.created_at.desc()).offset(skip).limit(limit).all()
-    except Exception as err:
-        raise err
-
-
-def get_all_tasks_by_squad(db: Session, squad: str, skip: int = 0, limit: int = 100):
-    try:
-        result = []
-        for i in squad:
-            result.extend(
-                db.query(models.Tasks)
-                .filter(models.Tasks.squad == i)
-                .order_by(models.Tasks.created_at.desc())
-                .offset(skip)
-                .limit(limit)
-                .all()
-            )
-        return result
-    except Exception as err:
-        raise err
-
-
-def get_tasks_by_deploy_id(db: Session, deploy_id: int):
-    try:
-        return db.query(models.Tasks).filter(models.Tasks.deploy_id == deploy_id).all()
     except Exception as err:
         raise err
 

@@ -1,0 +1,106 @@
+# Cloud Stack, light edition. values-pro.yaml adds the Pro services:
+#   helm install cloudstack . -f values-pro.yaml --set publicUrl=https://... --set secrets.existingSecret=...
+
+# Address people open in the browser. With https the session cookie is Secure.
+publicUrl: http://localhost:3110
+
+image:
+  registry: docker.io/d10s0vsky
+  tag: ""  # the chart's appVersion
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+# Every key is required and none is generated: a vault key that changed on an upgrade
+# would leave the stored cloud credentials unreadable. The docs have the command that
+# creates this Secret. Keys: SLD_SECRET_KEY, SLD_SECRET_VAULT, SLD_REMOTE_STATE_TOKEN,
+# SLD_STATE_TOKEN_KEY, SLD_MCP_DELEGATION_KEY, SLD_PG_PASSWORD and, with RabbitMQ,
+# SLD_RABBIT_PASSWORD.
+secrets:
+  existingSecret: ""
+
+web:
+  replicas: 1
+  resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 512Mi}}
+
+# One replica: it migrates the database when it starts.
+api:
+  extraEnv: {}  # SLD_SSO_*, SLD_KUBE_API_ALLOWLIST...
+  extraEnvFrom: []  # e.g. a Secret with the SSO client secrets
+  resources: {requests: {cpu: 100m, memory: 384Mi}, limits: {memory: 1Gi}}
+
+schedule:
+  resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 512Mi}}
+
+# Jobs run inside the worker, next to the vault key: whoever may deploy can read the
+# stored credentials. Right for one trusted team.
+worker:
+  replicas: 1
+  concurrency: 4
+  queues: any,squad,squad1,squad2
+  # Time a running plan or apply has to finish when the pod is replaced.
+  terminationGracePeriodSeconds: 1800
+  extraEnv: {}
+  serviceAccountAnnotations: {}
+  resources: {requests: {cpu: 250m, memory: 1Gi}, limits: {memory: 4Gi}}
+
+mcp:
+  enabled: true
+  resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 512Mi}}
+
+# Terraform states. `local` keeps them in a volume; use a bucket for anything serious.
+remoteState:
+  backend: local  # local | s3 | gcp | azure | mongodb
+  persistence: {size: 5Gi, storageClass: ""}
+  extraEnv: {}  # s3: SLD_BUCKET, AWS_DEFAULT_REGION; gcp: SLD_BUCKET; azure: SLD_CONTAINER
+  extraEnvFrom: []  # a Secret with AZURE_STORAGE_CONNECTION_STRING, SLD_MONGODB_PASSWD...
+  serviceAccountAnnotations: {}  # IRSA or Workload Identity, for a bucket without keys
+  resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 512Mi}}
+
+# Pro: cloud and IaC scans, governance policies, cloud inventory.
+scanner:
+  enabled: false
+  resources: {requests: {cpu: 250m, memory: 1Gi}, limits: {memory: 4Gi}}
+
+# Pro: the OPA policies of each workspace.
+opa:
+  enabled: false
+  image: openpolicyagent/opa:1.10.1-static
+  resources: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 256Mi}}
+
+# Pro: a durable queue. Without it the queue is Redis.
+rabbitmq:
+  enabled: false
+  image: rabbitmq:3.13-alpine
+  persistence: {size: 2Gi, storageClass: ""}
+  resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 1Gi}}
+
+# enabled: false uses your own server: set host, and its password as SLD_PG_PASSWORD.
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  host: ""
+  port: 5432
+  database: cloudstack
+  user: cloudstack
+  persistence: {size: 10Gi, storageClass: ""}
+  resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 1Gi}}
+
+# enabled: false uses your own server: reachable on 6379 without password or TLS.
+redis:
+  enabled: true
+  image: redis:7.4-alpine
+  host: ""
+  persistence: {size: 1Gi, storageClass: ""}
+  resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: cloudstack.example.com
+  tlsSecret: ""
+
+# Only the API and the workers may reach OPA, Postgres, Redis and RabbitMQ.
+# Needs a CNI that enforces NetworkPolicy.
+networkPolicy:
+  enabled: true

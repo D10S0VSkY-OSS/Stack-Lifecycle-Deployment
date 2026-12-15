@@ -1,0 +1,61 @@
+{
+ "variable": {
+  "region": {
+   "type": "string",
+   "default": "eu-west-1",
+   "validation": [
+    {
+     "condition": "contains([eu-west-1, us-east-1, us-west-2], var.region)",
+     "error_message": "unsupported region"
+    }
+   ]
+  },
+  "azs": {
+   "type": "list(string)",
+   "default": [
+    "a",
+    "b"
+   ]
+  },
+  "enable_nat": {
+   "type": "bool",
+   "default": false
+  },
+  "count_n": {
+   "type": "number",
+   "default": 2
+  },
+  "tags": {
+   "type": "map(string)",
+   "default": {}
+  },
+  "db": {
+   "type": "object({\"name\": \"string\", \"size\": \"number\")",
+   "default": {
+    "name": "x",
+    "size": 1
+   }
+  },
+  "rules": {
+   "type": "list(object({\"port\": \"number\", \"cidr\": \"string\"))",
+   "default": []
+  },
+  "password": {
+   "type": "string",
+   "sensitive": true,
+   "default": "s3cret"
+  },
+  "nm": {
+   "type": "string",
+   "validation": [
+    {
+     "condition": "can(regex(\"^[a-z]+$\", var.nm))",
+     "error_message": "lower"
+    }
+   ]
+  },
+  "untyped": {
+   "default": "eu"
+  }
+ }
+}

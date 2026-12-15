@@ -1,0 +1,232 @@
+.workspace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--sidebar-fg);
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.workspace:not(:disabled) {
+  cursor: pointer;
+}
+
+.workspace:not(:disabled):hover {
+  background: var(--sidebar-hover);
+}
+
+.workspace svg {
+  color: var(--sidebar-muted);
+}
+
+.workspaceName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-control, 10px);
+  background: transparent;
+  color: var(--sidebar-muted);
+  cursor: pointer;
+}
+
+.bell:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-fg);
+}
+
+.bellCount {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.user {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.userSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: calc(var(--radius-control, 10px) + 2px);
+  background: var(--sidebar-hover);
+  cursor: pointer;
+  list-style: none;
+}
+
+.userSummary::-webkit-details-marker {
+  display: none;
+}
+
+.userSummary:hover {
+  background: var(--sidebar-active);
+}
+
+.bell:focus-visible,
+.workspace:focus-visible,
+.userSummary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.userText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.userName,
+.userEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.userEmail {
+  font-size: var(--text-xs);
+  color: var(--sidebar-muted);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--sidebar-muted);
+  transition: transform 0.15s;
+}
+
+.user[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.menuList {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--sidebar-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sidebar-fg);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: var(--sidebar-hover);
+}
+
+/* The icon rail stacks bell and avatar; the menu opens to the right of the rail. */
+@media (min-width: 901px) {
+  :global(.sld-sidebar[data-collapsed="true"]) .userRow {
+    flex-direction: column;
+  }
+
+  :global(.sld-sidebar[data-collapsed="true"]) .userSummary {
+    justify-content: center;
+    padding: 4px;
+    background: transparent;
+  }
+
+  :global(.sld-sidebar[data-collapsed="true"]) .workspace {
+    justify-content: center;
+    padding: 0;
+  }
+
+  :global(.sld-sidebar[data-collapsed="true"]) .menuList {
+    right: auto;
+    left: 0;
+  }
+}
+
+.workspaceSummary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.workspaceSummary::-webkit-details-marker {
+  display: none;
+}
+
+.workspaceSummary:hover {
+  background: var(--sidebar-hover);
+}
+
+.workspaceSummary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* The language picker inside the account menu: label above, full-width list. */
+.menuLocale {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 8px;
+  color: var(--sidebar-fg);
+  font-size: var(--text-sm);
+}

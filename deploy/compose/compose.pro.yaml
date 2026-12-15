@@ -1,0 +1,82 @@
+# Cloud Stack, Pro edition: adds scans and governance, OPA policies and RabbitMQ.
+#   docker compose -f compose.yaml -f compose.pro.yaml up -d
+x-rabbit: &rabbit
+  BROKER_TYPE: amqp
+  BROKER_SERVER: rabbitmq
+  BROKER_SERVER_PORT: "5672"
+  BROKER_USER: cloudstack
+  BROKER_PASSWD: ${SLD_RABBIT_PASSWORD:?run ./init.sh first}
+
+services:
+  api:
+    environment:
+      <<: *rabbit
+      SLD_SCAN_WORKER: "true"
+      SLD_OPA_URL: http://opa:8181
+    networks: [default, policy]
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+
+  schedule:
+    environment:
+      <<: *rabbit
+      SLD_SCAN_WORKER: "true"
+      SLD_OPA_URL: http://opa:8181
+    networks: [default, policy]
+
+  worker:
+    environment:
+      <<: *rabbit
+      SLD_OPA_URL: http://opa:8181
+      SLD_OPA_TIMEOUT: "5"
+    networks: [default, policy]
+
+  # Cloud and IaC scans, governance policies and the cloud inventory.
+  scanner:
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    image: ${SLD_REGISTRY:-d10s0vsky}/sld-prowler-worker:${SLD_VERSION:-4.0.0}
+    build: ../../sld-prowler-worker
+    environment:
+      <<: *rabbit
+      BACKEND_SERVER: redis
+      DB_ENGINE: postgresql+psycopg
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: cloudstack
+      DB_USERNAME: cloudstack
+      DB_PASS: ${SLD_PG_PASSWORD:?run ./init.sh first}
+      SLD_SECRET_VAULT: ${SLD_SECRET_VAULT:?run ./init.sh first}
+    depends_on:
+      api: {condition: service_healthy}
+
+  # No authentication of its own: only the API and the workers share its network.
+  opa:
+    restart: unless-stopped
+    image: openpolicyagent/opa:1.10.1-static@sha256:e1f196b5316301785d5251543c9d0f3f6c83ce6ac23263b494730427fa80e248
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-level=error"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [policy]
+
+  rabbitmq:
+    restart: unless-stopped
+    hostname: rabbitmq  # its data folder is named after the host
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: cloudstack
+      RABBITMQ_DEFAULT_PASS: ${SLD_RABBIT_PASSWORD:?run ./init.sh first}
+    volumes: ["rabbitmq:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+networks:
+  policy:
+    internal: true
+
+volumes:
+  rabbitmq:

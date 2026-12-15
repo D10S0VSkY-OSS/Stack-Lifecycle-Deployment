@@ -1,0 +1,77 @@
+# A single public host behind a reverse proxy (e.g. Caddy) that terminates TLS.
+# Use with docker-compose.dev.yml, docker-compose.opa.yml, docker-compose.egress.yml
+# and docker-compose.web.yml, and a ../.env with strong, unique secrets:
+# SLD_PG_PASSWORD, SLD_RABBIT_PASSWORD, SLD_MONGO_PASSWORD and SLD_PUBLIC_URL
+# besides the ones in ../.env.example. Only the portal is published, on loopback.
+x-broker: &broker
+  BROKER_USER: sld
+  BROKER_PASSWD: ${SLD_RABBIT_PASSWORD:?set in ../.env}
+x-results: &results  # Celery results on Postgres
+  BACKEND_USER: root
+  BACKEND_PASSWD: ${SLD_PG_PASSWORD:?set in ../.env}
+
+services:
+  pgdb:
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${SLD_PG_PASSWORD:?set in ../.env}
+  redis:
+    restart: unless-stopped
+  rabbit:
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: sld
+      RABBITMQ_DEFAULT_PASS: ${SLD_RABBIT_PASSWORD:?set in ../.env}
+  mongodb:
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: sld
+      MONGO_INITDB_ROOT_PASSWORD: ${SLD_MONGO_PASSWORD:?set in ../.env}
+  remote-state:
+    restart: unless-stopped
+    ports: !reset []
+    depends_on: [mongodb]
+    environment:
+      SLD_MONGODB_USER: sld
+      SLD_MONGODB_PASSWD: ${SLD_MONGO_PASSWORD:?set in ../.env}
+  schedule-beat:
+    restart: unless-stopped
+    environment:
+      <<: [*broker, *results]
+  worker:
+    restart: unless-stopped
+    environment:
+      <<: [*broker, *results]
+      # shortcut: inline runs each job inside the worker, next to the vault key, so
+      # anyone who may deploy can read every stored credential. Fine for one trusted
+      # team; before sharing the host, move to SLD_JOB_RUNNER=container behind a
+      # docker socket proxy and set SLD_SAAS_MODE=true.
+      SLD_JOB_RUNNER: inline
+  sld-prowler-worker:
+    restart: unless-stopped
+    environment:
+      <<: *broker
+      DB_PASS: ${SLD_PG_PASSWORD:?set in ../.env}
+  sld-mcp:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      DB_PASS: ${SLD_PG_PASSWORD:?set in ../.env}
+  api-backend:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      <<: [*broker, *results]
+      SLD_SSO_WEB_URL: ${SLD_PUBLIC_URL:?set in ../.env}
+  sld-web:
+    restart: unless-stopped
+    environment:
+      SLD_WEB_URL: ${SLD_PUBLIC_URL:?set in ../.env}
+    ports: !override
+      - "127.0.0.1:${SLD_WEB_PORT:-3110}:3100"
+  sld-egress:
+    image: ${COMPOSE_PROJECT_NAME:-cloudstack}-worker  # the worker image built here
+    pull_policy: never
+    container_name: ${COMPOSE_PROJECT_NAME:-cloudstack}-egress
+  opa:
+    restart: unless-stopped

@@ -1,84 +1,133 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import json
 
 from fastapi import HTTPException
+from sqlalchemy.orm import Session
 
 from config.api import settings
-from src.worker.domain.entities.worker import DeployParams, DownloadGitRepoParams
-from src.worker.tasks.terraform_worker import (
-    pipeline_deploy,
-    pipeline_destroy,
-    pipeline_git_pull,
-    pipeline_plan,
-    schedule_add,
-    schedule_delete,
-    schedule_get,
-    schedule_update,
-    schedules_list,
-)
+from config.celery_config import celery_app
+from src.deploy.infrastructure.job_payload import queue_of, stamp
+from src.deploy.infrastructure.output_refs import with_outputs
+from src.opa_policies.infrastructure.admission_hook import admitted
+from src.shared.contracts.tasks import DeployParams, DownloadGitRepoParams, TaskName
+from src.shared.helpers.get_data import release_deploy_lock
 
 
-def async_deploy(deploy_params: DeployParams):
-    queue = "any" if not settings.TASK_ROUTE else deploy_params.squad
-    pipeline_deploy_result = pipeline_deploy.s(deploy_params.model_dump()).apply_async(
-        queue=queue,
+def _retry_policy() -> dict:
+    return {
+        "max_retries": settings.TASK_MAX_RETRY,
+        "interval_start": settings.TASK_RETRY_INTERVAL,
+    }
+
+
+def _send_job(task: str, params: DeployParams, db: Session) -> str:
+    """Every job leaves stamped with its tenant (ids, state token) on its queue."""
+    try:
+        resolved = with_outputs(db, params)  # ${deployments.<id>.outputs.<name>}
+        stamped = admitted(db, task, stamp(db, resolved))  # the workspace's OPA policies
+    except HTTPException:  # refused: no job will release the lock the route took
+        release_deploy_lock(db, params.state_key)
+        raise
+    result = celery_app.send_task(
+        task,
+        args=[stamped.model_dump()],
+        queue=queue_of(db, stamped),
         retry=True,
-        retry_policy={
-            "max_retries": settings.TASK_MAX_RETRY,
-            "interval_start": settings.TASK_RETRY_INTERVAL,
-        },
+        retry_policy=_retry_policy(),
     )
-    return pipeline_deploy_result.task_id
+    return result.task_id
 
 
-def async_destroy(destroy_params: DeployParams):
-    queue = "any" if not settings.TASK_ROUTE else destroy_params.squad
-    pipeline_destroy_result = pipeline_destroy.s(destroy_params.model_dump()).apply_async(
-        queue=queue,
-        retry=True,
-        retry_policy={
-            "max_retries": settings.TASK_MAX_RETRY,
-            "interval_start": settings.TASK_RETRY_INTERVAL,
-        },
+def async_deploy(deploy_params: DeployParams, db: Session):
+    return _send_job(TaskName.DEPLOY, deploy_params, db)
+
+
+def async_destroy(destroy_params: DeployParams, db: Session):
+    return _send_job(TaskName.DESTROY, destroy_params, db)
+
+
+def async_plan(plan_params: DeployParams, db: Session):
+    return _send_job(TaskName.PLAN, plan_params, db)
+
+
+def async_import(import_params: DeployParams, db: Session):
+    return _send_job(TaskName.IMPORT, import_params, db)
+
+
+def async_drift(drift_params: DeployParams, db: Session):
+    return _send_job(TaskName.DRIFT, drift_params, db)
+
+
+def async_power_off(params: DeployParams, db: Session):
+    return _send_job(TaskName.POWER_OFF, params, db)
+
+
+def async_power_on(params: DeployParams, db: Session):
+    return _send_job(TaskName.POWER_ON, params, db)
+
+
+def async_prowler_scan(scan_id: int, provider: str, account_id: int, workspace_id):
+    """Enqueue a Prowler security scan for a cloud account on the prowler queue."""
+    result = celery_app.send_task(
+        "prowler scan",
+        args=[
+            {
+                "scan_id": scan_id,
+                "provider": provider,
+                "account_id": account_id,
+                "workspace_id": str(workspace_id),
+            }
+        ],
+        queue="prowler",
+        retry=False,
     )
-    return pipeline_destroy_result.task_id
+    return result.task_id
 
 
-def async_plan(plan_params: DeployParams):
-    queue = "any" if not settings.TASK_ROUTE else plan_params.squad
-    pipeline_deploy_result = pipeline_plan.s(plan_params.model_dump()).apply_async(
-        queue=queue,
-        retry=True,
-        retry_policy={
-            "max_retries": settings.TASK_MAX_RETRY,
-            "interval_start": settings.TASK_RETRY_INTERVAL,
-        },
+def async_custodian_run(
+    run_id: int, account_id: int, region: str, policy: dict, mode: str, workspace_id,
+    provider: str = "aws",
+):
+    """Enqueue a governance/cost policy run on the prowler queue. `policy` is the
+    already-compiled policy document; detect mode runs as a read-only dryrun."""
+    result = celery_app.send_task(
+        "custodian run",
+        args=[
+            {
+                "run_id": run_id,
+                "provider": provider,
+                "account_id": account_id,
+                "region": region,
+                "policy": policy,
+                "mode": mode,
+                "workspace_id": str(workspace_id),
+            }
+        ],
+        queue="prowler",
+        retry=False,
     )
-    return pipeline_deploy_result.task_id
+    return result.task_id
 
 
-def async_schedule_delete(deploy_name: str, squad: str):
-    deploy_schedule_delete_result = schedule_delete.s(deploy_name).apply_async(queue="squad")
-    return deploy_schedule_delete_result.task_id
-
-
-def async_schedule_add(deploy_name: str, squad: str):
-    deploy_schedule_add_result = schedule_add.s(deploy_name).apply_async(queue="squad")
-    return deploy_schedule_add_result.task_id
-
-
-def async_schedule_list(squad: str):
-    schedule_list_result = schedules_list.s().apply_async(queue="squad")
-    return schedule_list_result.task_id
-
-
-def async_schedule_get(deploy_name, squad: str):
-    schedule_get_result = schedule_get.s(deploy_name).apply_async(queue="squad")
-    return schedule_get_result.task_id
-
-
-def async_schedule_update(deploy_name: str):
-    schedule_update_result = schedule_update.s(deploy_name).apply_async(queue="squad")
-    return schedule_update_result.task_id
+def async_iac_scan(scan_id: int, stack_id: int, scanner: str, workspace_id):
+    """Enqueue a static IaC scan (checkov/trivy) of a stack's terraform on the
+    same scan-worker queue (it has the DB access + git the scan needs)."""
+    result = celery_app.send_task(
+        "iac scan",
+        args=[
+            {
+                "scan_id": scan_id,
+                "stack_id": stack_id,
+                "scanner": scanner,
+                "workspace_id": str(workspace_id),
+            }
+        ],
+        queue="prowler",
+        retry=False,
+    )
+    return result.task_id
 
 
 def sync_git(
@@ -89,8 +138,14 @@ def sync_git(
     environment: str,
     squad: str,
     name: str,
+    git_token: str = "",
+    iac_type: str = "terraform",
+    engine_options: dict | None = None,
+    *,
+    workspace_id: str,
 ):
     git_params = DownloadGitRepoParams(
+        workspace_id=workspace_id,
         git_repo=git_repo,
         name=name,
         stack_name=stack_name,
@@ -98,17 +153,20 @@ def sync_git(
         squad=squad,
         branch=branch,
         project_path=project_path,
+        git_token=git_token,
+        iac_type=iac_type,
+        engine_options=engine_options or {},
     )
     try:
-        pipeline_git_result = pipeline_git_pull.s(git_params.model_dump()).apply_async(
-            queue="squad"
+        result = celery_app.send_task(
+            TaskName.GIT_PULL, args=[git_params.model_dump()], queue="squad"
         )
-        task_id = pipeline_git_result.task_id
-        get_data = pipeline_git_result.get()
+        task_id = result.task_id
+        get_data = result.get()
         try:
             data = json.loads(get_data.get("stdout"))
-        except Exception:
-            raise ValueError(get_data.get("result"))
+        except Exception as parse_err:
+            raise ValueError(get_data.get("result")) from parse_err
         return task_id, data
     except Exception as err:
-        raise HTTPException(status_code=408, detail=f"{err}")
+        raise HTTPException(status_code=408, detail=f"{err}") from err

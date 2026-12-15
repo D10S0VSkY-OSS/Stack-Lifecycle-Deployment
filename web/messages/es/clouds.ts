@@ -1,0 +1,36 @@
+/** Provider tabs, the deployments view and the engine filter. */
+export const clouds = {
+  names: {
+    aws: "AWS",
+    gcp: "Google Cloud",
+    azure: "Azure",
+    vps: "VPS",
+    kubernetes: "Kubernetes",
+    vsphere: "VMware vSphere",
+    other: "Otros",
+  },
+  tabs: "Proveedores",
+  all: "Todos",
+  tabCount: "{name}: {count, plural, one {# deployment} other {# deployments}}",
+  more: "Mostrar todos los proveedores",
+  less: "Ocultar proveedores vacíos",
+  engineFilter: "Motor",
+  allEngines: "Todos los motores",
+  view: {
+    label: "Vista de despliegues",
+    unified: "Todo junto",
+    per_provider: "Por proveedor",
+    useWorkspace: "Usar la del workspace",
+    mine: "Tu vista (solo para ti)",
+    failed: "No se pudo guardar la vista.",
+  },
+  settings: {
+    title: "Vista de despliegues",
+    intro: "Cómo ven los miembros el tablero, la lista y el resumen: todo junto o una pestaña por proveedor. Cada persona puede cambiar la suya.",
+    unifiedHelp: "Una sola lista con todos los despliegues.",
+    perProviderHelp: "Pestañas AWS, Google Cloud, Azure, VPS, Kubernetes y Otros, con su recuento.",
+    save: "Guardar vista",
+    saved: "Guardado.",
+    failed: "No se pudo guardar. Solo propietarios y administradores pueden cambiarla.",
+  },
+};

@@ -1,0 +1,14 @@
+Dockerfile
+__pycache__
+.git
+*.pyc
+*.pyo
+*.pyd
+*.md
+.venv
+venv/
+
+# Never bake local secrets into the image
+.env
+.env.*
+!.env.example

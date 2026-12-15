@@ -1,0 +1,98 @@
+import type { Messages } from "../types";
+
+/** French copy of the workflows list page (header, templates, list, import, recent runs). */
+export const workflowList: Messages["workflowList"] = {
+  description:
+    "Enchaînez les deployments dans un DAG : promotions entre environnements, approbations et rollbacks.",
+  newWorkflow: "Nouveau workflow",
+  import: "Importer",
+  templatesTitle: "Partir d'un modèle",
+  templatesHint:
+    "Crée le workflow avec les étapes déjà connectées, à ajuster dans l'éditeur.",
+  useTemplate: "Utiliser le modèle « {name} »",
+  steps: "{count, plural, one {# étape} other {# étapes}}",
+  templateCards: {
+    promote: {
+      name: "Promotion par environnements",
+      text: "Déploie en dev et pre, demande une approbation, puis passe en pro.",
+    },
+    blueGreen: {
+      name: "Blue/green",
+      text: "Lance green, vérifie sa santé, puis bascule le trafic ou revient en arrière.",
+    },
+    rollback: {
+      name: "Rollback automatique",
+      text: "Déploie et, en cas d'échec, annule le changement et prévient.",
+    },
+    localstack: {
+      name: "Exemple LocalStack",
+      text: "S3, SQS et DynamoDB en parallèle, puis la Lambda.",
+    },
+  },
+  kinds: {
+    stack: "déploiement",
+    rollback: "rollback",
+    approval: "approbation",
+    condition: "condition",
+    join: "jonction",
+    trigger: "déclenchement",
+    delay: "attente",
+    notify: "notification",
+  },
+  listTitle: "Vos workflows",
+  search: "Rechercher des workflows",
+  searchPlaceholder: "Rechercher par nom ou description",
+  projectFilter: "Filtrer par {term}",
+  allProjects: "{gender, select, f {Toutes les} other {Tous les}} {terms}",
+  project: "{Term}",
+  nodes: "{count, plural, one {# nœud} other {# nœuds}}",
+  neverRun: "Jamais exécuté",
+  lastRun: "Dernière exécution",
+  emptyTitle: "Vous n'avez pas encore de workflow",
+  emptyText:
+    "Un workflow enchaîne les déploiements de vos stacks avec des approbations et des rollbacks. Créez-en un à partir de zéro, partez d'un modèle ou importez-en un exporté.",
+  noMatchesTitle: "Aucun workflow ne correspond",
+  noMatchesText: "Essayez un autre texte ou retirez le filtre de {term}.",
+  clearFilters: "Retirer les filtres",
+  actions: "Actions sur « {name} »",
+  open: "Ouvrir",
+  run: "Exécuter",
+  plan: "Plan",
+  duplicate: "Dupliquer",
+  copyName: "{name} (copie)",
+  export: "Exporter en YAML",
+  destroy: "Destroy",
+  delete: "Supprimer",
+  importTitle: "Importer un workflow",
+  importProject: "{Term}",
+  importProjectHint:
+    "Utilisé si le fichier n'indique pas {gender, select, f {sa propre} other {son propre}} {term}.",
+  noProjects: "Ce workspace n'a pas encore de {terms}.",
+  dropTitle: "Glissez ici un fichier JSON ou YAML",
+  dropAction: "ou cliquez pour le choisir",
+  dropHint:
+    "Exporté depuis SLD : name, squad ({term}), description et definition (ou seulement la définition). 256 Ko maximum.",
+  importing: "Importation…",
+  importNeedsProject: "Choisissez {gender, select, f {une} other {un}} {term} avant d'importer.",
+  importFailed: "Impossible d'importer : {error}",
+  runsTitle: "Exécutions récentes",
+  runsEmptyTitle: "Aucune exécution pour l'instant",
+  runsEmptyText:
+    "Quand vous lancerez un workflow, vous verrez ici son état, qui l'a lancé et quand.",
+  runOf: "Run #{id} de {name}",
+  unknownWorkflow: "workflow supprimé",
+  by: "par {name}",
+  runningFor: "en cours depuis {minutes} min",
+  openRun: "Voir le run #{id}",
+  statuses: {
+    PENDING: "en attente",
+    RUNNING: "en cours",
+    PENDING_APPROVAL: "en attente d'approbation",
+    COMPLETED: "terminé",
+    SUCCESS: "réussi",
+    FAILED: "échoué",
+    CANCELLED: "annulé",
+    SKIPPED: "ignoré",
+    BLOCKED: "bloqué",
+  },
+};

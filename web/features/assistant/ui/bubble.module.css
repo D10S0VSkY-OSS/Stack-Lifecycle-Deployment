@@ -1,0 +1,106 @@
+/* The assistant's speech bubble: a card left of the launcher with a tail pointing at it. */
+.bubble {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  max-width: 280px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 12px 28px -14px rgb(27 31 34 / 0.35);
+  transform-origin: bottom right;
+  animation: pop 0.6s cubic-bezier(0.34, 1.9, 0.64, 1);
+}
+
+.bubble::after {
+  position: absolute;
+  right: -7px;
+  bottom: 16px;
+  width: 14px;
+  height: 14px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  rotate: 45deg;
+  content: "";
+}
+
+.open {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.cta {
+  justify-self: start;
+  margin-top: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.open:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0; /* a long notice must not squeeze it under the 24px target */
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--card);
+}
+
+@keyframes pop {
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.06 0.95;
+    opacity: 1;
+  }
+  80% {
+    scale: 0.98 1.03;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}

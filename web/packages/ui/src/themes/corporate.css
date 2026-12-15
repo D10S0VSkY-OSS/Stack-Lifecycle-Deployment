@@ -1,0 +1,78 @@
+/* Corporativo: sober bone background, serif headings and a deep green brand. */
+[data-flavor="corporate"] {
+  --radius: 8px;
+  --radius-control: 6px;
+  --font-display: var(--font-face-display, "Source Serif 4"), ui-serif, Georgia, serif;
+  --sidebar-inset: 0px;
+  --sidebar-radius: 0px;
+}
+[data-flavor="corporate"]:not([data-theme="dark"]) {
+  --background: #F5F2EA;
+  --foreground: #1F2A24;
+  --card: #FFFDF8;
+  --muted: #EEEAE0;
+  --muted-foreground: #5B5A50;
+  --border: #E2DCCD;
+  --input: #D3CBB8;
+  --primary: #1F3D2B;
+  --primary-foreground: #FFFFFF;
+  --accent: #E8E2D3;
+  --destructive: #A61B1B;
+  --success: #1F6B3A;
+  --warning: #9A4A0B;
+  --status-ink: #1F2A24;
+  --brand-a: #3F7D58;
+  --brand-b: #1F3D2B;
+  --card-shadow: 0 1px 2px rgb(31 42 36 / 0.05);
+  --sidebar-bg: #ECE7DB;
+  --sidebar-fg: #1F2A24;
+  --sidebar-muted: #55554A;
+  --sidebar-hover: #E3DDCD;
+  --sidebar-active: #DAD2BE;
+  --sidebar-border: #DDD6C6;
+  --sidebar-surface: #FFFDF8;
+  --sidebar-marker: #1F3D2B;
+  --chart-1: #1F5E3A;
+  --chart-2: #B7791F;
+  --chart-3: #2B6CB0;
+  --chart-4: #9B2C2C;
+  --chart-5: #6B8E23;
+  --chart-6: #805AD5;
+  --chart-7: #5B5A50;
+  --chart-8: #2C7A7B;
+}
+[data-flavor="corporate"][data-theme="dark"] {
+  --background: #12160F;
+  --foreground: #ECE8DE;
+  --card: #1A1F18;
+  --muted: #222820;
+  --muted-foreground: #ABA99B;
+  --border: #2E352B;
+  --input: #3C4438;
+  --primary: #9CC9A8;
+  --primary-foreground: #0F1A12;
+  --accent: #283026;
+  --destructive: #F87171;
+  --success: #6EE7A0;
+  --warning: #F6B35B;
+  --status-ink: #D8D4C8;
+  --brand-a: #7FB892;
+  --brand-b: #9CC9A8;
+  --card-shadow: none;
+  --sidebar-bg: #0E120C;
+  --sidebar-fg: #ECE8DE;
+  --sidebar-muted: #ABA99B;
+  --sidebar-hover: #1C2219;
+  --sidebar-active: #262D23;
+  --sidebar-border: #232A21;
+  --sidebar-surface: #1A1F18;
+  --sidebar-marker: #9CC9A8;
+  --chart-1: #6FCF97;
+  --chart-2: #F6C26B;
+  --chart-3: #7FB2F0;
+  --chart-4: #F28B82;
+  --chart-5: #B5D36B;
+  --chart-6: #C4A7F5;
+  --chart-7: #ABA99B;
+  --chart-8: #5FC4C4;
+}

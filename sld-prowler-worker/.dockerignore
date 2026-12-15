@@ -1,0 +1,13 @@
+# Never copy local secrets / VCS / caches into the image layers
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv/
+*.md

@@ -129,3 +129,36 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local env files (use .env.example as template; never commit real secrets)
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+# Terraform variable files may carry secrets (generated at runtime under /tmp)
+*.tfvars
+*.tfvars.json
+
+# Local compose override + corporate certs (environment-specific)
+play-with-sld/docker/docker-compose.override.yml
+play-with-sld/docker/certs/
+
+# Local UI design-review artifacts
+.ui-design/
+
+# Local shared platform secrets (never commit)
+play-with-sld/.env
+
+# In-cluster dev backing services (redis/rabbitmq) — applied by hand, not versioned
+deploy/local-infra/
+
+# Playwright MCP scratch artifacts (screenshots, snapshots, console logs)
+.playwright-mcp/
+
+# Helm secret values (rendered into the k8s Secret) — never commit
+deploy/helm/sld/values-secrets.yaml
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+graft/
+_site/

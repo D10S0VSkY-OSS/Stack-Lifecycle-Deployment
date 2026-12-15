@@ -1,0 +1,9 @@
+Stack Lifecycle Deployment
+Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
+The SLD assistant (sld-api-backend/src/assistant, sld-api-backend/src/dashboards and
+the UI tools of sld-mcp) is adapted from openfinops, Copyright (c) the openfinops
+authors, licensed under the Apache License, Version 2.0.
+
+Releases up to 3.6 were published under the MIT License; its text is kept in
+LICENSES/MIT-3.6-and-earlier.txt and still applies to the code of those releases.

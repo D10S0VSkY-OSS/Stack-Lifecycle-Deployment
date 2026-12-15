@@ -1,0 +1,23 @@
+[project]
+name = "sld-mcp"
+version = "0.1.0"
+description = "SLD read-only database MCP server (FastMCP)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=3.2,<4",
+    "SQLAlchemy==2.0.50",
+    "psycopg[binary]>=3.2",
+    "PyJWT==2.14.0",
+    "sqlglot>=25",
+    "httpx>=0.27",
+]
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

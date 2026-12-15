@@ -1,0 +1,45 @@
+import type { Messages } from "../types";
+
+/** English copy of the card where a person connects their own model to the assistant. */
+export const modelConnection: Messages["modelConnection"] = {
+  title: "Your model for Kiboop",
+  intro: "Kiboop answers with your own AI account. It is used only for your questions, never for anyone else's.",
+  connected: "Connected",
+  updated: "Saved on {date}",
+  change: "Change",
+  delete: "Disconnect",
+  deleteTitle: "Disconnect your model?",
+  deleteBody: "The saved secret is deleted and Kiboop stops answering you until you connect another one.",
+  saved: "Model connected. You can ask Kiboop now.",
+  kind: "What do you want to connect with",
+  kinds: {
+    claude_subscription: "Claude subscription",
+    anthropic_api: "Anthropic API",
+    anthropic_gateway: "LiteLLM or another gateway",
+    codex_subscription: "ChatGPT subscription (Codex)",
+    openai_api: "OpenAI API",
+  },
+  help: {
+    claude_subscription: "Run this command on your computer, sign in and paste the token it shows.",
+    anthropic_api: "Create a key in the Anthropic console and paste it here. You pay per use.",
+    anthropic_gateway: "A gateway compatible with the Anthropic API. If it is on a private network, whoever runs this install must allow its address.",
+    codex_subscription: "Sign in with this command on your computer and paste the whole content of ~/.codex/auth.json. Better a sign-in just for Kiboop: it is renewed here, and the copy on your computer may expire.",
+    openai_api: "Create a key on the OpenAI platform and paste it here. You pay per use.",
+  },
+  secret: {
+    claude_subscription: "Token",
+    anthropic_api: "API key",
+    anthropic_gateway: "Gateway key",
+    codex_subscription: "Content of auth.json",
+    openai_api: "API key",
+  },
+  keep: "Saved. Leave it empty to keep it",
+  stored: "It is stored encrypted and never shown again.",
+  baseUrl: "Gateway URL",
+  baseUrlHelp: "Without /v1 at the end.",
+  model: "Model",
+  modelOptional: "Model (optional)",
+  modelHelp: "Empty: the default one.",
+  terms: "A subscription is personal: only you should use it, and check that your provider's terms allow this use.",
+  connect: "Connect",
+};

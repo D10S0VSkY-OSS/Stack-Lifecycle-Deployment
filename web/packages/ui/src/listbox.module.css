@@ -1,0 +1,46 @@
+.root { position: relative; }
+
+.trigger { display: flex; align-items: center; gap: .5rem; text-align: left; }
+
+.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.list {
+  position: absolute;
+  z-index: 30;
+  inset-inline: 0;
+  min-width: max-content;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 16rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control, 10px);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border-radius: calc(var(--radius-control, 10px) * .7);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.option[data-active] { background: var(--accent); }
+.option[aria-selected="true"] { font-weight: 600; }
+
+.group {
+  padding: .4rem .6rem .2rem;
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.groupList { margin: 0; padding: 0; list-style: none; }
+
+.hint { flex: none; font-size: .75rem; color: var(--muted-foreground); }

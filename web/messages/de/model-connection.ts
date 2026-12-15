@@ -1,0 +1,45 @@
+import type { Messages } from "../types";
+
+/** German copy of the card where a person connects their own model to the assistant. */
+export const modelConnection: Messages["modelConnection"] = {
+  title: "Dein Modell für Kiboop",
+  intro: "Kiboop antwortet mit deinem eigenen KI-Konto. Es wird nur für deine Fragen genutzt, nie für die anderer.",
+  connected: "Verbunden",
+  updated: "Gespeichert am {date}",
+  change: "Ändern",
+  delete: "Trennen",
+  deleteTitle: "Dein Modell trennen?",
+  deleteBody: "Das gespeicherte Geheimnis wird gelöscht und Kiboop antwortet dir erst wieder, wenn du ein anderes Modell verbindest.",
+  saved: "Modell verbunden. Du kannst Kiboop jetzt fragen.",
+  kind: "Womit möchtest du dich verbinden",
+  kinds: {
+    claude_subscription: "Claude-Abo",
+    anthropic_api: "Anthropic-API",
+    anthropic_gateway: "LiteLLM oder anderes Gateway",
+    codex_subscription: "ChatGPT-Abo (Codex)",
+    openai_api: "OpenAI-API",
+  },
+  help: {
+    claude_subscription: "Führe diesen Befehl auf deinem Rechner aus, melde dich an und füge das angezeigte Token ein.",
+    anthropic_api: "Erstelle einen Schlüssel in der Anthropic-Konsole und füge ihn hier ein. Abrechnung nach Nutzung.",
+    anthropic_gateway: "Ein Gateway, das mit der Anthropic-API kompatibel ist. Liegt es in einem privaten Netz, muss die Administration dieser Installation seine Adresse freigeben.",
+    codex_subscription: "Melde dich mit diesem Befehl auf deinem Rechner an und füge den ganzen Inhalt von ~/.codex/auth.json ein. Am besten eine eigene Anmeldung nur für Kiboop: Sie wird hier erneuert, und die Kopie auf deinem Rechner kann ablaufen.",
+    openai_api: "Erstelle einen Schlüssel auf der OpenAI-Plattform und füge ihn hier ein. Abrechnung nach Nutzung.",
+  },
+  secret: {
+    claude_subscription: "Token",
+    anthropic_api: "API-Schlüssel",
+    anthropic_gateway: "Gateway-Schlüssel",
+    codex_subscription: "Inhalt von auth.json",
+    openai_api: "API-Schlüssel",
+  },
+  keep: "Gespeichert. Leer lassen, um es zu behalten",
+  stored: "Wird verschlüsselt gespeichert und nie wieder angezeigt.",
+  baseUrl: "Gateway-URL",
+  baseUrlHelp: "Ohne /v1 am Ende.",
+  model: "Modell",
+  modelOptional: "Modell (optional)",
+  modelHelp: "Leer: das Standardmodell.",
+  terms: "Ein Abo ist persönlich: Nur du solltest es nutzen. Prüfe, ob die Bedingungen deines Anbieters diese Nutzung erlauben.",
+  connect: "Verbinden",
+};

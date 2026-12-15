@@ -1,0 +1,24 @@
+/* Las fuentes van LAS PRIMERAS (un @import debe preceder a toda regla). Luego
+   la capa de Tailwind (sin preflight), los tokens de marca y el chrome/chat. */
+@import "@sld/ui/fonts.css";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@sld/ui/styles.css";
+@import "@sld/ui/theme.css";
+@import "@sld/ui/themes/volt.css";
+@import "@sld/ui/themes/kiboup.css";
+@import "@sld/ui/themes/minimal.css";
+@import "@sld/ui/themes/minimal-editorial.css";
+@import "@sld/ui/themes/corporate.css";
+@import "@sld/ui/layout.css";
+@import "@sld/ui/chat.css";
+@source "../packages/ui/src";
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans, "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif);
+  background: var(--background);
+  color: var(--foreground);
+}

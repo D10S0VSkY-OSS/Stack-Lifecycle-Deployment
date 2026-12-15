@@ -1,0 +1,28 @@
+- title: Start
+  pages:
+    - {title: Editions, url: /editions.html}
+    - {title: First steps, url: /first-steps.html}
+- title: Install
+  pages:
+    - {title: Docker Compose, url: /install-compose.html}
+    - {title: Kubernetes, url: /install-kubernetes.html}
+    - {title: Google Cloud, url: /deploy-gcp.html}
+    - {title: AWS, url: /deploy-aws.html}
+    - {title: Azure, url: /deploy-azure.html}
+- title: Operate
+  pages:
+    - {title: Configuration, url: /configuration.html}
+    - {title: Single sign-on, url: /sso.html}
+    - {title: Security and backups, url: /security.html}
+    - {title: Upgrade from 3.x, url: /upgrade.html}
+- title: Use
+  pages:
+    - {title: Assistant, url: /assistant.html}
+    - {title: Workflows, url: /workflows.html}
+    - {title: Kubernetes clusters, url: /clusters.html}
+    - {title: Ansible over SSH, url: /ansible.html}
+    - {title: VMware vSphere, url: /vsphere.html}
+- title: Build
+  pages:
+    - {title: Architecture, url: /architecture.html}
+    - {title: API, url: /api.html}

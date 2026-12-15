@@ -1,0 +1,9 @@
+node_modules
+packages/ui/node_modules
+.next
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+# Never bake local secrets into the image
+.env
+.env.*

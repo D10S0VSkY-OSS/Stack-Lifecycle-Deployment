@@ -1,0 +1,29 @@
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  margin-bottom: -1px;
+  padding: 8px 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground) !important;
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.tab:hover {
+  color: var(--foreground) !important;
+}
+
+.tab[aria-current="page"] {
+  border-bottom-color: var(--primary);
+  color: var(--foreground) !important;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,67 @@
+{{- $name := include "cs.name" . }}
+{{- $ctx := dict "root" . "component" "worker" }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}-worker
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+  {{- with .Values.worker.serviceAccountAnnotations }}
+  annotations: {{ toJson . }}
+  {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-worker
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      serviceAccountName: {{ $name }}-worker
+      terminationGracePeriodSeconds: {{ .Values.worker.terminationGracePeriodSeconds }}
+      containers:
+        - name: worker
+          image: {{ include "cs.image" (dict "root" . "name" "worker") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: [celery, --app, src.worker.tasks.terraform_worker, worker, --loglevel=info, -c, {{ .Values.worker.concurrency | quote }}, -E, -Q, {{ .Values.worker.queues | quote }}]
+          env:
+            {{- include "cs.env.jobs" . | nindent 12 }}
+            - {name: SLD_JOB_RUNNER, value: inline}
+            - {name: SLD_GIT_TMOUT, value: "300"}
+            - {name: SLD_OPA_TIMEOUT, value: "5"}
+            {{- include "cs.extraEnv" .Values.worker.extraEnv | nindent 12 }}
+          resources: {{ toJson .Values.worker.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+{{- if .Values.scanner.enabled }}
+---
+{{- $ctx = dict "root" . "component" "scanner" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-scanner
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      containers:
+        - name: scanner
+          image: {{ include "cs.image" (dict "root" . "name" "prowler-worker") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            {{- include "cs.env.database" . | nindent 12 }}
+            {{- include "cs.env.broker" . | nindent 12 }}
+            - {name: BACKEND_SERVER, value: {{ include "cs.redisHost" . | quote }}}
+            {{- include "cs.fromSecret" (dict "root" . "name" "SLD_SECRET_VAULT") | nindent 12 }}
+            - {name: SLD_KUBE_API_ALLOWLIST, value: {{ index .Values.api.extraEnv "SLD_KUBE_API_ALLOWLIST" | default "" | quote }}}
+            - {name: SLD_GIT_TRUSTED_HOSTS, value: {{ index .Values.api.extraEnv "SLD_GIT_TRUSTED_HOSTS" | default "" | quote }}}
+          resources: {{ toJson .Values.scanner.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+{{- end }}

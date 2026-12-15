@@ -1,0 +1,15 @@
+# SLD web (Next.js), the platform's UI.
+# Opt-in: añade este fichero a COMPOSE_FILE en docker/.env para levantarla:
+#   COMPOSE_FILE=docker-compose.dev.yml:docker-compose.ports.local.yml:docker-compose.web.yml
+# Build context is web/ itself (@sld/ui is in web/packages/ui); in dev you
+# can also run `bunx next dev -p 3100` inside web/.
+services:
+  sld-web:
+    build:
+      context: ../../web
+    environment:
+      API_BASE_URL: http://api-backend:8000
+    ports:
+      - "${SLD_WEB_PORT:-3110}:3100"
+    depends_on:
+      - api-backend

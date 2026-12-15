@@ -1,0 +1,49 @@
+{{- $name := include "cs.name" . }}
+{{- $ports := dict "web" 3100 "api" 8000 "remote-state" 8080 }}
+{{- if .Values.mcp.enabled }}{{ $_ := set $ports "mcp" 9009 }}{{ end }}
+{{- if .Values.opa.enabled }}{{ $_ := set $ports "opa" 8181 }}{{ end }}
+{{- if .Values.postgres.enabled }}{{ $_ := set $ports "postgres" 5432 }}{{ end }}
+{{- if .Values.redis.enabled }}{{ $_ := set $ports "redis" 6379 }}{{ end }}
+{{- if .Values.rabbitmq.enabled }}{{ $_ := set $ports "rabbitmq" 5672 }}{{ end }}
+{{- range $component, $port := $ports }}
+{{- $ctx := dict "root" $ "component" $component }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}-{{ $component }}
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  selector: {{- include "cs.selector" $ctx | nindent 4 }}
+  ports: [{name: http, port: {{ $port }}, targetPort: {{ $port }}}]
+{{- end }}
+{{- if .Values.networkPolicy.enabled }}
+{{- /* Who may open a connection to each internal service; OPA and Redis have no password. */}}
+{{- $clients := dict
+  "api" (list "web" "mcp")
+  "remote-state" (list "api" "schedule" "worker")
+  "postgres" (list "api" "schedule" "worker" "mcp" "scanner")
+  "redis" (list "api" "schedule" "worker" "scanner")
+  "rabbitmq" (list "api" "schedule" "worker" "scanner")
+  "opa" (list "api" "schedule" "worker") }}
+{{- range $component, $from := $clients }}
+{{- if hasKey $ports $component }}
+{{- $ctx := dict "root" $ "component" $component }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}-{{ $component }}
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  podSelector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{port: {{ index $ports $component }}}]
+      from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: cloudstack, app.kubernetes.io/instance: {{ $.Release.Name }}}
+            matchExpressions: [{key: app.kubernetes.io/component, operator: In, values: {{ toJson $from }}}]
+{{- end }}
+{{- end }}
+{{- end }}

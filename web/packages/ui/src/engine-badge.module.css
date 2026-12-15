@@ -1,0 +1,45 @@
+/* One hue per engine; ink on tint keeps at least 5.5:1 in light and dark. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 5px;
+  border-radius: 999px;
+  font-size: var(--text-xs, 12px);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  width: fit-content;
+  color: var(--engine-ink);
+  background: var(--engine-tint);
+}
+
+.terraform { --engine-ink: #5b2c91; --engine-tint: #efe7f8; }
+.tofu { --engine-ink: #6b5300; --engine-tint: #fff6cc; }
+.terragrunt { --engine-ink: #1d4e9e; --engine-tint: #e6f0ff; }
+.pulumi { --engine-ink: #7a2280; --engine-tint: #f6e6f7; }
+.cloudformation { --engine-ink: #8a4b00; --engine-tint: #ffefd9; }
+.cdk { --engine-ink: #1d6b43; --engine-tint: #e3f6ec; }
+.ansible { --engine-ink: #a30000; --engine-tint: #ffe5e5; }
+.helm { --engine-ink: #0f1689; --engine-tint: #e3e6fb; }
+.kustomize { --engine-ink: #1f4fb8; --engine-tint: #e2ebfc; }
+
+:global([data-theme="dark"]) .terraform { --engine-ink: #d9c4f5; --engine-tint: #33204d; }
+:global([data-theme="dark"]) .tofu { --engine-ink: #ffe680; --engine-tint: #3d3200; }
+:global([data-theme="dark"]) .terragrunt { --engine-ink: #b9d3ff; --engine-tint: #172f57; }
+:global([data-theme="dark"]) .pulumi { --engine-ink: #f0c2f3; --engine-tint: #431747; }
+:global([data-theme="dark"]) .cloudformation { --engine-ink: #ffd199; --engine-tint: #47290a; }
+:global([data-theme="dark"]) .cdk { --engine-ink: #a8e6c4; --engine-tint: #123d27; }
+:global([data-theme="dark"]) .ansible { --engine-ink: #ffb3b3; --engine-tint: #4a1010; }
+:global([data-theme="dark"]) .helm { --engine-ink: #b8c0ff; --engine-tint: #1b2150; }
+:global([data-theme="dark"]) .kustomize { --engine-ink: #a9c4ff; --engine-tint: #142a55; }
+
+.mark { display: inline-flex; flex: none; color: var(--engine-ink); }
+
+/* Terragrunt's own outline colours: navy on light, white on dark. */
+.tgOutline { fill: #160c56; }
+:global([data-theme="dark"]) .tgOutline { fill: #fff; }
+
+/* OpenTofu's yellow fades on light surfaces: a hairline edge in its ink keeps it
+   readable; on dark surfaces the edge disappears and the yellow carries it. */
+.mark.tofu svg { filter: drop-shadow(0 0 .5px var(--engine-ink)) drop-shadow(0 0 .5px var(--engine-ink)); }

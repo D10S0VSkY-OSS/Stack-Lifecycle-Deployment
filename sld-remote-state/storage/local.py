@@ -1,53 +1,53 @@
-import json
-import logging
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import os
+import tempfile
+from pathlib import Path
 
-logging.basicConfig(format="%(asctime)s - %(message)s", level=logging.INFO)
+from storage.objects import StateStorage
 
 
-class Storage:
-    def __init__(self, path):
-        self.path = path
-        os.makedirs(self.path, exist_ok=True)
+class DiskStore:
+    def __init__(self, root: str) -> None:
+        self._root = Path(root)
+        self._root.mkdir(parents=True, exist_ok=True)
 
-    def _log(self, id, op, data):
-        log_file = os.path.join(self.path, id) + ".log"
-        with open(log_file, "a") as f:
-            f.write("%s: %s\n" % (op, data))
+    def read(self, name: str) -> bytes | None:
+        try:
+            return (self._root / name).read_bytes()
+        except FileNotFoundError:
+            return None
 
-    def get(self, id):
-        file = os.path.join(self.path, id)
-        if os.path.exists(file):
-            with open(file) as f:
-                d = f.read()
-                self._log(id, "state_read", {})
-                return json.loads(d)
-        return None
+    def write(self, name: str, data: bytes) -> None:
+        """Written aside and renamed: a crash leaves the old state, never half of one."""
+        descriptor, aside = tempfile.mkstemp(dir=self._root, prefix=".writing-")
+        try:
+            with os.fdopen(descriptor, "wb") as file:
+                file.write(data)
+                file.flush()
+                os.fsync(file.fileno())
+            os.replace(aside, self._root / name)
+        except BaseException:
+            Path(aside).unlink(missing_ok=True)
+            raise
 
-    def put(self, id, info):
-        file = os.path.join(self.path, id)
-        data = json.dumps(info, indent=4, sort_keys=True)
-        with open(file, "w") as f:
-            f.write(data)
-            self._log(id, "state_write", data)
+    def create(self, name: str, data: bytes) -> bool:
+        try:
+            with open(self._root / name, "xb") as file:
+                file.write(data)
+        except FileExistsError:
+            return False
+        return True
 
-    def lock(self, id, info):
-        lock_file = os.path.join(self.path, id) + ".lock"
-        if os.path.exists(lock_file):
-            with open(lock_file) as f:
-                l = json.loads(f.read())
-            return False, l
+    def delete(self, name: str) -> bool:
+        try:
+            (self._root / name).unlink()
+        except FileNotFoundError:
+            return False
+        return True
 
-        data = json.dumps(info, indent=4, sort_keys=True)
-        with open(lock_file, "w") as f:
-            f.write(data)
-        self._log(id, "lock", data)
-        return True, {id}
 
-    def unlock(self, id, info):
-        lock_file = os.path.join(self.path, id) + ".lock"
-        if os.path.exists(lock_file):
-            os.unlink(lock_file)
-            self._log(id, "unlock", json.dumps(info, indent=4, sort_keys=True))
-            return True
-        return False
+def build() -> StateStorage:
+    # No suffix: states saved by earlier releases keep their file names.
+    return StateStorage(DiskStore(os.getenv("SLD_STATE_DIR", "/tmp/.remote_states")), suffix="")

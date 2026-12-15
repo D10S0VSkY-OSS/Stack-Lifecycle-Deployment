@@ -1,0 +1,28 @@
+{{- if .Values.mcp.enabled }}
+{{- $name := include "cs.name" . }}
+{{- $ctx := dict "root" . "component" "mcp" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-mcp
+  labels: {{- include "cs.labels" $ctx | nindent 4 }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {{ include "cs.selector" $ctx | fromYaml | toJson }}}
+  template:
+    metadata: {labels: {{ include "cs.labels" $ctx | fromYaml | toJson }}}
+    spec:
+      {{- include "cs.pod" (dict "root" . "uid" 10000) | nindent 6 }}
+      containers:
+        - name: mcp
+          image: {{ include "cs.image" (dict "root" . "name" "mcp") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{name: http, containerPort: 9009}]
+          env:
+            {{- include "cs.env.database" . | nindent 12 }}
+            {{- include "cs.fromSecret" (dict "root" . "name" "SLD_MCP_DELEGATION_KEY") | nindent 12 }}
+            - {name: SLD_API_URL, value: "http://{{ $name }}-api:8000"}
+          readinessProbe: {tcpSocket: {port: http}}
+          resources: {{ toJson .Values.mcp.resources }}
+          {{- include "cs.container" . | nindent 10 }}
+{{- end }}

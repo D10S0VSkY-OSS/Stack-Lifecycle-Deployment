@@ -1,0 +1,44 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-card);
+}
+
+.wide {
+  width: min(1120px, calc(100vw - 32px));
+}
+
+/* A drawer: full height on the inline-end edge, scrolling on its own. */
+.side {
+  width: min(520px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  overflow-y: auto;
+}
+
+.dialog::backdrop {
+  background: #0a1b0666;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.body {
+  padding: var(--space-4);
+}

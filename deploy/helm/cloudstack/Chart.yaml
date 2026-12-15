@@ -1,0 +1,12 @@
+apiVersion: v2
+name: cloudstack
+description: Cloud Stack (Stack Lifecycle Deployment), the whole lifecycle of your infrastructure from one portal
+type: application
+version: 1.0.0
+appVersion: "4.0.0"
+kubeVersion: ">=1.24.0-0"
+home: https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment
+sources: [https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment]
+keywords: [terraform, opentofu, pulumi, ansible, iac, finops, platform-engineering]
+annotations:
+  artifacthub.io/license: Apache-2.0

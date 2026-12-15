@@ -1,0 +1,131 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 40px;
+}
+
+.bar > nav {
+  min-width: 0;
+}
+
+.barActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.search {
+  width: 280px;
+}
+
+.search :global(.sld-input) {
+  height: 36px;
+}
+
+.wide {
+  display: contents;
+}
+
+.narrow {
+  display: none !important;
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+}
+
+.bellCount {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--status-orange);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+.more {
+  position: relative;
+}
+
+.moreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  list-style: none;
+}
+
+.moreButton::-webkit-details-marker {
+  display: none;
+}
+
+.moreButton:hover {
+  background: var(--accent);
+}
+
+.moreButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.moreMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Phones and the drawer layout: one tidy row next to the fixed menu button. Only the current
+   page is named, search folds into a button that opens a full-width field below. */
+@media (max-width: 900px) {
+  .bar {
+    gap: 6px;
+    padding-left: 48px;
+  }
+
+  .bar > nav {
+    flex: 1;
+  }
+
+  /* Its buttons join the bar's row, so the opened search can take a row of its own. */
+  .barActions {
+    display: contents;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline-flex !important;
+  }
+
+  .search {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+
+  .search[data-open] {
+    display: block;
+  }
+}

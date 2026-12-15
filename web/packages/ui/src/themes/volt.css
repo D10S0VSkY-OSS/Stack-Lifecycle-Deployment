@@ -1,0 +1,81 @@
+/* Volt: the look of themesberg's volt-react-dashboard (MIT), recreated with SLD tokens.
+   Greys, radius and soft card shadows come from its public SCSS variables ($gray-*,
+   $primary #262B40, $tertiary #1B998B, $border-radius .5rem, $box-shadow-sm); the sidebar
+   is the dark navy band, the face Inter. No Bootstrap, no copied components. */
+[data-flavor="volt"] {
+  --radius: 12px;
+  --radius-control: 8px;
+  --font-display: var(--font-sans);
+  --sidebar-inset: 0px;
+  --sidebar-radius: 0px;
+}
+[data-flavor="volt"]:not([data-theme="dark"]) {
+  --background: #F5F8FB;
+  --foreground: #262B40;
+  --card: #FFFFFF;
+  --muted: #F0F3F6;
+  --muted-foreground: #5A6A89;
+  --border: #E6EAF0;
+  --input: #D1D7E0;
+  --primary: #1F2937;
+  --primary-foreground: #FFFFFF;
+  --accent: #EAEDF2;
+  --destructive: #E11D48;
+  --success: #067A57;
+  --warning: #B45309;
+  --status-ink: #262B40;
+  --brand-a: #61DAFB;
+  --brand-b: #1B998B;
+  --card-shadow: 0 1px 2px rgb(38 43 64 / 0.04), 0 8px 24px -12px rgb(38 43 64 / 0.14);
+  --sidebar-bg: linear-gradient(180deg, #1F2937 0%, #182130 100%);
+  --sidebar-fg: #FFFFFF;
+  --sidebar-muted: rgb(255 255 255 / 0.68);
+  --sidebar-hover: rgb(255 255 255 / 0.07);
+  --sidebar-active: rgb(255 255 255 / 0.13);
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-surface: #2A3444;
+  --sidebar-marker: #61DAFB;
+  --chart-1: #0948B3;
+  --chart-2: #1B998B;
+  --chart-3: #F5B759;
+  --chart-4: #E11D48;
+  --chart-5: #31A8E0;
+  --chart-6: #262B40;
+  --chart-7: #8B5CF6;
+  --chart-8: #93A5BE;
+}
+[data-flavor="volt"][data-theme="dark"] {
+  --background: #0E1320;
+  --foreground: #E6EAF2;
+  --card: #161C2B;
+  --muted: #1D2436;
+  --muted-foreground: #A0AAC0;
+  --border: #273047;
+  --input: #34405A;
+  --primary: #61DAFB;
+  --primary-foreground: #0E1320;
+  --accent: #222B40;
+  --destructive: #FB7185;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --status-ink: #C9CED8;
+  --brand-a: #61DAFB;
+  --brand-b: #2DD4BF;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --sidebar-bg: linear-gradient(180deg, #111827 0%, #0B101B 100%);
+  --sidebar-fg: #FFFFFF;
+  --sidebar-muted: rgb(255 255 255 / 0.66);
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active: rgb(255 255 255 / 0.11);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-surface: #1D2535;
+  --sidebar-marker: #61DAFB;
+  --chart-1: #60A5FA;
+  --chart-2: #2DD4BF;
+  --chart-3: #FBBF24;
+  --chart-4: #FB7185;
+  --chart-5: #67E8F9;
+  --chart-6: #C7D2FE;
+  --chart-7: #A78BFA;
+  --chart-8: #94A3B8;
+}

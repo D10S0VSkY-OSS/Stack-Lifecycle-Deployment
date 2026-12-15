@@ -1,0 +1,45 @@
+import type { Messages } from "../types";
+
+/** French copy of the card where a person connects their own model to the assistant. */
+export const modelConnection: Messages["modelConnection"] = {
+  title: "Votre modèle pour Kiboop",
+  intro: "Kiboop répond avec votre propre compte d'IA. Il ne sert qu'à vos questions, jamais à celles d'une autre personne.",
+  connected: "Connecté",
+  updated: "Enregistré le {date}",
+  change: "Modifier",
+  delete: "Déconnecter",
+  deleteTitle: "Déconnecter votre modèle ?",
+  deleteBody: "Le secret enregistré est supprimé et Kiboop ne vous répondra plus tant que vous n'en connectez pas un autre.",
+  saved: "Modèle connecté. Vous pouvez interroger Kiboop.",
+  kind: "Avec quoi voulez-vous vous connecter",
+  kinds: {
+    claude_subscription: "Abonnement Claude",
+    anthropic_api: "API Anthropic",
+    anthropic_gateway: "LiteLLM ou autre passerelle",
+    codex_subscription: "Abonnement ChatGPT (Codex)",
+    openai_api: "API OpenAI",
+  },
+  help: {
+    claude_subscription: "Exécutez cette commande sur votre ordinateur, connectez-vous et collez le jeton affiché.",
+    anthropic_api: "Créez une clé dans la console Anthropic et collez-la ici. Vous payez à l'usage.",
+    anthropic_gateway: "Une passerelle compatible avec l'API Anthropic. Si elle est sur un réseau privé, la personne qui administre l'installation doit autoriser son adresse.",
+    codex_subscription: "Connectez-vous avec cette commande sur votre ordinateur et collez tout le contenu de ~/.codex/auth.json. Mieux vaut une session réservée à Kiboop : elle est renouvelée ici et la copie de votre ordinateur peut expirer.",
+    openai_api: "Créez une clé sur la plateforme OpenAI et collez-la ici. Vous payez à l'usage.",
+  },
+  secret: {
+    claude_subscription: "Jeton",
+    anthropic_api: "Clé d'API",
+    anthropic_gateway: "Clé de la passerelle",
+    codex_subscription: "Contenu de auth.json",
+    openai_api: "Clé d'API",
+  },
+  keep: "Enregistré. Laissez vide pour le conserver",
+  stored: "Il est stocké chiffré et n'est plus jamais affiché.",
+  baseUrl: "URL de la passerelle",
+  baseUrlHelp: "Sans /v1 à la fin.",
+  model: "Modèle",
+  modelOptional: "Modèle (facultatif)",
+  modelHelp: "Vide : celui par défaut.",
+  terms: "Un abonnement est personnel : vous seul devez l'utiliser, et vérifiez que les conditions de votre fournisseur permettent cet usage.",
+  connect: "Connecter",
+};

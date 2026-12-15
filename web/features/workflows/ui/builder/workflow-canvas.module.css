@@ -1,0 +1,140 @@
+/* React Flow reads its colours from these variables; map them to the theme. */
+.canvas {
+  height: 560px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  --xy-background-color: var(--card);
+  --xy-background-pattern-dots-color: var(--border);
+  --xy-edge-label-background-color: var(--card);
+  --xy-edge-label-color: var(--foreground);
+  --xy-controls-button-background-color: var(--card-raised);
+  --xy-controls-button-background-color-hover: var(--muted);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-minimap-background-color: var(--card-raised);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--muted) 60%, transparent);
+  --xy-minimap-node-background-color: var(--muted-foreground);
+  --xy-connectionline-stroke: var(--primary);
+  --xy-handle-background-color: var(--muted-foreground);
+  --xy-handle-border-color: var(--card);
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 220px;
+  min-height: 76px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--status-slate);
+  border-radius: var(--radius-md);
+  background: var(--card-raised);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.node[data-selected] {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.node[data-kind="approval"] { border-left-color: var(--status-orange); }
+.node[data-kind="condition"] { border-left-color: var(--status-cyan); }
+.node[data-kind="rollback"] { border-left-color: var(--destructive); }
+.node[data-kind="stack"] { border-left-color: var(--primary); }
+
+.node[data-status="RUNNING"] { box-shadow: 0 0 0 2px var(--status-cyan); }
+.node[data-status="SUCCESS"] { background: color-mix(in srgb, var(--success) 12%, var(--card-raised)); }
+.node[data-status="FAILED"],
+.node[data-status="BLOCKED"] { background: color-mix(in srgb, var(--destructive) 14%, var(--card-raised)); }
+.node[data-status="PENDING_APPROVAL"] { box-shadow: 0 0 0 2px var(--status-orange); }
+.node[data-status="SKIPPED"] { opacity: 0.55; }
+
+.nodeHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+
+.nodeKind { }
+
+.nodeStatus {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.nodeLabel {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nodeDetail {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.handle { width: 10px; height: 10px; }
+.handle[data-when="failure"] { background: var(--destructive); }
+.handle[data-when="true"] { background: var(--success); }
+.handle[data-when="false"] { background: var(--warning); }
+
+/* Kanban: one column per stage. */
+.board {
+  display: grid;
+  grid-auto-columns: minmax(220px, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 240px;
+  padding: 12px 8px 8px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--muted) 70%, var(--background));
+}
+
+.column[data-over] { outline: 2px dashed var(--primary); }
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 6px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card { cursor: grab; }
+
+.branch {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}

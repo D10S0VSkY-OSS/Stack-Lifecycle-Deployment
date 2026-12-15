@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
+
 import re
 
 from dependency_injector import containers, providers
@@ -48,7 +51,7 @@ class PasswordValidator:
         )
 
     def validate(self, password: str) -> bool:
-        if password == None or len(password) == 0:
+        if password is None or len(password) == 0:
             return False
         if len(self._policy.test(password)) > 0:
             return False

@@ -1,0 +1,16 @@
+# Hello world on the instance a Terraform deployment created: SLD moves the SSH
+# account to target_host (pinned to target_host_key) and names it `server`.
+- hosts: server
+  gather_facts: false
+  vars:
+    instance_id: unknown
+  tasks:
+    - name: Say hello
+      ansible.builtin.debug:
+        msg: "Hello world from SLD on instance {{ instance_id }}"
+
+    - name: Leave a trace on the instance
+      ansible.builtin.copy:
+        dest: "/home/{{ ansible_user }}/hello-from-sld.txt"
+        content: "Hello world from SLD on instance {{ instance_id }}\n"
+        mode: "0644"
