@@ -29,7 +29,7 @@ REFRESH_SECONDS = 60
 # shortcut: per-process throttle; several replicas each refresh once a minute, which the
 # idempotent sync tolerates. Move to the scheduler if refreshes ever get expensive.
 _refresh_lock = threading.Lock()
-_last_refresh = 0.0
+_last_refresh = float("-inf")  # monotonic time starts near 0 on a fresh host
 
 DRIVERS: dict[NoticeKind, Callable[[SldFacts], list[Candidate]]] = {
     NoticeKind.FAILED_DEPLOYMENT: lambda f: drivers.found(

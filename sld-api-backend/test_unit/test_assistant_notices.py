@@ -163,7 +163,8 @@ def test_pure_drivers():
 
 def test_refresh_is_throttled(monkeypatch):
     calls = []
-    monkeypatch.setattr(notices, "_last_refresh", 0.0)
+    monkeypatch.setattr(notices, "_last_refresh", float("-inf"))
+    monkeypatch.setattr(notices.time, "monotonic", lambda: 5.0)  # a host that just booted
     notices.refresh_if_due(lambda: calls.append(1))
     notices.refresh_if_due(lambda: calls.append(1))
     assert calls == [1]
