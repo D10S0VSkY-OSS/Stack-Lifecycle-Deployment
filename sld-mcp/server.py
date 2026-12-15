@@ -479,7 +479,7 @@ def ui_navigate(path: str, title: str | None = None) -> dict:
     /deploys/{id} /stacks /stacks/import /stacks/{id} /schedules /schedules/{id}
     /policies /activity /scans /scans/{id} /tasks /tasks/{task_id} /workflows
     /workflows/new /workflows/{id} /workflows/runs/{id} /finops /providers
-    /integrations /docs /account /settings /settings/appearance /users /users/pending
+    /integrations /account /settings /settings/appearance /users /users/pending
     /roles /members. `title` (plain text) names the page in the person's language."""
     return ui_actions.navigate(path, title)
 

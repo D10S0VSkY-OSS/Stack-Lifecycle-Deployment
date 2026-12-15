@@ -16,6 +16,7 @@ import { WebMcpBridge } from "@/features/webmcp/ui/webmcp-bridge";
 import { ProjectTermSource } from "@/features/workspaces/ui/project-term-source";
 import { usePermissions } from "@/features/workspaces/lib/use-permissions";
 import { WorkspaceGate } from "@/features/workspaces/ui/workspace-gate";
+import { DOCS_URL } from "@/lib/docs-url";
 import { collapseHubs, HUBS } from "@/features/shell/lib/nav-hubs";
 import { AppShell } from "@sld/ui";
 
@@ -36,7 +37,7 @@ const NAV: readonly NavItem[] = [
   ...HUBS.admin.pages,
   { href: "/settings", icon: "config", label: "settings", group: "admin" },
   { href: "/account", icon: "account", label: "account", group: "help" },
-  { href: "/docs", icon: "docs", label: "docs", group: "help" },
+  { href: DOCS_URL, icon: "docs", label: "docs", group: "help" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

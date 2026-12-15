@@ -17,8 +17,10 @@
     - {title: Upgrade from 3.x, url: /upgrade.html}
 - title: Use
   pages:
+    - {title: Around the portal, url: /portal.html}
     - {title: Assistant, url: /assistant.html}
     - {title: Workflows, url: /workflows.html}
+    - {title: Events and webhooks, url: /events.html}
     - {title: Kubernetes clusters, url: /clusters.html}
     - {title: Ansible over SSH, url: /ansible.html}
     - {title: VMware vSphere, url: /vsphere.html}

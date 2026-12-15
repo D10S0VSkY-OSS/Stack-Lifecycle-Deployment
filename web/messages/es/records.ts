@@ -48,5 +48,4 @@ export const records = {
     action: "Acción",
     empty: "Sin actividad registrada",
   },
-  docs: { title: "Documentación" },
 };

@@ -51,5 +51,4 @@ export const records: Messages["records"] = {
     action: "Action",
     empty: "Aucune activité enregistrée",
   },
-  docs: { title: "Documentation" },
 };

@@ -105,9 +105,9 @@ make test          # unit tests (api-backend)
 ```bash
 docker run --rm -v "$PWD:/github/workspace" -e GITHUB_WORKSPACE=/github/workspace \
   -e GITHUB_REPOSITORY=D10S0VSkY-OSS/Stack-Lifecycle-Deployment \
-  -e INPUT_SOURCE=docs -e INPUT_DESTINATION=_site/Stack-Lifecycle-Deployment \
+  -e INPUT_SOURCE=docs -e INPUT_DESTINATION=_site \
   ghcr.io/actions/jekyll-build-pages:v1.0.13
-python3 -m http.server -d _site 4000   # http://localhost:4000/Stack-Lifecycle-Deployment/
+python3 -m http.server -d _site 4000   # http://localhost:4000/
 ```
 
 ## Dependencies

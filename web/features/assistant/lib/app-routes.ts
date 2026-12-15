@@ -6,7 +6,7 @@
 import { isNumericId, isPathKey } from "@/lib/path-id";
 
 export const APP_ROUTES = [
-  "/", "/account", "/activity", "/clusters", "/docs", "/finops", "/integrations", "/providers",
+  "/", "/account", "/activity", "/clusters", "/finops", "/integrations", "/providers",
   "/policies", "/roles", "/settings", "/settings/appearance", "/settings/terminology",
   "/settings/views", "/users", "/users/pending",
   "/deploys", "/deploys/new", "/deploys/outputs", "/deploys/{id}",

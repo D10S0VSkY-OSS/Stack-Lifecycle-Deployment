@@ -105,8 +105,8 @@ export const landing: Messages["landing"] = {
     kicker: "Documentação",
     title: "Tudo o que precisa de saber.",
     lead: "Guias de cada ecrã, a referência da API e o código-fonte.",
-    inApp: { title: "Guia da plataforma", body: "Dentro da aplicação, depois de iniciar sessão." },
-    repo: { title: "Código e documentação", body: "O repositório aberto no GitHub." },
+    site: { title: "Documentação", body: "Instalar, configurar e usar a plataforma." },
+    repo: { title: "Código-fonte", body: "O repositório aberto no GitHub." },
   },
   media: {
     stacks: "Catálogo de stacks com o seu motor e fornecedor",

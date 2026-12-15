@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { Briefcase, Pill, RadioTower, ShoppingBag, Sparkles, Zap, type LucideIcon } from "lucide-react";
+import { DOCS_URL } from "@/lib/docs-url";
 import type { useTranslations } from "@/lib/i18n-client";
 import { LandingFooter } from "./landing-footer";
 import { Heading, Item } from "./landing-parts";
@@ -119,7 +119,9 @@ function Docs({ t }: { t: T }) {
       <Heading id="docs-title" kicker={t("docs.kicker")} title={t("docs.title")} />
       <p className={styles.lead}>{t("docs.lead")}</p>
       <div className={styles.grid2}>
-        <Link className={styles.card} href="/docs"><Item body={t("docs.inApp.body")} title={t("docs.inApp.title")} /></Link>
+        <a className={styles.card} href={DOCS_URL} rel="noopener noreferrer" target="_blank">
+          <Item body={t("docs.site.body")} title={t("docs.site.title")} />
+        </a>
         <a className={styles.card} href={REPO} rel="noopener noreferrer" target="_blank">
           <Item body={t("docs.repo.body")} title={t("docs.repo.title")} />
         </a>

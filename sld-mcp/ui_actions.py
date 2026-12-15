@@ -16,7 +16,7 @@ from ui import UiError, check_plain
 
 # Pages of the web (`web/app/(app)`); mirrored in web/features/assistant/lib/app-routes.ts.
 ROUTES = (
-    "/", "/account", "/activity", "/clusters", "/docs", "/finops", "/integrations", "/providers",
+    "/", "/account", "/activity", "/clusters", "/finops", "/integrations", "/providers",
     "/policies", "/roles", "/settings", "/settings/appearance", "/settings/terminology",
     "/settings/views", "/users", "/users/pending",
     "/deploys", "/deploys/new", "/deploys/outputs", "/deploys/{id}",

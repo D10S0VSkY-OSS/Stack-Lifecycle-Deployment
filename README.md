@@ -7,9 +7,9 @@
   infrastructure from one portal that runs on your own machines.
 </p>
 <p align="center">
-  <a href="https://d10s0vsky-oss.github.io/Stack-Lifecycle-Deployment/">Documentation</a> ·
+  <a href="https://docs.cloudstack.kiboup.com/">Documentation</a> ·
   <a href="#install">Install</a> ·
-  <a href="https://d10s0vsky-oss.github.io/Stack-Lifecycle-Deployment/editions.html">Editions</a> ·
+  <a href="https://docs.cloudstack.kiboup.com/editions.html">Editions</a> ·
   <a href="docs/upgrade.md">Upgrade from 3.x</a>
 </p>
 <p align="center">
@@ -89,4 +89,4 @@ Fork the project, make your change in a branch and open a pull request. [DEVELOP
 
 [Apache License 2.0](LICENSE). Releases up to 3.6 were published under the [MIT license](LICENSES/MIT-3.6-and-earlier.txt), and stay under it. Third-party marks and code are in [NOTICE](NOTICE).
 
-Created and maintained by Diego Hernan La Falce ([D10S0VSkY-OSS](https://github.com/D10S0VSkY-OSS)), lafalce.diego@gmail.com.
+Created and maintained by Diego Hernan La Falce ([D10S0VSkY-OSS](https://github.com/D10S0VSkY-OSS)), diego.lafalce@kiboup.com.

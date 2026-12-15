@@ -103,8 +103,8 @@ export const landing = {
     kicker: "Documentación",
     title: "Todo lo que necesitas saber.",
     lead: "Guías de cada pantalla, la referencia de la API y el código fuente.",
-    inApp: { title: "Guía de la plataforma", body: "Dentro de la app, tras iniciar sesión." },
-    repo: { title: "Código y documentación", body: "El repositorio abierto en GitHub." },
+    site: { title: "Documentación", body: "Instalar, configurar y usar la plataforma." },
+    repo: { title: "Código fuente", body: "El repositorio abierto en GitHub." },
   },
   media: {
     stacks: "Catálogo de stacks con su motor y su proveedor",

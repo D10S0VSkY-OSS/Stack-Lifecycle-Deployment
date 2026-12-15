@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DOCS_URL } from "./lib/docs-url";
 
 // The session can change infrastructure: no other site may frame these pages.
 const securityHeaders = [
@@ -14,6 +15,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  // Before the session check, so the documentation opens without signing in.
+  redirects: async () =>
+    ["/docs", "/guide"].map((source) => ({ source, destination: DOCS_URL, permanent: false })),
   output: "standalone", // the image ships only the files the server needs
   transpilePackages: ["@sld/ui"],
   // The BFF forwards `/api/…/` paths as they are; the API's collections end in `/`.
