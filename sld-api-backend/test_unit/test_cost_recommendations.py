@@ -3,15 +3,18 @@
 
 """Cost recommendations read each account with its own credentials, never the API's."""
 
+import json
 import uuid
 from types import SimpleNamespace
 
 import pytest
 
+from src.cloud_accounts.domain.providers import PROVIDERS
 from src.cloud_accounts.infrastructure.sealing import seal
 from src.cost_recommendations.application.recommend import recommend
 from src.cost_recommendations.domain.advice import AccountNotUsable
 from src.cost_recommendations.infrastructure.aws_opener import open_aws
+from src.cost_recommendations.infrastructure.gcp_advisor import gcp_recommendations, open_gcp
 
 WS = uuid.uuid4()
 
@@ -86,6 +89,50 @@ def test_an_account_with_no_keys_is_never_read_with_the_apis_own_role():
     with pytest.raises(AccountNotUsable):
         open_aws(_account(credentials={}), sessions)
     assert sessions.made == []
+
+
+def test_a_gcp_account_opens_with_the_keyfile_as_the_api_stores_it():
+    keyfile = {"type": "service_account", "project_id": "p", "x": True}
+    stored = PROVIDERS["gcp"].normalize({"gcloud_keyfile_json": json.dumps(keyfile)})
+    assert open_gcp(_account("gcp", credentials=stored)) == keyfile
+
+
+class FakeGoogle:
+    """Answers by the end of the URL; a list is one answer per page."""
+
+    def __init__(self, answers):
+        self.answers, self.asked = answers, []
+
+    def get(self, url, params, timeout):
+        self.asked.append(url)
+        for part, pages in self.answers.items():
+            if part in url:
+                status, body = pages[int(params.get("pageToken", 0))]
+                return SimpleNamespace(status_code=status, json=lambda body=body: body)
+        return SimpleNamespace(status_code=200, json=dict)
+
+
+def test_gcp_is_asked_only_for_the_zones_in_use_on_every_page():
+    first = {"items": {"zones/us-east1-b": {"warning": {}}}, "nextPageToken": "1"}
+    last = {"items": {"zones/europe-west1-b": {"instances": [{}]}, "regions/x": {"disks": [{}]}}}
+    idle = {"recommendations": [{"description": "Stop vm-1"}]}
+    google = FakeGoogle(
+        {
+            "aggregated/instances": [(200, first), (200, last)],
+            "instance.IdleResourceRecommender": [(200, idle)],
+        }
+    )
+    found = gcp_recommendations({"project_id": "p"}, lambda _keyfile: google)
+    assert found == {"recommendations": [{"type": "idle VMs", "description": "Stop vm-1"}]}
+    asked = [url for url in google.asked if "recommender." in url]
+    assert len(asked) == 3 and all("/locations/europe-west1-b/" in url for url in asked)
+
+
+def test_a_gcp_refusal_says_what_google_says():
+    body = {"error": {"message": "API disabled"}}
+    google = FakeGoogle({"aggregated/instances": [(403, body)]})
+    with pytest.raises(AccountNotUsable, match="403: API disabled"):
+        gcp_recommendations({"project_id": "p"}, lambda _keyfile: google)
 
 
 def _account_on(acme, name, project, env):
