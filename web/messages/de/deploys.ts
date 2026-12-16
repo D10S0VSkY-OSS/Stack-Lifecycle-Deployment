@@ -82,7 +82,7 @@ export const deploys: Messages["deploys"] = {
     deleteBody: "Die Infrastruktur muss bereits zerstört sein.",
     forceDelete: "Löschen des Eintrags erzwingen?",
     forceDeleteBody:
-      "Löscht den Eintrag, auch wenn die Infrastruktur noch existiert; sie bleibt dann außerhalb von SLD.",
+      "Löscht den Eintrag, auch wenn die Infrastruktur noch existiert; sie bleibt dann außerhalb von Cloud Stack.",
   },
   summary: { stack: "Stack", branch: "Branch", environment: "Umgebung", by: "Von" },
   power: {

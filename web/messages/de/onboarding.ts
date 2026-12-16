@@ -2,7 +2,7 @@ import type { Messages } from "../types";
 
 /** German copy of sign-in and first steps of a new workspace. */
 export const auth: Messages["auth"] = {
-  title: "Stack Lifecycle Deployment",
+  title: "Cloud Stack",
   subtitle: "Melde dich mit deinem Konto der Plattform an",
   username: "Benutzername",
   password: "Passwort",

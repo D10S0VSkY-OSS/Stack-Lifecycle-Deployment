@@ -79,7 +79,7 @@ export const deploys = {
     delete: "¿Borrar el registro del deployment?",
     deleteBody: "La infraestructura debe estar ya destruida.",
     forceDelete: "¿Forzar el borrado del registro?",
-    forceDeleteBody: "Borra el registro aunque la infraestructura siga existiendo; quedará fuera de SLD.",
+    forceDeleteBody: "Borra el registro aunque la infraestructura siga existiendo; quedará fuera de Cloud Stack.",
   },
   summary: { stack: "Stack", branch: "Rama", environment: "Entorno", by: "Por" },
   power: {

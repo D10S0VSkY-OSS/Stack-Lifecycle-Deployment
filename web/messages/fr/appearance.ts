@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 /** Appearance settings: presets, brand customisation and their checks. */
 export const appearance: Messages["appearance"] = {
   title: "Apparence",
-  intro: "L'apparence de SLD : un thème de départ et, par-dessus, votre marque.",
+  intro: "L'apparence de Cloud Stack : un thème de départ et, par-dessus, votre marque.",
   shared: "Enregistré dans le workspace : tous les membres le voient.",
   readOnly:
     "Enregistré dans le workspace : tous les membres le voient. Seule une personne autorisée à le personnaliser peut le modifier (par défaut, les propriétaires).",
@@ -38,7 +38,7 @@ export const appearance: Messages["appearance"] = {
       },
       embudo: {
         name: "Embudo",
-        description: "Celui de toujours de SLD : gris clair, encre noire et titres en serif.",
+        description: "Celui de toujours de Cloud Stack : gris clair, encre noire et titres en serif.",
       },
     },
   },
@@ -60,8 +60,8 @@ export const appearance: Messages["appearance"] = {
       "Affiché dans la barre latérale à la place de la marque par défaut. PNG, JPEG ou WebP, 2 Mo maximum.",
     logoPreview: "Aperçu du logo",
     name: "Nom de la plateforme",
-    namePlaceholder: "SLD",
-    nameHelp: "Remplace « SLD » dans la barre latérale et dans l'onglet du navigateur.",
+    namePlaceholder: "Cloud Stack",
+    nameHelp: "Remplace « Cloud Stack » dans la barre latérale et dans l'onglet du navigateur.",
     colours: "Couleurs de marque",
     primary: "Couleur principale",
     accent: "Couleur d'accent",

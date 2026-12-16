@@ -99,7 +99,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Claude skill + MCP",
     intro:
-      "Lets Claude read SLD (read-only) with your API key. Download both files, replace <YOUR_SLD_API_KEY> in .mcp.json and copy SKILL.md into ~/.claude/skills/sld-platform/.",
+      "Lets Claude read Cloud Stack (read-only) with your API key. Download both files, replace <YOUR_SLD_API_KEY> in .mcp.json and copy SKILL.md into ~/.claude/skills/sld-platform/.",
     downloadSkill: "Download SKILL.md",
     downloadMcp: "Download .mcp.json",
     readme: "Instructions",

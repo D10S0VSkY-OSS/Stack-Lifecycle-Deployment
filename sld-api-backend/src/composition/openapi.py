@@ -24,7 +24,7 @@ DESCRIPTION = """REST API for the web app, the assistant (MCP), the CLI and scri
 INFO = {
     "description": DESCRIPTION,
     "contact": {
-        "name": "Stack Lifecycle Deployment",
+        "name": "Cloud Stack",
         "url": "https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment",
     },
     "license_info": {"name": "Apache License 2.0", "identifier": "Apache-2.0"},

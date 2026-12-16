@@ -1,6 +1,6 @@
 # sld-cli
 
-An interactive terminal UI for **Stack Lifecycle Deployment**, built with [Bubble Tea](https://github.com/charmbracelet/bubbletea).
+An interactive terminal UI for **Cloud Stack**, built with [Bubble Tea](https://github.com/charmbracelet/bubbletea).
 It connects to the platform REST API and its assistant, lists resources with
 **command autocomplete**, exports them to **CSV**, and lets you **ask the assistant**.
 

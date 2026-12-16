@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-// Client talks to the Stack Lifecycle Deployment REST API (and its assistant).
+// Client talks to the Cloud Stack REST API (and its assistant).
 type Client struct {
 	APIURL    string
 	Token     string

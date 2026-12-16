@@ -31,7 +31,7 @@ CATALOG = [
     {
         "key": "SLD_DEFAULT_SCANNER",
         "category": "general",
-        "label": "Default IaC scanner (checkov/trivy)",
+        "label": "Default scanner for infrastructure code",
         "secret": False,
     },
     {
