@@ -51,7 +51,7 @@ describe("brandingCache", () => {
   it("falls back to the default preset when a stored one no longer exists", () => {
     const storage = memoryStorage();
     storage.setItem(BRANDING_KEY, JSON.stringify({ preset: "retired" }));
-    expect(brandingCache(storage).load()).toEqual({ preset: "volt" });
+    expect(brandingCache(storage).load()).toEqual({ preset: "minimal" });
   });
 
   it("never throws on a full storage: losing the cache only costs a default paint", () => {

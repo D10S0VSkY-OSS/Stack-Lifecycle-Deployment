@@ -30,6 +30,7 @@ dependencies = [
     "fastapi==0.136.3",
     "httpx==0.28.1",
     "Jinja2==3.1.6",
+    "kafka-python==3.0.13",  # pinned: destinations/kafka.py hooks where it connects
     "packaging>=24",  # kombu needs it when the queue is Redis and does not declare it
     "psycopg[binary]>=3.2",
     "password-strength==0.0.3.post2",

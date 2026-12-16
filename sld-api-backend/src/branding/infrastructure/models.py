@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""workspace_branding: one row per workspace, none = preset volt as is."""
+"""workspace_branding: one row per workspace, none = the default preset as is."""
 
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, LargeBinary, String, Uuid
 from sqlalchemy.orm import deferred

@@ -17,7 +17,7 @@ describe("appearanceInitScript", () => {
   it("paints the default preset in light mode when nothing is stored", () => {
     run();
     expect(root().dataset.theme).toBe("light");
-    expect(root().dataset.flavor).toBe("volt");
+    expect(root().dataset.flavor).toBe("minimal");
     expect(document.getElementById(BRANDING_STYLE_ID)).toBeNull();
   });
 
@@ -34,7 +34,7 @@ describe("appearanceInitScript", () => {
   it("ignores an unknown preset and a broken cache", () => {
     localStorage.setItem(APPEARANCE_BOOT_KEY, JSON.stringify({ flavor: "x\"><script>" }));
     run();
-    expect(root().dataset.flavor).toBe("volt");
+    expect(root().dataset.flavor).toBe("minimal");
     localStorage.setItem(APPEARANCE_BOOT_KEY, "{");
     expect(run).not.toThrow();
   });

@@ -169,7 +169,9 @@ def _send_kafka(db, body: bytes) -> dict:
         "bootstrap_servers": [s.strip() for s in servers.split(",") if s.strip()],
         "security_protocol": _cfg(db, "SLD_KAFKA_SECURITY_PROTOCOL", "PLAINTEXT") or "PLAINTEXT",
         "request_timeout_ms": 6000,
-        "api_version_auto_timeout_ms": 6000,
+        "bootstrap_timeout_ms": 6000,
+        "max_block_ms": 6000,
+        "delivery_timeout_ms": 6000,
     }
     user = _cfg(db, "SLD_KAFKA_SASL_USERNAME")
     if user:

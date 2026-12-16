@@ -24,7 +24,7 @@ web:
 
 # One replica: it migrates the database when it starts.
 api:
-  extraEnv: {}  # SLD_SSO_*, SLD_KUBE_API_ALLOWLIST...
+  extraEnv: {}  # SLD_SSO_*, SLD_KUBE_API_ALLOWLIST, SLD_KAFKA_ALLOWLIST...
   extraEnvFrom: []  # e.g. a Secret with the SSO client secrets
   resources: {requests: {cpu: 100m, memory: 384Mi}, limits: {memory: 1Gi}}
 

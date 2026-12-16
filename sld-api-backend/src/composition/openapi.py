@@ -49,6 +49,7 @@ TAGS = {
     "Deployments": "A stack applied to an environment: plan, apply, destroy, drift and state.",
     "Tasks": "Queued and finished runs, with their logs.",
     "Workflows": "Deployments chained in steps, with approvals, and their runs.",
+    "Webhooks": "Events sent to other systems, and addresses they call to run an action.",
     "Schedules": "Runs on a cron: plans, drift checks, scans, power on and off.",
     "Scans": "Security scans of cloud accounts and stacks.",
     "OPA policies": "Rego rules that a plan must pass before it is applied.",

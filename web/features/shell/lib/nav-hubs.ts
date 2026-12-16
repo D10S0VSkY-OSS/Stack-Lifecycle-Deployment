@@ -14,6 +14,14 @@ export const HUBS = {
       { href: "/schedules", icon: "schedules", label: "schedules", group: "workspace", needs: some("schedules:read") },
     ],
   },
+  integrations: {
+    label: "integrations",
+    icon: "integrations",
+    pages: [
+      { href: "/integrations", icon: "integrations", label: "integrations", group: "cloud", needs: whole("integrations:read") },
+      { href: "/webhooks", icon: "integrations", label: "webhooks", group: "cloud", needs: whole("integrations:read") },
+    ],
+  },
   security: {
     label: "security",
     icon: "scans",

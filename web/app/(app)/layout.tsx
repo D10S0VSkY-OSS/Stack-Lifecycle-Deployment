@@ -31,7 +31,7 @@ const NAV: readonly NavItem[] = [
   ...HUBS.workflows.pages,
   { href: "/providers", icon: "providers", label: "providers", group: "cloud", needs: whole("cloud-accounts:read") },
   { href: "/clusters", icon: "clusters", label: "clusters", group: "cloud", needs: whole("clusters:read") },
-  { href: "/integrations", icon: "integrations", label: "integrations", group: "cloud", needs: whole("integrations:read") },
+  ...HUBS.integrations.pages,
   ...HUBS.security.pages,
   ...HUBS.finops.pages,
   ...HUBS.admin.pages,

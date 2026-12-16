@@ -3,16 +3,24 @@
 
 """Workflow runs of the session's workspace and the deployments their steps make."""
 
+import secrets
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 import requests
 
 from config.api import settings
 from src.activity_logs.infrastructure import repositories as crud_activity
 from src.deploy.infrastructure import repositories as crud_deploys
 from src.deploy.infrastructure.job_desk import SqlJobDesk
-from src.shared.helpers.get_data import remote_state_headers
+from src.shared.helpers import get_data
+from src.shared.helpers.get_data import RELEASE_IF_OWNER, remote_state_headers
 from src.shared.helpers.task_result import task_result
 from src.users.infrastructure import repositories as crud_users
+from src.webhooks.infrastructure import outbox
 from src.workflows.infrastructure import repositories as crud
+
+MOVING_SECONDS = 120  # longer than moving a run takes; a dead mover frees it then
 
 
 class SqlWorkflowDesk(SqlJobDesk):
@@ -33,6 +41,22 @@ class SqlWorkflowDesk(SqlJobDesk):
 
     def save(self) -> None:
         crud.save(self._db)
+
+    @contextmanager
+    def moving(self, run_id: int) -> Iterator[bool]:
+        key, token = f"sld:workflow-run:{run_id}", secrets.token_hex(16)
+        mine = bool(get_data.r.set(key, token, nx=True, ex=MOVING_SECONDS))
+        try:
+            if mine:
+                self._db.commit()
+                self._db.expire_all()  # read what the previous mover left
+            yield mine
+        finally:
+            if mine:
+                get_data.r.eval(RELEASE_IF_OWNER, 1, key, token)
+
+    def run_finished(self, run) -> None:
+        outbox.run_finished(self._db, run)
 
     def task_status(self, task_id: str) -> str:
         return task_result(task_id).status

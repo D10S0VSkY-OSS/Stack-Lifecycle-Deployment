@@ -17,6 +17,7 @@ const ALLOWED_KEYS = new Set([
   "workflows.importHint", // the export file's own field name
   "workflowList.dropHint",
   "ops.providers.emptyGcp", // a Google Cloud project, not ours
+  "webhooks.fields.project", // a Google Cloud project, not ours
   "projectTerm.settings.intro", // says the API keeps saying "projects"
   "stacks.fields.project_path", // a folder in the repository, an IaC field name
   "stacks.info.path",

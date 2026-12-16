@@ -31,9 +31,9 @@ def ws(acme, v2_client):
     return acme | {"client": v2_client, "base": "/api/v2/workspaces/acme"}
 
 
-def test_no_row_means_volt_and_only_the_owner_may_edit(ws):
+def test_no_row_means_the_default_and_only_the_owner_may_edit(ws):
     owner = ws["call"]("alice", "GET", "/branding").json()
-    assert owner["preset"] == "volt" and owner["logo_url"] is None and owner["can_edit"]
+    assert owner["preset"] == "minimal" and owner["logo_url"] is None and owner["can_edit"]
     member = ws["call"]("bob", "GET", "/branding").json()
     assert member["can_edit"] is False
 
@@ -83,7 +83,7 @@ def test_a_custom_role_with_branding_write_may_edit(ws):
     ("body", "code"),
     [
         ({"text": "#CCCCCC"}, "LOW_CONTRAST"),
-        ({"background": "#262B40"}, "LOW_CONTRAST"),  # volt's own text on it
+        ({"background": "#262B40"}, "LOW_CONTRAST"),  # the preset's own text on it
         ({"sidebar_top": "#FFFFFF", "sidebar_bottom": "#000000"}, "LOW_SIDEBAR_CONTRAST"),
     ],
 )

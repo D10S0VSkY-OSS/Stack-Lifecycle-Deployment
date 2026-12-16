@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { INTEGRATION_NAMES, IntegrationMark } from "@/features/admin/ui/integration-mark";
 import { Badge, DataTable } from "@sld/ui";
+import { HubTabs } from "@/features/shell/ui/hub-tabs";
 import { BrandSpinner } from "@/features/shell/ui/brand-spinner";
 import { ListSearch, useListSearch } from "@/features/shell/ui/list-search";
 import { useIntegrations } from "@/features/admin/lib/use-integrations";
@@ -27,6 +28,7 @@ export default function IntegrationsPage() {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-bold text-foreground">{t("title")}</h1>
+      <HubTabs active="integrations" hub="integrations" />
       <IntegrationFormCard integration={editing} key={editing?.id ?? "new"} onDone={() => setEditing(null)} />
       <ListSearch {...search} />
       <DataTable<Integration>

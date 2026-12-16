@@ -75,6 +75,9 @@ from src.stacks.infrastructure.http import source_routes as stack_sources
 from src.tasks.infrastructure.http import routes as task_routes
 from src.tenancy.infrastructure.http import invitation_routes, project_routes
 from src.tenancy.infrastructure.http import routes as tenancy
+from src.webhooks.infrastructure.http import inbound_routes as webhook_inbound
+from src.webhooks.infrastructure.http import routes as webhook_routes
+from src.webhooks.infrastructure.http import trigger_routes as webhook_triggers
 from src.workflows.infrastructure.http import routes as workflow_routes
 from src.workflows.infrastructure.http import run_routes as workflow_run_routes
 
@@ -91,6 +94,7 @@ PUBLIC_ROUTES = {
     **login_routes.PUBLIC,
     **cli_login_routes.PUBLIC,
     **mcp_token_routes.PUBLIC,
+    **webhook_inbound.PUBLIC,
 }
 PUBLIC_V2 = PublicSurface.declare(PUBLIC_ROUTES)
 
@@ -137,6 +141,9 @@ CONTEXT_ROUTES = (
     activity_routes,
     budget_routes,
     integration_routes,
+    webhook_routes,
+    webhook_triggers,
+    webhook_inbound,
     cluster_routes,
     cluster_workload_routes,
     cluster_exec_routes,

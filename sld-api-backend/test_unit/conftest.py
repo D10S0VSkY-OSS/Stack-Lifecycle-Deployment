@@ -51,6 +51,7 @@ def _import_every_model():
     from src.tenancy.infrastructure import invitation_models as _invitations  # noqa: F401
     from src.tenancy.infrastructure import models as _tenancy  # noqa: F401
     from src.users.infrastructure import models as _users  # noqa: F401
+    from src.webhooks.infrastructure import models as _webhooks  # noqa: F401
     from src.workflows.infrastructure import models as _workflows  # noqa: F401
 
 

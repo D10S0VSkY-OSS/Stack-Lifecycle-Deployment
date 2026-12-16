@@ -39,6 +39,7 @@ from src.shared.helpers.task_result import task_result
 from src.stack_forms.infrastructure.http.deploy_guard import checked_variables
 from src.tasks.infrastructure import repositories as crud_tasks
 from src.tenancy.infrastructure.v1_scope import current_workspace
+from src.webhooks.infrastructure import outbox
 
 QUEUES = {
     "apply": async_deploy,
@@ -79,7 +80,9 @@ class SqlJobDesk:
         crud_deploys.update_plan(self._db, deploy_id, action, task_id)
 
     def open_task(self, **fields):
-        return crud_tasks.create_task(db=self._db, **fields)
+        task = crud_tasks.create_task(db=self._db, **fields)
+        outbox.task_opened(self._db, task)
+        return task
 
     def checked_variables(self, stack, variables, tfvar_file, stored, user) -> dict:
         reader = user_reader(self._db, user)

@@ -22,6 +22,7 @@ from src.cloud_accounts.infrastructure.models import CloudAccountBindingRow, Clo
 from src.composition.api_v2 import PREFIX
 from src.identity.infrastructure.models import RoleBindingRow, WorkspaceRoleRow
 from src.identity.infrastructure.sso_models import UserAvatarRow
+from src.shared.security.vault import encrypt
 from src.shared_kernel.domain.clock import utc_now
 from src.shared_kernel.infrastructure.tenant import TENANT_TABLES
 from src.stacks.infrastructure.models import Stack
@@ -103,6 +104,27 @@ COVERED = {
     "delete_opa_policy": None,
     "evaluate_opa_policy": {"rego": "deny contains 1 if false", "input": {}},
     "list_opa_policy_examples": None,
+    "list_webhooks": None,
+    "create_webhook": {
+        "name": "p",
+        "destination": {"kind": "webhook", "url": "https://1.1.1.1/x"},
+        "topics": ["drift.detected"],
+    },
+    "switch_webhook": {"enabled": False},
+    "delete_webhook": None,
+    "list_webhook_deliveries": None,
+    "test_webhook": None,
+    "redeliver_webhook": None,
+    "list_webhook_triggers": None,
+    "create_webhook_trigger": lambda refs: {
+        "name": "planted",
+        "target_kind": "deployment",
+        "target_id": int(refs["deployment_id"]),
+        "action": "plan",
+    },
+    "switch_webhook_trigger": {"enabled": False},
+    "delete_webhook_trigger": None,
+    "list_webhook_calls": None,
     "list_schedules": None,
     "create_schedule": lambda refs: {
         "action": "custodian",
@@ -413,21 +435,25 @@ def _b_rows(db, b, bob):
     )
     db.add_all([budget, integration, cluster, scan, *_b_dashboard(b), *_b_assistant(b, bob)])
     db.commit()
-    return _b_workflow(db, b) | {
-        "conversation_id": "b-chat",
-        "notice_id": "bnotice",
-        "run_id": "b-run",
-        "scan_id": str(scan.id),
-        "budget_id": str(budget.id),
-        "integration_id": str(integration.id),
-        "cluster_id": str(cluster.id),
-        "namespace": "default",
-        "kind": "deployments",
-        "pod": "web-0",
-        "name": "web",
-        "dashboard_id": "bboard",
-        "chart_id": "bchart",
-    }
+    return (
+        _b_workflow(db, b)
+        | _b_webhooks(db, b, bob)
+        | {
+            "conversation_id": "b-chat",
+            "notice_id": "bnotice",
+            "run_id": "b-run",
+            "scan_id": str(scan.id),
+            "budget_id": str(budget.id),
+            "integration_id": str(integration.id),
+            "cluster_id": str(cluster.id),
+            "namespace": "default",
+            "kind": "deployments",
+            "pod": "web-0",
+            "name": "web",
+            "dashboard_id": "bboard",
+            "chart_id": "bchart",
+        }
+    )
 
 
 def _b_assistant(b, bob):
@@ -454,6 +480,44 @@ def _b_assistant(b, bob):
         last_seen=now,
     )
     return [chat, notice]
+
+
+def _b_webhooks(db, b, bob):
+    from src.webhooks.infrastructure.models import Webhook, WebhookDelivery, WebhookTrigger
+
+    now, sealed = utc_now(), encrypt("https://b.example/x")
+    hook = Webhook(
+        workspace_id=b,
+        name="b",
+        kind="webhook",
+        config=encrypt('{"url": "https://b.example/x"}'),
+        secret=sealed,
+        topics=[],
+        enabled=True,
+        created_at=now,
+    )
+    trigger = WebhookTrigger(
+        workspace_id=b,
+        name="b",
+        secret=sealed,
+        target_kind="deployment",
+        target_id=1,
+        action="plan",
+        created_by=bob.id,
+        created_at=now,
+    )
+    db.add_all([hook, trigger])
+    db.flush()
+    sent = WebhookDelivery(
+        workspace_id=b, webhook_id=hook.id, event_key="b", payload={"event": "b"}, created_at=now
+    )
+    db.add(sent)
+    db.commit()
+    return {
+        "webhook_id": str(hook.id),
+        "delivery_id": str(sent.id),
+        "webhook_trigger_id": str(trigger.id),
+    }
 
 
 def _b_scan(b):
@@ -568,8 +632,16 @@ def _b_opa_policy(db, b):
 # Not B's resources by id: a PUT with a client-chosen id saves the caller's own chat; a
 # run id is an in-memory run of the caller (and the stop needs a configured assistant).
 CALLER_KEYED = frozenset({"save_conversation", "stop_run"})
+# receive_webhook is public: a wrong secret is a 401 for everybody (test_webhook_triggers.py).
 NO_TENANT = frozenset(
-    {"start_sso", "finish_sso", "start_sso_link", "finish_sso_link", "unlink_my_sso_identity"}
+    {
+        "receive_webhook",
+        "start_sso",
+        "finish_sso",
+        "start_sso_link",
+        "finish_sso_link",
+        "unlink_my_sso_identity",
+    }
 )
 
 

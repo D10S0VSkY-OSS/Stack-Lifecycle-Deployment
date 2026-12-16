@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from src.shared_kernel.domain.errors import ValidationFailedError
 
-DEFAULT_PRESET = "volt"
+DEFAULT_PRESET = "minimal"
 PLATFORM_NAME_MAX = 40
 AA_TEXT = 4.5
 LIGHT_INK = "#FFFFFF"

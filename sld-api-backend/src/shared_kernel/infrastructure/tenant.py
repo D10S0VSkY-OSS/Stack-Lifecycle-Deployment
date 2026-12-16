@@ -41,6 +41,11 @@ TENANT_TABLES = (
     "cloud_account_bindings",
     "opa_policies",
     "power_states",
+    "webhooks",
+    "webhook_deliveries",
+    "task_watches",
+    "webhook_triggers",
+    "webhook_calls",
 )
 
 # Tenant tables with a plain `squad` string: each gets project_id, filled from it.

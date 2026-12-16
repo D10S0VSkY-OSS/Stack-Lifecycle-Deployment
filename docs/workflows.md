@@ -29,7 +29,9 @@ A variable can take an output of an earlier step with `${step.outputs.name}`, fo
 
 ## Keep the run moving
 
-A run moves to its next step when something asks it to advance. The **Workflows** page does that while it is open. If nobody has the page open, the step in progress finishes and the next one waits, delays included, until somebody opens it or a script calls `advances`.
+A run moves to its next step on its own, within about 15 seconds, or at once while its page is open. It goes on with the permissions of the person who started it: if they lose them, it stops there. After 7 days it only moves when somebody opens it.
+
+Updating from 4.0.0: runs that were left waiting because nobody had the page open start moving again. Cancel the ones you no longer want before you update.
 
 ## From the API
 
@@ -38,7 +40,7 @@ A run moves to its next step when something asks it to advance. The **Workflows*
 | Create or list | `POST`, `GET /workflows` |
 | Start a run | `POST /workflows/{id}/runs` |
 | Read a run and its steps | `GET /workflow-runs/{id}` |
-| Move the run to its next step; call it every few seconds | `POST /workflow-runs/{id}/advances` |
+| Move the run to its next step now | `POST /workflow-runs/{id}/advances` |
 | Approve or reject a step | `POST /workflow-runs/{id}/nodes/{key}/approvals`, `/rejections` |
 | Retry a step | `POST /workflow-runs/{id}/nodes/{key}/retries` |
 | Cancel | `POST /workflow-runs/{id}/cancellation` |

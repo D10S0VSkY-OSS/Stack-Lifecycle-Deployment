@@ -29,7 +29,9 @@ Une variable peut prendre un output d'une étape précédente avec `${step.outpu
 
 ## Garder l'exécution en mouvement
 
-Une exécution passe à son étape suivante lorsque quelque chose le lui demande. La page **Workflows** le fait tant qu'elle est ouverte. Si personne n'a la page ouverte, l'étape en cours se termine et la suivante attend, délais compris, jusqu'à ce que quelqu'un l'ouvre ou qu'un script appelle `advances`.
+Une exécution passe seule à l'étape suivante, en 15 secondes environ, ou aussitôt si sa page est ouverte. Elle continue avec les autorisations de la personne qui l'a lancée : si elle les perd, l'exécution s'arrête là. Après 7 jours, elle n'avance que si quelqu'un l'ouvre.
+
+En passant de la 4.0.0 à une version plus récente, les exécutions en attente parce que personne n'avait la page ouverte reprennent. Annulez avant celles dont vous ne voulez plus.
 
 ## Depuis l'API
 
@@ -38,7 +40,7 @@ Une exécution passe à son étape suivante lorsque quelque chose le lui demande
 | Créer ou lister | `POST`, `GET /workflows` |
 | Lancer une exécution | `POST /workflows/{id}/runs` |
 | Lire une exécution et ses étapes | `GET /workflow-runs/{id}` |
-| Faire passer l'exécution à son étape suivante ; à appeler toutes les quelques secondes | `POST /workflow-runs/{id}/advances` |
+| Faire passer l'exécution à son étape suivante maintenant | `POST /workflow-runs/{id}/advances` |
 | Approuver ou rejeter une étape | `POST /workflow-runs/{id}/nodes/{key}/approvals`, `/rejections` |
 | Relancer une étape | `POST /workflow-runs/{id}/nodes/{key}/retries` |
 | Annuler | `POST /workflow-runs/{id}/cancellation` |

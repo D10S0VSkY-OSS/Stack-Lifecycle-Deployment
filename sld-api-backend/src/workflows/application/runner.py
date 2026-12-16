@@ -106,7 +106,17 @@ async def advance_run(
 ):
     """Advance a run: reconcile in-flight nodes, then act on ready ones until
     nothing changes (control steps resolve instantly, so their successors start
-    in the same call). `start`/`poll` are injectable for testing."""
+    in the same call). `start`/`poll` are injectable for testing.
+
+    One mover at a time: two pages, or a page and the background pass, would start
+    the same step twice. Who comes second leaves it to the first."""
+    with desk.moving(run_id) as mine:
+        if not mine:
+            return desk.run(run_id)
+        return await _move(desk, run_id, start, poll)
+
+
+async def _move(desk: WorkflowDesk, run_id: int, start, poll):
     run = desk.run(run_id)
     if run is None or run.status in ("COMPLETED", "FAILED", "CANCELLED"):
         return run
@@ -134,4 +144,6 @@ async def advance_run(
     run.status = compute_run_status([node_state(n) for n in nodes])
     run.updated_at = now
     desk.save()
+    if run.status in ("COMPLETED", "FAILED"):
+        desk.run_finished(run)
     return run

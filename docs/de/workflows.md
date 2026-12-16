@@ -29,7 +29,9 @@ Eine Variable kann mit `${step.outputs.name}` einen Output eines früheren Schri
 
 ## Den Lauf in Bewegung halten
 
-Ein Lauf geht zum nächsten Schritt weiter, wenn etwas ihn dazu auffordert. Die Seite **Workflows** tut das, solange sie geöffnet ist. Hat niemand die Seite offen, wird der laufende Schritt beendet und der nächste wartet, auch bei Wartezeiten, bis jemand sie öffnet oder ein Skript `advances` aufruft.
+Ein Lauf geht von selbst zum nächsten Schritt weiter, innerhalb von etwa 15 Sekunden, oder sofort, solange seine Seite geöffnet ist. Er läuft mit den Berechtigungen der Person weiter, die ihn gestartet hat: Verliert sie diese, hält er dort an. Nach 7 Tagen geht er nur weiter, wenn ihn jemand öffnet.
+
+Beim Update von 4.0.0 laufen Läufe weiter, die warteten, weil niemand die Seite offen hatte. Brich vorher die ab, die du nicht mehr willst.
 
 ## Über die API
 
@@ -38,7 +40,7 @@ Ein Lauf geht zum nächsten Schritt weiter, wenn etwas ihn dazu auffordert. Die 
 | Erstellen oder auflisten | `POST`, `GET /workflows` |
 | Einen Lauf starten | `POST /workflows/{id}/runs` |
 | Einen Lauf und seine Schritte lesen | `GET /workflow-runs/{id}` |
-| Den Lauf zu seinem nächsten Schritt bewegen; rufe es alle paar Sekunden auf | `POST /workflow-runs/{id}/advances` |
+| Den Lauf jetzt zu seinem nächsten Schritt bewegen | `POST /workflow-runs/{id}/advances` |
 | Einen Schritt freigeben oder ablehnen | `POST /workflow-runs/{id}/nodes/{key}/approvals`, `/rejections` |
 | Einen Schritt wiederholen | `POST /workflow-runs/{id}/nodes/{key}/retries` |
 | Abbrechen | `POST /workflow-runs/{id}/cancellation` |

@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     KUBE_API_ALLOWLIST: list = [
         h.strip().lower() for h in os.getenv("SLD_KUBE_API_ALLOWLIST", "").split(",") if h.strip()
     ]
+    # Kafka brokers on private addresses a workspace may send events to (host or host:port),
+    # comma separated, every broker of the cluster; any other must be public and use TLS.
+    KAFKA_ALLOWLIST: list = [
+        h.strip().lower() for h in os.getenv("SLD_KAFKA_ALLOWLIST", "").split(",") if h.strip()
+    ]
     # vCenter hosts on private addresses an account may name (host), comma separated;
     # any other must be public. vCenters are usually private: list them here.
     VSPHERE_HOST_ALLOWLIST: list = [

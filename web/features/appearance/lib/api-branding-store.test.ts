@@ -66,7 +66,7 @@ describe("apiBrandingStore", () => {
 
   it("drops a logo URL that is not the API's own", async () => {
     const fetcher = answer({ ...BODY, logo_url: "https://evil.test/x.svg" });
-    expect((await apiBrandingStore("acme", fetcher).load()).branding.preset).toBe("volt");
+    expect((await apiBrandingStore("acme", fetcher).load()).branding.preset).toBe("minimal");
   });
 
   it("refuses a workspace that could walk the proxy", () => {

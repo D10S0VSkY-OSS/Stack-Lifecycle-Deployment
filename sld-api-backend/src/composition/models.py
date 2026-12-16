@@ -30,6 +30,7 @@ from src.tasks.infrastructure import models as model_tasks
 from src.tenancy.infrastructure import invitation_models as model_invitations
 from src.tenancy.infrastructure import models as model_tenancy
 from src.users.infrastructure import models as model_users
+from src.webhooks.infrastructure import models as model_webhooks
 from src.workflows.infrastructure import models as model_workflows
 
 # Every model here is imported so tenancy_bootstrap's create_all, which runs under its
@@ -62,4 +63,5 @@ MODELS = (
     model_cli_grants,
     model_sso,
     model_invitations,
+    model_webhooks,
 )

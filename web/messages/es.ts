@@ -15,6 +15,7 @@ import { records } from "./es/records";
 import { columns, screens } from "./es/screens";
 import { stackForm } from "./es/stack-form";
 import { stacks } from "./es/stacks";
+import { webhooks } from "./es/webhooks";
 import { workflowList } from "./es/workflow-list";
 import { workflows } from "./es/workflows";
 
@@ -65,6 +66,7 @@ export const es = {
   admin,
   appearance,
   workflows,
+  webhooks,
   workflowList,
   ops,
   projectTerm,
@@ -372,6 +374,7 @@ export const es = {
       scans: "Escaneos",
       finops: "FinOps",
       integrations: "Integraciones",
+      webhooks: "Webhooks",
       users: "Usuarios",
       clusters: "Kubernetes",
       tasks: "Tareas",

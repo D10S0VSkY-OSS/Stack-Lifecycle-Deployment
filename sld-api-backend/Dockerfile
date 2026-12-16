@@ -36,12 +36,12 @@ COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-install-project --no-dev
 
-# Optional eventing sinks (deployment lifecycle events): Kafka + GCP Pub/Sub.
+# Optional eventing sink (deployment lifecycle events): GCP Pub/Sub.
 # Installed outside the lockfile (no uv.lock churn) into the project venv; the
-# dispatcher lazy-imports them, so they're only used when configured in
+# dispatcher lazy-imports them, so it's only used when configured in
 # Settings → Eventing. google-auth also reads the GCP cost recommendations.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv pip install --python /opt/venv/bin/python "kafka-python>=2.0.2" "google-cloud-pubsub>=2.21.0" "google-auth[requests]>=2.40"
+    uv pip install --python /opt/venv/bin/python "google-cloud-pubsub>=2.21.0" "google-auth[requests]>=2.40"
 
 # Node for the assistant's CLIs (same pin as sld-worker).
 FROM node:24.23.0-trixie-slim AS node

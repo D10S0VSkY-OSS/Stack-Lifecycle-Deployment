@@ -29,7 +29,9 @@ Una variable puede tomar un output de un paso anterior con `${step.outputs.name}
 
 ## Mantén el run en marcha
 
-Un run pasa a su siguiente paso cuando algo le pide avanzar. La página **Workflows** lo hace mientras está abierta. Si nadie tiene la página abierta, el paso en curso termina y el siguiente espera, incluidos los delays, hasta que alguien la abra o un script llame a `advances`.
+Un run pasa solo a su siguiente paso, en unos 15 segundos, o al momento si su página está abierta. Sigue con los permisos de quien lo inició: si los pierde, se detiene ahí. Pasados 7 días solo avanza cuando alguien lo abre.
+
+Al actualizar desde la 4.0.0, los runs que esperaban porque nadie tenía la página abierta vuelven a avanzar. Cancela antes los que ya no quieras.
 
 ## Desde la API
 
@@ -38,7 +40,7 @@ Un run pasa a su siguiente paso cuando algo le pide avanzar. La página **Workfl
 | Crear o listar | `POST`, `GET /workflows` |
 | Iniciar un run | `POST /workflows/{id}/runs` |
 | Leer un run y sus pasos | `GET /workflow-runs/{id}` |
-| Mover el run a su siguiente paso; llámala cada pocos segundos | `POST /workflow-runs/{id}/advances` |
+| Mover el run a su siguiente paso ahora | `POST /workflow-runs/{id}/advances` |
 | Aprobar o rechazar un paso | `POST /workflow-runs/{id}/nodes/{key}/approvals`, `/rejections` |
 | Reintentar un paso | `POST /workflow-runs/{id}/nodes/{key}/retries` |
 | Cancelar | `POST /workflow-runs/{id}/cancellation` |

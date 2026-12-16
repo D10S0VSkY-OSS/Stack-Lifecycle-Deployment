@@ -16,6 +16,7 @@ import { records } from "./fr/records";
 import { columns, screens } from "./fr/screens";
 import { stackForm } from "./fr/stack-form";
 import { stacks } from "./fr/stacks";
+import { webhooks } from "./fr/webhooks";
 import { workflowList } from "./fr/workflow-list";
 import { workflows } from "./fr/workflows";
 
@@ -66,6 +67,7 @@ export const fr: Messages = {
   admin,
   appearance,
   workflows,
+  webhooks,
   workflowList,
   ops,
   projectTerm,
@@ -378,6 +380,7 @@ export const fr: Messages = {
       scans: "Scans",
       finops: "FinOps",
       integrations: "Intégrations",
+      webhooks: "Webhooks",
       users: "Utilisateurs",
       clusters: "Kubernetes",
       tasks: "Tasks",

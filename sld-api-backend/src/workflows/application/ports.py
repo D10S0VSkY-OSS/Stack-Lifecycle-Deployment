@@ -4,6 +4,7 @@
 """What moving a workflow run on needs from the outside: the run's own records, and the
 deployments its steps create through the same desk a person's deployment uses."""
 
+from contextlib import AbstractContextManager
 from typing import Protocol
 
 from src.deploy.application.ports import JobDesk
@@ -21,6 +22,12 @@ class WorkflowDesk(JobDesk, Protocol):
     def node(self, run_id: int, key: str): ...
 
     def save(self) -> None: ...
+
+    def moving(self, run_id: int) -> AbstractContextManager[bool]:
+        """Held while a run is moved on; False: somebody else is moving it now."""
+
+    def run_finished(self, run) -> None:
+        """Tell the workspace's webhooks. Best effort."""
 
     def task_status(self, task_id: str) -> str:
         """The queue's state of a job: PENDING, STARTED, SUCCESS, FAILURE, REVOKED."""

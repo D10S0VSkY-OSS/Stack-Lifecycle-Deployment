@@ -8,7 +8,7 @@ export const THEME_STORAGE_KEY = "sld-theme";
 
 export const THEME_PRESETS = ["volt", "kiboup", "minimal", "corporate", "embudo"] as const;
 export type ThemePreset = (typeof THEME_PRESETS)[number];
-export const DEFAULT_PRESET: ThemePreset = "volt";
+export const DEFAULT_PRESET: ThemePreset = "minimal";
 
 export const isThemePreset = (value: unknown): value is ThemePreset =>
   THEME_PRESETS.includes(value as ThemePreset);
