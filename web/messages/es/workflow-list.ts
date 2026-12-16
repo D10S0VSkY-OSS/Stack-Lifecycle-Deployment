@@ -67,7 +67,7 @@ export const workflowList = {
   dropTitle: "Arrastra aquí un fichero JSON o YAML",
   dropAction: "o pulsa para elegirlo",
   dropHint:
-    "Exportado desde Cloud Stack: name, squad ({term}), description y definition (o solo la definición). Máximo 256 KB.",
+    "Exportado desde SLD: name, squad ({term}), description y definition (o solo la definición). Máximo 256 KB.",
   importing: "Importando…",
   importNeedsProject: "Elige {gender, select, f {una} other {un}} {term} antes de importar.",
   importFailed: "No se pudo importar: {error}",

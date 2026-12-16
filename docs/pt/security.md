@@ -30,4 +30,4 @@ O Postgres também pode impor a separação entre workspaces. Crie uma segunda r
 
 ## Reporte uma vulnerabilidade
 
-Use o [reporte privado](https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/security/advisories/new) no GitHub, não uma issue pública.
+Escreva para diego.lafalce@kiboup.com, não abra uma issue pública.

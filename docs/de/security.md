@@ -30,4 +30,4 @@ Postgres kann die Trennung zwischen Workspaces ebenfalls durchsetzen. Lege eine 
 
 ## Eine Schwachstelle melden
 
-Nutze das [private Melden](https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/security/advisories/new) auf GitHub, kein öffentliches Issue.
+Schreib an diego.lafalce@kiboup.com, kein öffentliches Issue.

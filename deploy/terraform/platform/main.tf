@@ -1,4 +1,4 @@
-# What Cloud Stack runs, the same in every cloud: image, command, settings and secrets
+# What Stack Lifecycle Deployment runs, the same in every cloud: image, command, settings and secrets
 # of each service. The gcp, aws and azure folders only decide where it runs.
 
 locals {

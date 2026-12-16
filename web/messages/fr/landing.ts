@@ -17,7 +17,7 @@ export const landing: Messages["landing"] = {
     lead: "Une équipe d’agents DevOps, cybersécurité et FinOps planifie, déploie et gouverne votre infrastructure sur AWS, Google Cloud, Azure, Kubernetes et tout autre fournisseur. Vous décidez ; ils exécutent, avec efficacité.",
     signIn: "Se connecter",
     quickstart: "Démarrer en quatre étapes",
-    video: "Une visite du tableau de bord Cloud Stack",
+    video: "Une visite du tableau de bord SLD",
   },
   what: {
     kicker: "Ce que c’est",
@@ -85,7 +85,7 @@ export const landing: Messages["landing"] = {
   },
   connectors: {
     kicker: "Connecteurs",
-    title: "Ce qui parle déjà à Cloud Stack.",
+    title: "Ce qui parle déjà à SLD.",
     clouds: { title: "Clouds", body: "AWS, Google Cloud, Azure et Kubernetes, avec des comptes par environnement." },
     git: { title: "Git", body: "Vos stacks viennent de vos dépôts, à la branche et au dossier choisis." },
     sso: { title: "Identité", body: "Google et Microsoft Entra ID, avec votre photo de profil." },
@@ -112,7 +112,7 @@ export const landing: Messages["landing"] = {
     stacks: "Catalogue de stacks avec leur moteur et leur fournisseur",
   },
   footer: {
-    tagline: "Cloud Stack, par kiboUp.",
+    tagline: "Stack Lifecycle Deployment, par kiboUp.",
     top: "Haut de page",
     label: "Produits kiboUp",
     products: {

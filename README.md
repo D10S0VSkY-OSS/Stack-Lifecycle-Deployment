@@ -1,7 +1,7 @@
 <p align="center">
   <img src="img/logo.png" alt="" width="80" height="80">
 </p>
-<h1 align="center">Cloud Stack</h1>
+<h1 align="center">Stack Lifecycle Deployment</h1>
 <p align="center">
   Deploy, govern, secure and pay for your<br>
   infrastructure from one portal that runs on your own machines.
@@ -17,8 +17,6 @@
   <a href="https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/releases"><img src="https://img.shields.io/github/v/release/D10S0VSkY-OSS/Stack-Lifecycle-Deployment?color=black" alt="Latest release"></a>
   <a href="https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/stargazers"><img src="https://img.shields.io/github/stars/D10S0VSkY-OSS/Stack-Lifecycle-Deployment?color=black" alt="Stars"></a>
 </p>
-
-> **Stack Lifecycle Deployment (SLD) is now Cloud Stack.** It is the same project with a new name. The repository keeps its address so that existing links and references still work, and the images and settings keep the `sld-` and `SLD_` prefixes.
 
 ![The deployments list, with the state of each one](docs/assets/img/deploys.jpg)
 
@@ -85,7 +83,7 @@ Both are open source and use the same images. You can [change from one to the ot
 
 ## Contribute
 
-Fork the project, make your change in a branch and open a pull request. [DEVELOP.md](DEVELOP.md) explains how to run it from the source. Report vulnerabilities [in private](https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/security/advisories/new).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to send a change and [ROADMAP.md](ROADMAP.md) what comes next. Report vulnerabilities [in private](SECURITY.md).
 
 ## License
 

@@ -1,6 +1,6 @@
 # Eventos y webhooks
 
-Cloud Stack puede avisar a otros sistemas cuando un deployment empieza, termina bien o falla. Cubre apply, destroy, plan y drift, y viene desactivado por defecto.
+Stack Lifecycle Deployment puede avisar a otros sistemas cuando un deployment empieza, termina bien o falla. Cubre apply, destroy, plan y drift, y viene desactivado por defecto.
 
 ## Actívalo
 

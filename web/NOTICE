@@ -1,5 +1,5 @@
 SLD web
-Copyright the Cloud Stack authors. Licensed under the Apache License, Version 2.0.
+Copyright the Stack Lifecycle Deployment authors. Licensed under the Apache License, Version 2.0.
 
 The agentic UI (assistant companion and chat, A2UI rendering, WebMCP bridge, dashboard
 chart builders and grid) is adapted from the openfinops project,

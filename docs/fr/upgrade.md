@@ -2,11 +2,9 @@
 
 La version 4 est une nouvelle plateforme avec la même idée. Lisez ceci avant de toucher à une installation en service.
 
-## Stack Lifecycle Deployment devient Cloud Stack
+## Le nom
 
-Le projet s'appelait Stack Lifecycle Deployment, ou SLD, jusqu'à la version 3. Depuis la version 4, il s'appelle **Cloud Stack**. C'est le même projet, du même auteur.
-
-Le dépôt garde son adresse, `Stack-Lifecycle-Deployment`, pour que les liens et les références déjà présents sur d'autres sites et projets continuent de fonctionner. Les images et les paramètres gardent aussi les préfixes `sld-` et `SLD_`. Ce qui change avec la version 4 est indiqué ci-dessous.
+Le projet s'appelle Stack Lifecycle Deployment, ou SLD. La version 4.0.0 utilisait le nom Cloud Stack ; nous l'avons abandonné car il est trop proche d'Apache CloudStack, un autre projet. Les noms internes qui contiennent `cloudstack`, comme la base de données, le chart Helm et les ressources Terraform, ne changent pas, pour qu'une installation de la 4.0.0 garde ses données.
 
 ## Ce qui a disparu
 

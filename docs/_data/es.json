@@ -10,7 +10,7 @@
   "install": "Instalar",
   "architecture": "Arquitectura",
   "license": "Código abierto con <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">licencia Apache 2.0</a>. Creado y mantenido por Diego Hernan La Falce.",
-  "title": "Cloud Stack: todo el ciclo de vida de tu infraestructura",
+  "title": "Stack Lifecycle Deployment: todo el ciclo de vida de tu infraestructura",
   "description": "Despliega, gobierna, protege y controla el gasto de tu infraestructura desde un portal en tus propias máquinas.",
   "nav": [
     [
@@ -216,7 +216,5 @@
   "install_h": "Minutos en un portátil. Las mismas imágenes en producción.",
   "one": "Una máquina",
   "chart": "Chart de Helm",
-  "docs_h": "Lee la parte que necesitas.",
-  "formerly": "Antes, Stack Lifecycle Deployment (SLD).",
-  "formerly_link": "Sobre el cambio de nombre"
+  "docs_h": "Lee la parte que necesitas."
 }

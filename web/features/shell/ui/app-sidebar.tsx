@@ -35,7 +35,7 @@ function Brand() {
   ) : (
     <BrandMark size={28} />
   );
-  return <SidebarBrand icon={icon} subtitle="kiboUp" title={branding.name ?? "Cloud Stack"} />;
+  return <SidebarBrand icon={icon} subtitle="kiboUp" title={branding.name ?? "SLD"} />;
 }
 
 export function AppSidebar({ nav }: { nav: readonly NavItem[] }) {

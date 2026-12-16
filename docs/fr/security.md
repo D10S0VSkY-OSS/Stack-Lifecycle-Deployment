@@ -30,4 +30,4 @@ Postgres peut aussi imposer la séparation entre les workspaces. Créez un secon
 
 ## Signaler une vulnérabilité
 
-Utilisez le [signalement privé](https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/security/advisories/new) de GitHub, pas une issue publique.
+Écrivez à diego.lafalce@kiboup.com, pas dans une issue publique.

@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 /** German copy of the appearance settings: presets, brand customisation and their checks. */
 export const appearance: Messages["appearance"] = {
   title: "Erscheinungsbild",
-  intro: "So sieht Cloud Stack aus: ein Ausgangsdesign und darüber dein Branding.",
+  intro: "So sieht SLD aus: ein Ausgangsdesign und darüber dein Branding.",
   shared: "Wird im Workspace gespeichert: alle Mitglieder sehen es.",
   readOnly:
     "Wird im Workspace gespeichert: alle Mitglieder sehen es. Nur wer die Berechtigung zum Anpassen hat (standardmäßig die Eigentümer), kann es ändern.",
@@ -27,7 +27,7 @@ export const appearance: Messages["appearance"] = {
       kiboup: { name: "kiboUP", description: "Monochrom mit Markenleiste und violettem Akzent." },
       minimal: { name: "Minimalistisch", description: "Schwarz auf Weiß, gerade Ecken, ohne Schnörkel." },
       corporate: { name: "Corporate", description: "Dezent: beiger Hintergrund, Serifen-Titel und dunkles Grün." },
-      embudo: { name: "Embudo", description: "Das klassische Cloud Stack-Design: helles Grau, schwarze Schrift und Serifen-Titel." },
+      embudo: { name: "Embudo", description: "Das klassische SLD-Design: helles Grau, schwarze Schrift und Serifen-Titel." },
     },
   },
   drawer: {
@@ -47,8 +47,8 @@ export const appearance: Messages["appearance"] = {
     logoHelp: "Wird in der Seitenleiste anstelle der Standardmarke angezeigt. PNG, JPEG oder WebP, max. 2 MB.",
     logoPreview: "Vorschau des Logos",
     name: "Name der Plattform",
-    namePlaceholder: "Cloud Stack",
-    nameHelp: "Ersetzt „Cloud Stack“ in der Seitenleiste und im Browser-Tab.",
+    namePlaceholder: "SLD",
+    nameHelp: "Ersetzt „SLD“ in der Seitenleiste und im Browser-Tab.",
     colours: "Markenfarben",
     primary: "Hauptfarbe",
     accent: "Akzentfarbe",

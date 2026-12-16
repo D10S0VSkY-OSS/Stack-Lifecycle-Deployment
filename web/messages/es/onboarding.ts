@@ -1,6 +1,6 @@
 /** Sign-in and first steps of a new workspace. */
 export const auth = {
-  title: "Cloud Stack",
+  title: "Stack Lifecycle Deployment",
   subtitle: "Accede con tu cuenta de la plataforma",
   username: "Usuario",
   password: "Contraseña",

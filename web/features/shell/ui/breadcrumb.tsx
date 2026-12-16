@@ -35,7 +35,7 @@ function crumbLabel(t: Translate, part: string) {
 /** "SLD / Section / sub-page", from the URL and the navigation labels. */
 export function Breadcrumb({ nav, pathname }: { nav: readonly NavItem[]; pathname: string }) {
   const t = useTranslations("shell");
-  const platform = useAppearance().branding.name ?? "Cloud Stack";
+  const platform = useAppearance().branding.name ?? "SLD";
   const [section, ...rest] = pathname.split("/").filter(Boolean);
   const item = nav.find((entry) => entry.href === `/${section ?? ""}`);
   const crumbs = [

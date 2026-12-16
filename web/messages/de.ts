@@ -41,7 +41,7 @@ export const de: Messages = {
   auth,
   cliLogin: {
     title: "CLI anmelden",
-    intro: "Ein Terminal möchte sich in deinem Namen bei Cloud Stack anmelden. Prüfe, ob der Code mit dem angezeigten übereinstimmt, und bestätige.",
+    intro: "Ein Terminal möchte sich in deinem Namen bei SLD anmelden. Prüfe, ob der Code mit dem angezeigten übereinstimmt, und bestätige.",
     code: "Code",
     from: "Angefragt von",
     approve: "Bestätigen",

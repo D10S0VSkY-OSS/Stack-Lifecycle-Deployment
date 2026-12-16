@@ -1,6 +1,6 @@
 # Events and webhooks
 
-Cloud Stack can tell other systems when a deployment starts, succeeds or fails. It covers apply, destroy, plan and drift, and it is off by default.
+Stack Lifecycle Deployment can tell other systems when a deployment starts, succeeds or fails. It covers apply, destroy, plan and drift, and it is off by default.
 
 ## Turn it on
 

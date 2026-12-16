@@ -41,7 +41,7 @@ export const pt: Messages = {
   auth,
   cliLogin: {
     title: "Iniciar sessão na CLI",
-    intro: "Um terminal pede para iniciar sessão no Cloud Stack em teu nome. Confirma que o código coincide com o que mostra e aprova.",
+    intro: "Um terminal pede para iniciar sessão no SLD em teu nome. Confirma que o código coincide com o que mostra e aprova.",
     code: "Código",
     from: "Pedido a partir de",
     approve: "Aprovar",

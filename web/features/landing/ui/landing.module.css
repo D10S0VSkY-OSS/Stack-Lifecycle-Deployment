@@ -75,16 +75,16 @@
 .support dd { display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: 1.15rem; }
 .support .more { color: var(--muted); font-style: italic; }
 .capabilities {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 3.5rem 3rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3.5rem 3rem;
   margin: 4rem 0 0; padding: 0; list-style: none;
 }
 .capabilities li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .capabilities h3 { margin: 1.25rem 0 0.75rem; font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; }
 .capabilities p { margin: 0; line-height: 1.6; color: var(--muted); }
 
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 3rem; margin-top: 5rem; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 3rem; margin-top: 5rem; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 3rem; margin-top: 3rem; }
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .item { border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .item h3 { margin: 0 0 0.75rem; font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; }
 .item p { margin: 0; line-height: 1.6; color: var(--muted); }
@@ -92,7 +92,7 @@
 .bleed { margin: 6rem calc(var(--pad) * -1) 0; }
 .bleed img { display: block; width: 100%; height: auto; filter: grayscale(1); }
 
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 4rem; align-items: center; margin-top: 4rem; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 4rem; align-items: center; margin-top: 4rem; }
 .clip { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(1); border: 1px solid var(--line); }
 .steps, .numbered { display: grid; gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
 .numbered { counter-reset: step; }
@@ -126,7 +126,7 @@
   font-size: clamp(4rem, 17vw, 16rem); font-weight: 600; line-height: 0.8; letter-spacing: -0.05em;
 }
 .wordmark svg { width: 0.78em; height: 0.78em; flex: none; margin-right: 0.08em; }
-.footCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2.5rem 2rem; }
+.footCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2.5rem 2rem; }
 .footCols h3 { margin: 0 0 1.25rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .footCols h3 a { border-bottom: 1px solid currentColor; padding-bottom: 0.35rem; }
 .footCols ul { margin: 0; padding: 0; list-style: none; }

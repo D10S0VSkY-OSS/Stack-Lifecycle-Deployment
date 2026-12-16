@@ -17,7 +17,7 @@ export const projectTerm: Messages["projectTerm"] = {
     team: { singular: "equipa", plural: "equipas", gender: "f", example: "Plataforma, Dados" },
     account: { singular: "conta", plural: "contas", gender: "f", example: "Cliente Acme, Cliente Beta" },
     service: { singular: "serviço", plural: "serviços", gender: "m", example: "API de encomendas, Faturação" },
-    product: { singular: "produto", plural: "produtos", gender: "m", example: "Cloud Stack, Aurora" },
+    product: { singular: "produto", plural: "produtos", gender: "m", example: "SLD Cloud, SLD On-prem" },
   },
   settings: {
     title: "Terminologia",

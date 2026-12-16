@@ -149,7 +149,7 @@ export const clusters: Messages["clusters"] = {
     unavailable: "O cluster não publica métricas: é preciso instalar um servidor de métricas para ver CPU e memória.",
   },
   addons: {
-    intro: "Capacidades que o Cloud Stack reconhece no cluster.",
+    intro: "Capacidades que o SLD reconhece no cluster.",
     installed: "Instalado",
     missing: "Não instalado",
     browse: "Ver",
@@ -169,7 +169,7 @@ export const clusters: Messages["clusters"] = {
   },
   helm: {
     source: "Origem",
-    outsideSld: "Fora do Cloud Stack",
+    outsideSld: "Fora do SLD",
     deployChart: "Implantar um chart",
     release: "Release",
     chart: "Chart",
@@ -180,7 +180,7 @@ export const clusters: Messages["clusters"] = {
     empty: "Não há releases do Helm.",
   },
   apply: {
-    intro: "Cole um ou vários objetos em YAML. O Cloud Stack aplica-os no servidor (server-side apply) como «sld» e nunca força um conflito com outro gestor.",
+    intro: "Cole um ou vários objetos em YAML. O SLD aplica-os no servidor (server-side apply) como «sld» e nunca força um conflito com outro gestor.",
     manifest: "Manifesto",
     dryRun: "Validar sem alterar",
     submit: "Aplicar",

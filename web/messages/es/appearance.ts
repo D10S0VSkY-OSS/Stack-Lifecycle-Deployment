@@ -1,7 +1,7 @@
 /** Appearance settings: presets, brand customisation and their checks. */
 export const appearance = {
   title: "Apariencia",
-  intro: "Cómo se ve Cloud Stack: un tema de partida y, encima, tu marca.",
+  intro: "Cómo se ve SLD: un tema de partida y, encima, tu marca.",
   shared: "Se guarda en el workspace: lo ven todos los miembros.",
   readOnly:
     "Se guarda en el workspace: lo ven todos los miembros. Solo puede cambiarlo quien tenga permiso para personalizarlo (por defecto, los owners).",
@@ -17,7 +17,7 @@ export const appearance = {
       kiboup: { name: "kiboUP", description: "Monocromo con barra de marca y acento violeta." },
       minimal: { name: "Minimalista", description: "Blanco y negro, esquinas rectas, sin adornos." },
       corporate: { name: "Corporativo", description: "Sobrio: fondo hueso, títulos con serif y verde oscuro." },
-      embudo: { name: "Embudo", description: "El de siempre de Cloud Stack: gris claro, tinta negra y títulos con serif." },
+      embudo: { name: "Embudo", description: "El de siempre de SLD: gris claro, tinta negra y títulos con serif." },
     },
   },
   drawer: {
@@ -37,8 +37,8 @@ export const appearance = {
     logoHelp: "Se muestra en la barra lateral en lugar de la marca predeterminada. PNG, JPEG o WebP, máx. 2 MB.",
     logoPreview: "Vista previa del logo",
     name: "Nombre de la plataforma",
-    namePlaceholder: "Cloud Stack",
-    nameHelp: "Reemplaza «Cloud Stack» en la barra lateral y en la pestaña del navegador.",
+    namePlaceholder: "SLD",
+    nameHelp: "Reemplaza «SLD» en la barra lateral y en la pestaña del navegador.",
     colours: "Colores de marca",
     primary: "Color principal",
     accent: "Color de acento",

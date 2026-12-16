@@ -1,4 +1,4 @@
-# Cloud Stack on Azure: one Container App per component, PostgreSQL Flexible Server and a
+# Stack Lifecycle Deployment on Azure: one Container App per component, PostgreSQL Flexible Server and a
 # Blob container for states.
 
 locals {

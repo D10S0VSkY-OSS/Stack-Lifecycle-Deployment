@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-// sld-cli — an interactive terminal UI for Cloud Stack (Bubble Tea).
+// sld-cli — an interactive terminal UI for Stack Lifecycle Deployment (Bubble Tea).
 //
 // Connects to the platform REST API, lists resources with command autocomplete,
 // exports them to CSV, and lets you ask the platform assistant.

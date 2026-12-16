@@ -40,7 +40,7 @@ var (
 )
 
 const banner = ` ___  ___  ___   _   _
-/ __|/ _ \| __| | | /_\    Cloud Stack CLI
+/ __|/ _ \| __| | | /_\    Stack Lifecycle Deployment CLI
 \__ \ (_) | _|  | |/ _ \   infra copilot · read-only
 |___/\___/|_| (_)_/_/ \_\`
 

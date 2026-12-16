@@ -41,7 +41,7 @@ export const fr: Messages = {
   auth,
   cliLogin: {
     title: "Connecter la CLI",
-    intro: "Un terminal demande à se connecter à Cloud Stack en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
+    intro: "Un terminal demande à se connecter à SLD en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
     code: "Code",
     from: "Demandé depuis",
     approve: "Approuver",
