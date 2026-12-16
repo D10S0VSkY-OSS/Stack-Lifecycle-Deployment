@@ -19,6 +19,7 @@ O repositório mantém o endereço `Stack-Lifecycle-Deployment` para que os link
 | `sld_cli.py` | `deploy/compose/init.sh` e `sld-cli` |
 | Manifests do Kustomize | Chart Helm |
 | Squads | Projetos, dentro de um workspace |
+| Imagens `latest` | Uma versão fixa, como `4.0.0`. `latest` continua na 3.x para que uma instalação antiga não passe sozinha para a 4.0. |
 | Licença MIT | Apache License 2.0. As versões até a 3.6 continuam MIT. |
 
 ## O caminho seguro

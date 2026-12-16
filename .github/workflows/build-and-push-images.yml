@@ -38,6 +38,5 @@ jobs:
         with:
           context: ${{ matrix.context }}
           push: true
-          tags: |
-            d10s0vsky/${{ matrix.image }}:${{ steps.version.outputs.version }}
-            ${{ github.event.release.prerelease && ' ' || format('d10s0vsky/{0}:latest', matrix.image) }}
+          # No `latest`: the 3.x compose files pull it, and 4.x cannot run on their MySQL.
+          tags: d10s0vsky/${{ matrix.image }}:${{ steps.version.outputs.version }}

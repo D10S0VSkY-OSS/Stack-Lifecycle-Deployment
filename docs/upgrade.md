@@ -19,6 +19,7 @@ The repository keeps its old address, `Stack-Lifecycle-Deployment`, so that the 
 | `sld_cli.py` | `deploy/compose/init.sh` and `sld-cli` |
 | Kustomize manifests | Helm chart |
 | Squads | Projects, inside a workspace |
+| Images `latest` | A fixed version, such as `4.0.0`. `latest` stays on 3.x, so an old install does not jump to 4.0 by itself. |
 | MIT license | Apache License 2.0. Releases up to 3.6 stay MIT. |
 
 ## The safe way
