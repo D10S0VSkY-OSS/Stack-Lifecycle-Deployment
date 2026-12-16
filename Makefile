@@ -103,8 +103,10 @@ run-schedule: ## Run the schedule dispatcher (Celery beat + its worker) natively
 # ---------------------------------------------------------------------------
 # Quality gates: the same on your machine and on GitHub
 # ---------------------------------------------------------------------------
+# The compiled dependencies have wheels for this version; uv would pick the newest.
+export UV_PYTHON ?= 3.14
 RUFF    := ruff@0.15.16
-KIBO    := uvx -q --from "git+https://github.com/D10S0VSkY-OSS/kibo_fwk@de49854207e2117c2dcd42cc9117c9f473fe7a3a" \
+KIBO    := uvx -q --from kibo-fwk==0.2.1 \
 	--with ruff==0.15.16 --with import-linter==2.15
 PYTHONS := sld-api-backend sld-worker sld-remote-state sld-mcp sld-scanner
 
