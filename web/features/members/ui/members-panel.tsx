@@ -69,8 +69,8 @@ export function MembersPanel({ ws }: { ws: string }) {
   const t = useTranslations("members.table");
   const tb = useTranslations("members.binding");
   const tc = useTranslations("common");
-  const { data } = useMembers(ws);
-  const search = useListSearch(data ?? [], (m) => `${m.username} ${m.email}`);
+  const { items, hasMore, loadMore } = useMembers(ws);
+  const search = useListSearch(items, (m) => `${m.username} ${m.email}`);
   const write = useWorkspaceWrite(ws);
   const [adding, setAdding] = useState<Member | null>(null);
   const [removing, setRemoving] = useState<Member | null>(null);
@@ -114,7 +114,7 @@ export function MembersPanel({ ws }: { ws: string }) {
     <div className="flex flex-col gap-4">
       <InviteForm ws={ws} />
       <ListSearch {...search} />
-      <DataTable columns={columns} data={search.shown} getRowKey={(m) => m.id} />
+      <DataTable columns={columns} data={search.shown} getRowKey={(m) => m.id} hasMore={hasMore} onEndReached={loadMore} />
       {write.isError ? (
         <p className="text-sm text-destructive" role="alert">
           {write.error.message}

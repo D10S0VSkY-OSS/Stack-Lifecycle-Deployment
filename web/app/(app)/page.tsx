@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { Suspense } from "react";
 import { DashboardView } from "@/features/analytics/ui/dashboard-view";
 import { CloudScope } from "@/features/deployments/ui/cloud-scope";
+import { FirstStepsReminder } from "@/features/onboarding/ui/first-steps";
 import { usePermissions } from "@/features/workspaces/lib/use-permissions";
 import { useTranslations } from "@/lib/i18n-client";
 
@@ -34,6 +35,7 @@ export default function OverviewPage() {
         description={t("subtitle")}
         title={t("title")}
       />
+      <FirstStepsReminder />
       <Suspense>
         <CloudScope />
       </Suspense>

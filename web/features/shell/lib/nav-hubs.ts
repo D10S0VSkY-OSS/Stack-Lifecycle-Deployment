@@ -6,6 +6,14 @@ const whole = (permission: string) => ({ permission, workspace: true });
 /** Sections that take one sidebar entry and show their pages as tabs; needs: what
  *  each page's API asks (UX only). */
 export const HUBS = {
+  stacks: {
+    label: "stacks",
+    icon: "stacks",
+    pages: [
+      { href: "/stacks", icon: "stacks", label: "stacks", group: "workspace", needs: some("stacks:read") },
+      { href: "/blueprints", icon: "stacks", label: "blueprints", group: "workspace", needs: some("stacks:read") },
+    ],
+  },
   workflows: {
     label: "workflows",
     icon: "forward",

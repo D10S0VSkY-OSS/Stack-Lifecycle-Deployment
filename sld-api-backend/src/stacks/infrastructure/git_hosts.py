@@ -58,18 +58,22 @@ class GitHost:
             return API_BASES["github.com"]
         return self.origin.base + "/api/v4"
 
-    def get(self, path: str, params: dict):
-        """JSON of an API GET, or None on 401/403/404."""
+    def request(self, method: str, path: str, **kwargs):
+        """The API's answer, whatever its status."""
         session = session_for(self.api)
         headers = _auth(self.provider, self.token)
         try:
-            response = session.request(
-                "GET", self.api + path, params=params, headers=headers, timeout=TIMEOUT
+            return session.request(
+                method, self.api + path, headers=headers, timeout=TIMEOUT, **kwargs
             )
         except (UnsafeEndpoint, OSError) as error:
             raise ForbiddenError(
                 f"{self.origin.host} is not reachable safely", "UNSAFE_HOST"
             ) from error
+
+    def get(self, path: str, params: dict):
+        """JSON of an API GET, or None on 401/403/404."""
+        response = self.request("GET", path, params=params)
         if response.status_code in (401, 403, 404):
             return None
         if not response.ok:

@@ -106,7 +106,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Skill Claude + MCP",
     intro:
-      "Permet à Claude de consulter SLD en lecture seule avec votre clé API. Téléchargez les deux fichiers, remplacez <YOUR_SLD_API_KEY> dans .mcp.json et copiez SKILL.md dans ~/.claude/skills/sld-platform/.",
+      "Permet à Claude de consulter kiboUp Stacks en lecture seule avec votre clé API. Téléchargez les deux fichiers, remplacez <YOUR_SLD_API_KEY> dans .mcp.json et copiez SKILL.md dans ~/.claude/skills/sld-platform/.",
     downloadSkill: "Télécharger SKILL.md",
     downloadMcp: "Télécharger .mcp.json",
     readme: "Instructions",

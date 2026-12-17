@@ -1,9 +1,10 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Badge, Button } from "@sld/ui";
 import { Dialog } from "@sld/ui/dialog";
+import { LoadMore } from "@/features/shell/ui/load-more";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 import { exactLabel, whenLabel } from "@/features/ops/lib/when";
 import { useIntlTag, useTranslations } from "@/lib/i18n-client";
 import { useChange, useWebhooksApi } from "../lib/use-webhooks";
@@ -23,21 +24,21 @@ interface Entry {
   at: string;
 }
 
-/** A button that opens the newest entries, read again while the drawer is open. */
-function HistoryDialog(props: { name: string; queryKey: string[]; load: () => Promise<Entry[]>; action?: (e: Entry) => ReactNode }) {
+/** A button that opens the entries, newest first, read again while the drawer is open. */
+function HistoryDialog<T>(props: { name: string; queryKey: string[]; path: string; entry: (row: T) => Entry; action?: (e: Entry) => ReactNode }) {
   const t = useTranslations("webhooks");
   const common = useTranslations("common");
   const tag = useIntlTag();
   const [open, setOpen] = useState(false);
-  const { data, error } = useQuery({ queryKey: props.queryKey, queryFn: props.load, enabled: open, refetchInterval: 5_000 });
+  const { items, error, isLoading, hasMore, loadMore } = useInfiniteList(props.queryKey, props.path, props.entry, { enabled: open, pageSize: 20, refetchInterval: 5_000 });
   return (
     <>
       <Button onClick={() => setOpen(true)} size="sm" variant="outline">{t("history")}</Button>
       <Dialog closeLabel={common("close")} onClose={() => setOpen(false)} open={open} size="side" title={t("historyOf", { name: props.name })}>
         {error ? <p className="text-sm text-destructive" role="alert">{error.message}</p> : null}
-        {data?.length === 0 ? <p className="text-sm text-muted-foreground">{t("noHistory")}</p> : null}
+        {!items.length && !isLoading && !error ? <p className="text-sm text-muted-foreground">{t("noHistory")}</p> : null}
         <ul className="m-0 flex list-none flex-col gap-3 p-0 text-left">
-          {(data ?? []).map((e) => (
+          {items.map((e) => (
             <li className="flex flex-col gap-1 border-b border-border pb-3 text-sm" key={e.id}>
               <span className="flex items-center justify-between gap-2">
                 <Badge variant={VARIANT[e.status]}>{t(`status.${e.status}`)}</Badge>
@@ -49,6 +50,7 @@ function HistoryDialog(props: { name: string; queryKey: string[]; load: () => Pr
             </li>
           ))}
         </ul>
+        <LoadMore hasMore={hasMore} loadMore={loadMore} />
       </Dialog>
     </>
   );
@@ -68,8 +70,9 @@ export function DeliveryHistory({ hook }: { hook: Webhook }) {
       action={(e) => canWrite && e.status !== "pending" ? (
         <Button className="self-start" disabled={again.isPending} onClick={() => again.mutate(e.id)} size="sm" variant="ghost">{t("sendAgain")}</Button>
       ) : null}
-      load={async () => (await api.deliveries(hook.id)).map(entry)}
+      entry={entry}
       name={hook.name}
+      path={ws ? api.deliveriesPath(hook.id) : ""}
       queryKey={queryKey}
     />
   );
@@ -83,5 +86,5 @@ export function CallHistory({ id, name }: { id: string; name: string }) {
   const entry = (c: Call): Entry => ({
     id: c.id, status: c.status, title: c.ref ?? "—", at: c.created_at, detail: reason(c),
   }); // prettier-ignore
-  return <HistoryDialog load={async () => (await api.calls(id)).map(entry)} name={name} queryKey={["webhook-calls", ws, id]} />;
+  return <HistoryDialog entry={entry} name={name} path={ws ? api.callsPath(id) : ""} queryKey={["webhook-calls", ws, id]} />;
 }

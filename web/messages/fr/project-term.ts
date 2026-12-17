@@ -10,6 +10,12 @@ export const projectTerm: Messages["projectTerm"] = {
   byTerm: "Déploiements par {term}",
   budgetVsSpend: "Dépense par rapport au budget, par {term}",
   newBudget: "Nouveau budget par {term}",
+  picker: {
+    all: "{gender, select, f {Toutes les} other {Tous les}} {terms}",
+    choose: "Choisir des {terms}",
+    remove: "Retirer {name}",
+    none: "Aucun résultat",
+  },
   presets: {
     project: { singular: "projet", plural: "projets", gender: "m", example: "Paiements, Site public" },
     application: {
@@ -27,7 +33,7 @@ export const projectTerm: Messages["projectTerm"] = {
       gender: "m",
       example: "API de commandes, Facturation",
     },
-    product: { singular: "produit", plural: "produits", gender: "m", example: "SLD Cloud, SLD sur site" },
+    product: { singular: "produit", plural: "produits", gender: "m", example: "Cloud, Sur site" },
   },
   settings: {
     title: "Terminologie",

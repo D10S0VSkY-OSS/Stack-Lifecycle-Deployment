@@ -1,39 +1,35 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { Badge, DataTable } from "@sld/ui";
+import { toRun, type RunV2 } from "../lib/governance-v2";
 import { useGovernance } from "../lib/use-governance";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 import { useTranslations } from "@/lib/i18n-client";
 import { runVariant } from "../lib/policy";
 import type { PolicyRun, PolicyRunResource } from "../types";
 
-export function usePolicyRuns(policyId: number, refetchInterval?: number) {
+export function usePolicyRuns(policyId: number) {
   const { ws, api } = useGovernance();
-  return useQuery({
-    queryKey: ["policy-runs", policyId],
-    queryFn: () => api.runs(policyId),
-    enabled: Boolean(ws),
-    refetchInterval,
-  });
+  return useInfiniteList<RunV2, PolicyRun>(
+    ["policy-runs", policyId], ws ? api.runsPath(policyId) : "", toRun, { enabled: Boolean(ws), pageSize: 10 },
+  );
 }
 
-/** Last run of a policy, for its row in the list. */
-export function LastRun({ policyId }: { policyId: number }) {
+/** Newest run of a policy, for its row in the list. */
+export function LastRun({ run }: { run: PolicyRun | null }) {
   const t = useTranslations("ops.policies");
-  const { data } = usePolicyRuns(policyId, 10_000);
-  const last = data?.[0];
-  if (!last) return <span className="text-xs text-muted-foreground">{t("noRuns")}</span>;
+  if (!run) return <span className="text-xs text-muted-foreground">{t("noRuns")}</span>;
   return (
     <span className="flex items-center gap-2 text-xs">
-      <Badge variant={runVariant(last.status)}>{last.status}</Badge>
+      <Badge variant={runVariant(run.status)}>{run.status}</Badge>
       <span className="font-mono text-muted-foreground">
-        {last.matched_count ?? "—"} matched · {last.created_at?.slice(0, 16).replace("T", " ")}
+        {t("runSummary", { matched: run.matched_count ?? 0, acted: run.acted_count ?? 0 })} · {run.created_at?.slice(0, 16).replace("T", " ")}
       </span>
     </span>
   );
 }
 
-/** Resources a run matched (first 50), or the run's error. */
+/** Resources a run matched, or the run's error. */
 export function RunResources({ run }: { run: PolicyRun }) {
   const t = useTranslations("ops.policies");
   if (run.summary?.error) return <p className="text-sm text-destructive">{run.summary.error}</p>;
@@ -59,7 +55,7 @@ export function RunResources({ run }: { run: PolicyRun }) {
           ),
         },
       ]}
-      data={resources.slice(0, 50)}
+      data={resources}
       getRowKey={(r, i) => r.id ?? i}
     />
   );

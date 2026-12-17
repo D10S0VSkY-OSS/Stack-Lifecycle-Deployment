@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@sld/ui";
+import { HubTabs } from "@/features/shell/ui/hub-tabs";
 import { BrandSpinner } from "@/features/shell/ui/brand-spinner";
 import { exportCsv } from "@/lib/csv";
 import { usePermissions } from "@/features/workspaces/lib/use-permissions";
@@ -74,6 +75,7 @@ export default function StacksPage() {
         data={data}
         onNew={!creating && !editing ? () => setCreating(true) : undefined}
       />
+      <HubTabs active="stacks" hub="stacks" />
       {creating ? (
         <StackFormCard
           error={create.error}

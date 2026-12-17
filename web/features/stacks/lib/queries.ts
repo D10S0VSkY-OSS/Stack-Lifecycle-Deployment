@@ -53,6 +53,17 @@ export function useCreateStack(onDone: () => void) {
   });
 }
 
+/** A new application: its repository and, registered, its stack. */
+export function useCreateApp(onDone: (stackName: string) => void) {
+  const invalidate = useInvalidate();
+  const { api } = useStacksApi();
+  return useMutation({
+    mutationFn: api.createApp,
+    onSuccess: (made) => onDone(made.stack.name),
+    onSettled: invalidate,
+  });
+}
+
 /** PATCH is a full replace (the API re-syncs git), so it is also the resync action. */
 export function useUpdateStack(onDone: () => void) {
   const invalidate = useInvalidate();

@@ -2,10 +2,10 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, DataTable, Input, Label, Select } from "@sld/ui";
+import { Button, DataTable, Label, Select } from "@sld/ui";
 import type { SldUser } from "@/lib/sld";
 import { useTranslations } from "@/lib/i18n-client";
-import { splitList } from "../lib/forms";
+import { ProjectPicker } from "@/features/workspaces/ui/project-picker";
 import { platformApi } from "../lib/platform-api";
 import { useRoleCopy } from "../lib/role-copy";
 import { useRoles } from "../lib/use-roles";
@@ -40,10 +40,10 @@ function ApproveForm({ user }: { user: SldUser }) {
   const { data: roles } = useRoles();
   const copy = useRoleCopy();
   const [role, setRole] = useState("developer");
-  const [squads, setSquads] = useState("");
+  const [squads, setSquads] = useState<string[]>([]);
   const done = { onSuccess: () => void qc.invalidateQueries({ queryKey: ["users"] }) };
   const approve = useMutation({
-    mutationFn: () => platformApi.approve(user.id, { role: [role], squad: splitList(squads) }),
+    mutationFn: () => platformApi.approve(user.id, { role: [role], squad: squads }),
     ...done,
   });
   const reject = useMutation({ mutationFn: () => platformApi.reject(user.id), ...done });
@@ -56,9 +56,9 @@ function ApproveForm({ user }: { user: SldUser }) {
           {(roles ?? []).filter((r) => APPROVABLE_ROLES.has(r.key)).map((r) => <option key={r.key} value={r.key}>{copy(r).label}</option>)}
         </Select>
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex min-w-56 flex-col gap-1">
         <Label htmlFor={`${id}-squad`}>{t("squads")}</Label>
-        <Input id={`${id}-squad`} onChange={(e) => setSquads(e.target.value)} placeholder="platform, infra" value={squads} />
+        <ProjectPicker by="squad" id={`${id}-squad`} onChange={setSquads} value={squads} />
       </div>
       <Button disabled={approve.isPending} onClick={() => approve.mutate()} size="sm">{t("approve")}</Button>
       <Button disabled={reject.isPending} onClick={() => reject.mutate()} size="sm" variant="ghost">{t("reject")}</Button>

@@ -7,7 +7,7 @@ import { useTranslations } from "@/lib/i18n-client";
 export default function OnboardingWorkspacePage() {
   const t = useTranslations("onboarding.workspace");
   return (
-    <OnboardingFrame intro={t("intro")} step={1} title={t("title")}>
+    <OnboardingFrame intro={t("intro")} title={t("title")}>
       <CreateWorkspaceForm />
     </OnboardingFrame>
   );

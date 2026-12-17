@@ -133,8 +133,11 @@ BUILTIN_TEMPLATES = {
         "supports_enforce": True,
         "param_schema": {},
         "build": lambda p: {
-            "filters": [{"type": "value", "key": "VolumeType", "value": "gp2"}],
-            "enforce_actions": [{"type": "modify", "VolumeType": "gp3"}],
+            "filters": [
+                {"type": "value", "key": "VolumeType", "value": "gp2"},
+                "modifyable",  # the engine refuses the action without it
+            ],
+            "enforce_actions": [{"type": "modify", "volume-type": "gp3"}],
         },
     },
     # ------------------------------------------------------------ security ---
@@ -406,6 +409,39 @@ BUILTIN_TEMPLATES = {
 BUILTIN_TEMPLATES |= GCP_TEMPLATES | AZURE_TEMPLATES
 
 
+# The account-scan checks each template answers, so a finding leads to the rule that fixes it.
+SCAN_CHECKS = {
+    "gcp-open-admin-ports": [
+        "compute_firewall_ssh_access_from_the_internet_allowed",
+        "compute_firewall_rdp_access_from_the_internet_allowed",
+    ],
+    "gcp-public-bucket": ["cloudstorage_bucket_public_access"],
+    "azure-open-ssh-rdp": [
+        "network_ssh_internet_access_restricted",
+        "network_rdp_internet_access_restricted",
+    ],
+    "azure-public-storage": ["storage_blob_public_access_level_is_disabled"],
+    "aws-open-ssh-rdp": [
+        "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22",
+        "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_3389",
+    ],
+    "aws-public-s3": ["s3_bucket_level_public_access_block", "s3_bucket_public_access"],
+    "aws-rds-public": ["rds_instance_no_public_access"],
+    "aws-unencrypted-ebs": ["ec2_ebs_volume_encryption"],
+    "aws-unencrypted-rds": ["rds_instance_storage_encrypted"],
+    "aws-iam-user-no-mfa": ["iam_user_mfa_enabled_console_access"],
+    "aws-iam-old-access-keys": ["iam_rotate_access_key_90_days"],
+}
+
+
+def fix_of(template: dict) -> str | None:
+    """What enforce does to a match, as one word the portal explains; None: it only detects."""
+    if not template["supports_enforce"]:
+        return None
+    action = template["build"]({})["enforce_actions"][0]
+    return "disable" if action.get("disabled") else action["type"]
+
+
 # A category maps to one of two dashboard sections: security vs finops.
 def section_for(category: str) -> str:
     """Which dashboard section a category belongs to: 'security' or 'finops'."""
@@ -432,6 +468,8 @@ def template_catalog(section: str | None = None) -> list[dict]:
                 "min_capability": t["min_capability"],
                 "supports_enforce": t["supports_enforce"],
                 "param_schema": t["param_schema"],
+                "fix": fix_of(t),
+                "scan_checks": SCAN_CHECKS.get(key, []),
             }
         )
     return out

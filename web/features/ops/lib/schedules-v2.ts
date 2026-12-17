@@ -7,6 +7,8 @@ export interface ScheduleCreate {
   timezone: string;
   deployment_id?: number;
   policy_id?: number;
+  account_id?: number;
+  provider?: string;
 }
 
 export type ScheduleChange = Partial<Pick<ScheduleV2, "cron" | "timezone" | "enabled">>;
@@ -22,7 +24,10 @@ export function schedulesApi(ws: string) {
     change: (id: string | number, body: ScheduleChange) =>
       sld<ScheduleV2>(one(id), { method: "PATCH", body: JSON.stringify(body) }),
     path: one,
-    runs: (id: string | number) => sldAll<ScheduleRun>(`${one(id)}/runs`),
+    listPath: base,
+    get: (id: string | number) => sld<ScheduleV2>(one(id)),
+    runsPath: (id: string | number) => `${one(id)}/runs`,
+    remove: (id: string | number) => sld(one(id), { method: "DELETE" }),
     runNow: (id: string | number) => sld<ScheduleRun>(`${one(id)}/runs`, { method: "POST" }),
   };
 }

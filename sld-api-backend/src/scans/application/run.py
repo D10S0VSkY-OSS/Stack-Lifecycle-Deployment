@@ -28,23 +28,13 @@ class ScanDesk(Protocol):
     def send_account(self, scan) -> None: ...
 
 
-def run_account_scan_now(desk: ScanDesk, account_id: int, username: str) -> int:
-    """Create a scan row + enqueue an account scan of an AWS account. Returns the
-    scan id. Raises ValueError if the account doesn't exist."""
+def run_account_scan_now(desk: ScanDesk, provider: str, account_id: int, username: str) -> int:
+    """Scan a bound account by its legacy id. Raises ValueError if it is gone."""
     require_scan_worker()
-    account = desk.account("aws", account_id)
+    account = desk.account(provider, account_id)
     if account is None:
-        raise ValueError(f"aws account {account_id} not found")
-    row = desk.open_scan(
-        provider="aws",
-        account_id=account_id,
-        squad=account.squad,
-        environment=account.environment,
-        username=username,
-        scanner="cloud",
-    )
-    desk.send_account(row)
-    return row.id
+        raise ValueError(f"{provider} account {account_id} not found")
+    return start_account_scan(desk, provider, account, username).id
 
 
 def resolve_scanner(desk: ScanDesk, requested: str | None) -> str:

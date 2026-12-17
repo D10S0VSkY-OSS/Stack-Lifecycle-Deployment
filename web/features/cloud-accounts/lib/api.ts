@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { sld } from "@/lib/sld";
+import { sld, sldAll } from "@/lib/sld";
 import { pathKey } from "@/lib/path-id";
 
 export type ProviderKey = "aws" | "azure" | "gcp" | "custom" | "ssh" | "kubernetes" | "vsphere";
@@ -64,11 +64,10 @@ export function useCloudProviders(ws: string | undefined) {
 export function useCloudAccounts(ws: string | undefined) {
   return useQuery({
     queryKey: key(ws),
-    queryFn: () => sld<{ items: Account[] }>(`${base(ws ?? "")}/cloud-accounts?limit=200`),
+    queryFn: () => sldAll<Account>(`${base(ws ?? "")}/cloud-accounts`),
     enabled: Boolean(ws),
-    select: (page) => page.items,
     refetchInterval: (query) =>
-      query.state.data?.items.some((a) => a.status === "pending") ? 2_000 : false,
+      query.state.data?.some((a) => a.status === "pending") ? 2_000 : false,
   });
 }
 

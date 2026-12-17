@@ -10,6 +10,7 @@ import { schedulesApi } from "@/features/ops/lib/schedules-v2";
 import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 import type { ScheduleRun } from "../../../../lib/sld";
 import { useTranslations } from "@/lib/i18n-client";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 
 const STATUS_VARIANT: Record<string, "default" | "secondary" | "destructive"> = {
   succeeded: "default",
@@ -31,21 +32,18 @@ export default function ScheduleDetailPage({
   if (!isNumericId(id)) notFound();
   const ws = useWorkspaces().current?.slug ?? "";
   const api = schedulesApi(ws);
-  const { data: schedules } = useQuery({
-    queryKey: ["schedules", ws],
-    queryFn: () => api.list(),
+  const { data: schedule } = useQuery({
+    queryKey: ["schedules", "one", ws, id],
+    queryFn: () => api.get(id),
     enabled: Boolean(ws),
   });
-  const schedule = schedules?.find((s) => String(s.id) === id);
-  const { data: runs, isLoading } = useQuery({
-    queryKey: ["schedule-runs", id],
-    queryFn: () => api.runs(id),
-    enabled: Boolean(ws),
+  const runs = useInfiniteList<ScheduleRun>(
+    ["schedule-runs", ws, id], ws ? api.runsPath(id) : "", (r) => r,
     // Los runs queued los resuelve el sweep del siguiente tick: refresco corto.
-    refetchInterval: 10_000,
-  });
+    { enabled: Boolean(ws), refetchInterval: 10_000 },
+  );
 
-  if (isLoading) {
+  if (runs.isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
         <BrandSpinner size={40} />
@@ -129,9 +127,11 @@ export default function ScheduleDetailPage({
               ),
             },
           ]}
-          data={runs ?? []}
+          data={runs.items}
           emptyLabel={copy("empty")}
           getRowKey={(r) => r.id}
+          hasMore={runs.hasMore}
+          onEndReached={runs.loadMore}
           hoverable
         />
       </section>

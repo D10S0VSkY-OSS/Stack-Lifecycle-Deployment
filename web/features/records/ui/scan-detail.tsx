@@ -78,7 +78,7 @@ export function ScanDetail({ id }: { id: string }) {
       </div>
       <Notices model={model} scan={scan} />
       {kind === "cloud" && (scan.fail_count ?? 0) > 0 ? <FixInGovernance /> : null}
-      <ScanFindings findings={model.findings} />
+      <ScanFindings account={scan.account_id ? `${scan.provider}:${String(scan.account_id)}` : undefined} findings={model.findings} />
     </div>
   );
 }

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web-app
+description: A container with several copies behind a Service.
+type: application
+version: 0.1.0

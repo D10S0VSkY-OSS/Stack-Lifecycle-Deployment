@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Button, Card } from "@sld/ui";
 import { CloudProviderIcon } from "@sld/ui/brand";
 import { Dialog } from "@sld/ui/dialog";
@@ -46,9 +45,10 @@ function CloudCard({ kind, accounts, onConnect }: {
 
 /** Step 3: one card per cloud; "Conectar" opens the account form, bindings to the
  * project made in step 2 included. Accounts can be skipped. */
-export function CloudCards() {
+export function CloudCards({ ready, onDone }: { ready: boolean; onDone: () => void }) {
   const t = useTranslations("onboarding.cloud");
   const tc = useTranslations("common");
+  const steps = useTranslations("firstSteps");
   const ws = useWorkspaces().current?.slug;
   const cards = useCloudProviders(ws).data ?? [];
   const accounts = useCloudAccounts(ws).data ?? [];
@@ -67,9 +67,9 @@ export function CloudCards() {
         ))}
       </div>
       <div className="flex justify-center">
-        <Link className="sld-btn sld-btn-cta min-w-40" href="/">
-          {t("start")}
-        </Link>
+        <Button className="min-w-40" onClick={onDone} variant={ready ? "cta" : "ghost"}>
+          {ready ? steps("next") : steps("cloud.skip")}
+        </Button>
       </div>
       <Dialog
         closeLabel={tc("close")}

@@ -40,7 +40,7 @@ var (
 )
 
 const banner = ` ___  ___  ___   _   _
-/ __|/ _ \| __| | | /_\    Stack Lifecycle Deployment CLI
+/ __|/ _ \| __| | | /_\    kiboUp Stacks CLI
 \__ \ (_) | _|  | |/ _ \   infra copilot · read-only
 |___/\___/|_| (_)_/_/ \_\`
 
@@ -235,14 +235,14 @@ func (m model) run(line string) (tea.Model, tea.Cmd) {
 		}
 		q := strings.TrimSpace(strings.TrimPrefix(line, "ask "))
 		m.busy = true
-		m.appendln(mutedStyle.Render("asking SLD…"))
+		m.appendln(mutedStyle.Render("asking kiboUp Stacks…"))
 		c := m.client
 		return m, func() tea.Msg {
 			ans, err := c.Ask(q)
 			if err != nil {
 				return resultMsg{err: err}
 			}
-			return resultMsg{text: okStyle.Render("SLD: ") + ans}
+			return resultMsg{text: okStyle.Render("kiboUp Stacks: ") + ans}
 		}
 	default:
 		m.appendln(errStyle.Render("unknown command: " + cmd + " (try 'help')"))
@@ -270,7 +270,7 @@ func helpText() string {
 		titleStyle.Render("Commands"),
 		"  deployments | stacks | tasks | activity | users   list resources (scoped to you)",
 		"  export <kind> <file.csv>                           write a resource list to CSV",
-		"  ask <question>                                     ask the SLD assistant",
+		"  ask <question>                                     ask the kiboUp Stacks assistant",
 		"  clear                                              clear the screen",
 		"  help                                               this help",
 		"  quit | exit | Ctrl+C                               leave",

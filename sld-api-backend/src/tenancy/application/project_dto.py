@@ -28,6 +28,7 @@ class ProjectUpdate(BaseModel):
 class ProjectOut(BaseModel):
     id: str
     slug: str
+    squad: str = Field(description="the name users and integrations keep for it")
     name: str
     description: str | None
     created_at: str
@@ -37,6 +38,7 @@ class ProjectOut(BaseModel):
         return cls(
             id=str(row.id),
             slug=row.slug,
+            squad=row.legacy_squad or row.slug,
             name=row.name,
             description=row.description,
             created_at=utc_iso(row.created_at),

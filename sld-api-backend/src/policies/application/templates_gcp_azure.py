@@ -20,6 +20,16 @@ def _template(name, description, category, provider, resource, filters, enforce=
     }
 
 
+# Port lists that reach SSH or RDP. shortcut: exact entries and the two full ranges; a custom
+# range such as "20-25" is not seen here, the account scan still reports it.
+_ADMIN_PORTS = ["22", "3389", "0-65535", "1-65535"]
+_OPEN_INGRESS = [
+    {"type": "value", "key": "direction", "value": "INGRESS"},
+    {"type": "value", "key": "sourceRanges", "op": "contains", "value": "0.0.0.0/0"},
+    {"type": "value", "key": "disabled", "op": "ne", "value": True},
+]
+# Turned off, not deleted: the rule stays and a person can turn it back on.
+_DISABLE_RULE = [{"type": "modify", "disabled": True}]
 _PUBLIC_MEMBERS = ["allUsers", "allAuthenticatedUsers"]
 
 GCP_TEMPLATES = {
@@ -40,17 +50,48 @@ GCP_TEMPLATES = {
             }
         ],
     ),
-    "gcp-open-firewall": _template(
-        "Firewall rules open to the world",
-        "Ingress rules that accept traffic from 0.0.0.0/0.",
+    "gcp-open-admin-ports": _template(
+        "SSH or RDP open to the world",
+        "Firewall rules that accept 0.0.0.0/0 on ports 22 or 3389. Enforce turns the rule off.",
         "security",
         "gcp",
         "gcp.firewall",
         [
-            {"type": "value", "key": "direction", "value": "INGRESS"},
-            {"type": "value", "key": "sourceRanges", "op": "contains", "value": "0.0.0.0/0"},
+            *_OPEN_INGRESS,
+            {
+                "type": "list-item",
+                "key": "allowed",
+                "attrs": [
+                    {
+                        "type": "value",
+                        "key": "IPProtocol",
+                        "op": "in",
+                        "value": ["tcp", "6", "all"],
+                    },
+                    {
+                        "or": [
+                            {"type": "value", "key": "ports", "value": "absent"},
+                            {
+                                "type": "value",
+                                "key": "ports",
+                                "op": "intersect",
+                                "value": _ADMIN_PORTS,
+                            },
+                        ]
+                    },
+                ],
+            },
         ],
-        [{"type": "delete"}],
+        _DISABLE_RULE,
+    ),
+    "gcp-open-firewall": _template(
+        "Firewall rules open to the world",
+        "Every rule that accepts 0.0.0.0/0, public websites included. Enforce turns it off.",
+        "security",
+        "gcp",
+        "gcp.firewall",
+        _OPEN_INGRESS,
+        _DISABLE_RULE,
     ),
     "gcp-stopped-instances": _template(
         "Stopped Compute Engine instances",

@@ -1,7 +1,7 @@
 # GitHub Pages builds this folder (Settings > Pages > Deploy from a branch > /docs).
 # Every .md is a page; English lives at the root; es, fr, de and pt in their folders, with
 # the same file names. Menu and shared texts: _data/<lang>.json. Preview: see DEVELOP.md.
-title: Stack Lifecycle Deployment
+title: kiboUp Stacks
 url: https://docs.cloudstack.kiboup.com
 baseurl: ""
 repository: D10S0VSkY-OSS/Stack-Lifecycle-Deployment

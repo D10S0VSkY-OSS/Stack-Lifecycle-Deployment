@@ -17,6 +17,7 @@ export interface Finding {
   severity: string;
   service?: string;
   check?: string;
+  check_id?: string;
   region?: string;
   resource?: string;
   detail?: string;

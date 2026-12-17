@@ -17,7 +17,7 @@ interface WorkflowV2 extends Omit<WorkflowDef, "id" | "squad"> {
 }
 
 type NodeV2 = Omit<RunNode, "deploy_id"> & { deploy_id: string | null; spec: Partial<RunNode> };
-interface RunV2 extends Omit<WorkflowRun, "id" | "workflow_id" | "squad" | "nodes"> {
+export interface RunV2 extends Omit<WorkflowRun, "id" | "workflow_id" | "squad" | "nodes"> {
   id: string;
   workflow_id: string;
   project_id?: string | null;
@@ -57,10 +57,7 @@ export function workflowsApi(ws: string) {
       const [rows, slugs] = await Promise.all([sldAll<WorkflowV2>(`${base()}/workflows`), projectSlugs(ws)]);
       return rows.map((row) => toWorkflow(row, slugs));
     },
-    runs: async () => {
-      const [rows, slugs] = await Promise.all([sldAll<RunV2>(`${base()}/workflow-runs`, 200, 200), projectSlugs(ws)]);
-      return rows.map((row) => toRun(row, slugs));
-    },
+    runsPath: () => `${base()}/workflow-runs`,
     run: async (id: string) => toRun(await sld<RunV2>(run(id))),
     create: async (p: WorkflowPayload) =>
       toWorkflow(await sld<WorkflowV2>(`${base()}/workflows`, json("POST", toBody(p)))),

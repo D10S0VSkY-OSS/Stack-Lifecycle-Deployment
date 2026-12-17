@@ -1,7 +1,7 @@
 # cloudformation-s3
 
 Plain CloudFormation template (`template.yaml`) that creates an S3 bucket and an
-SQS queue. It is deployed by SLD's `cloudformation` engine. Region, keys and
+SQS queue. It is deployed by kiboUp Stacks's `cloudformation` engine. Region, keys and
 endpoint come from the deployment's cloud account (LocalStack in the demo).
 
 ## Resources
@@ -49,12 +49,12 @@ flowchart LR
     CF --> Q
 ```
 
-## Deploy on LocalStack with SLD
+## Deploy on LocalStack with kiboUp Stacks
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = cloudformation-s3`.
 
-1. Create a stack in SLD with the `cloudformation` engine, repository
+1. Create a stack in kiboUp Stacks with the `cloudformation` engine, repository
    `git://git-examples/sld-examples.git`, branch `main`, project path
    `cloudformation-s3`.
 2. Create a deployment on a LocalStack cloud account with `BucketName` and

@@ -26,6 +26,7 @@ from src.shared_kernel.infrastructure.http import DbSession, error_responses
 from src.tenancy.application.guards import found
 from src.tenancy.domain.workspace import WorkspaceContext
 from src.tenancy.infrastructure.http.context import requires
+from src.tenancy.infrastructure.legacy_rows import project_of_squad
 
 router = APIRouter(
     prefix="/workspaces/{ws}",
@@ -51,7 +52,14 @@ def _vetted(base_url: str | None) -> None:
 
 
 def _squad_of(db, context: WorkspaceContext):
-    return lambda ref: resolve_project(db, context.workspace_id, ref)[1]
+    """Takes a project ref, or the squad name this API answers, so an edit can send it back."""
+
+    def squad_of(ref: str) -> str:
+        if project_of_squad(db.connection(), context.workspace_id, ref):
+            return ref
+        return resolve_project(db, context.workspace_id, ref)[1]
+
+    return squad_of
 
 
 @router.get("/integrations", operation_id="list_integrations", summary="Integrations")

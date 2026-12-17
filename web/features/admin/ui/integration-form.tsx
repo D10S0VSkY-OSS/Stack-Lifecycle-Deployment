@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Button, Card, Input, Label } from "@sld/ui";
 import { Listbox } from "@sld/ui/listbox";
 import { useTranslations } from "@/lib/i18n-client";
-import { integrationSchema, type IntegrationForm } from "../lib/forms";
+import { ALL, ProjectPicker } from "@/features/workspaces/ui/project-picker";
+import { integrationSchema, splitList, type IntegrationForm } from "../lib/forms";
 import { useIntegrationsApi } from "../lib/use-integrations";
 import type { Integration } from "../types";
 import { FormError } from "./form-error";
@@ -78,7 +79,10 @@ function IntegrationFields(props: { form: IntegrationForm; keepToken: boolean; s
       {text("base_url", t("baseUrl"))}
       {text("username", t("username"))}
       {text("token", props.keepToken ? t("tokenKeep") : t("token"), "password")}
-      {text("squad", t("squads"))}
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="i-squad">{t("squads")}</Label>
+        <ProjectPicker id="i-squad" onChange={(squads) => set("squad")(squads.join(", ") || ALL)} value={splitList(form.squad)} />
+      </div>
     </div>
   );
 }

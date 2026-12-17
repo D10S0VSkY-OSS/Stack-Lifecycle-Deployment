@@ -149,7 +149,7 @@ export const clusters: Messages["clusters"] = {
     unavailable: "Der Cluster veröffentlicht keine Metriken: Ein Metrics Server muss installiert sein, um CPU und Arbeitsspeicher zu sehen.",
   },
   addons: {
-    intro: "Fähigkeiten, die SLD im Cluster erkennt.",
+    intro: "Fähigkeiten, die kiboUp Stacks im Cluster erkennt.",
     installed: "Installiert",
     missing: "Nicht installiert",
     browse: "Ansehen",
@@ -169,7 +169,7 @@ export const clusters: Messages["clusters"] = {
   },
   helm: {
     source: "Quelle",
-    outsideSld: "Außerhalb von SLD",
+    outsideSld: "Außerhalb von kiboUp Stacks",
     deployChart: "Chart bereitstellen",
     release: "Release",
     chart: "Chart",
@@ -180,7 +180,7 @@ export const clusters: Messages["clusters"] = {
     empty: "Keine Helm-Releases.",
   },
   apply: {
-    intro: "Ein oder mehrere Objekte in YAML einfügen. SLD wendet sie auf dem Server an (Server-Side Apply) als „sld“ und erzwingt nie einen Konflikt mit einem anderen Manager.",
+    intro: "Ein oder mehrere Objekte in YAML einfügen. kiboUp Stacks wendet sie auf dem Server an (Server-Side Apply) als „sld“ und erzwingt nie einen Konflikt mit einem anderen Manager.",
     manifest: "Manifest",
     dryRun: "Prüfen, ohne etwas zu ändern",
     submit: "Anwenden",

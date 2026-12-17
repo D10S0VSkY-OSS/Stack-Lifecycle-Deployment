@@ -19,7 +19,10 @@ export function PolicyActions({ policy }: { policy: Policy }) {
   const { ws, api } = useGovernance();
   const run = useMutation({
     mutationFn: () => api.run(policy.id),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["policy-runs", policy.id] }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["policy-runs", policy.id] });
+      void qc.invalidateQueries({ queryKey: ["policies"] });
+    },
   });
   // `custodian` is the scheduler's internal action key for policy runs.
   const schedule = (cron: string) =>

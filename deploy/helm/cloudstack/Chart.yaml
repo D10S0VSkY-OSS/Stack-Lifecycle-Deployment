@@ -1,6 +1,6 @@
 apiVersion: v2
 name: cloudstack
-description: Stack Lifecycle Deployment, the whole lifecycle of your infrastructure from one portal
+description: kiboUp Stacks, the whole lifecycle of your infrastructure from one portal
 type: application
 version: 1.0.0
 appVersion: "4.0.0"

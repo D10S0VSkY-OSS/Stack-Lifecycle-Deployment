@@ -2,6 +2,7 @@
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
 from src.opa_policies.infrastructure.models import OpaPolicyRow
+from src.shared_kernel.domain.pagination import PageRequest
 from src.tenancy.infrastructure.scoped import ScopedRepository
 
 
@@ -10,6 +11,13 @@ class SqlOpaPolicies(ScopedRepository):
 
     def all(self) -> list[OpaPolicyRow]:
         return self._query().order_by(OpaPolicyRow.name).all()
+
+    def page(self, request: PageRequest) -> list[OpaPolicyRow]:
+        """By name, unique in a workspace: the cursor is the last name seen."""
+        query = self._query()
+        if request.cursor:
+            query = query.filter(OpaPolicyRow.name > request.cursor)
+        return query.order_by(OpaPolicyRow.name).limit(request.limit + 1).all()
 
     def enabled(self) -> list[OpaPolicyRow]:
         return [row for row in self.all() if row.enabled]

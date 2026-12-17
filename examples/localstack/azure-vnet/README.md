@@ -11,7 +11,7 @@ this creates none).
 
 ```mermaid
 flowchart LR
-  SLD[SLD worker] -->|service principal| RG[Resource group]
+  worker[kiboUp Stacks worker] -->|service principal| RG[Resource group]
   RG --> VNET[VNet 10.90.0.0/16]
   VNET --> SNET[Subnet default 10.90.0.0/24]
 ```

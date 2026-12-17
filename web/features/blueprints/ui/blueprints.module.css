@@ -1,0 +1,141 @@
+/* The gallery: a big title, round controls and wide covers on a three-column grid. */
+.page { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 40px; }
+.intro { max-width: 420px; }
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 4.2vw, 48px);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.lead { margin: 16px 0 0; font-size: 16px; line-height: 24px; color: var(--muted-foreground); }
+
+.tools { display: flex; flex: 0 1 372px; align-items: center; gap: 10px; align-self: flex-start; min-width: 0; }
+.tools > :first-child { flex: 1; min-width: 0; }
+.tools input { height: 38px; border-radius: 999px; background: var(--card); font-size: 14px; }
+
+/* Doubled to win over .sld-btn, which links wear so no theme restyles them as text. */
+.pill.pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font: 500 14px/1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.pill.pill:hover { background: var(--muted); }
+.pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pill:disabled { cursor: default; opacity: 0.6; }
+.pill.primary { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.pill.primary:hover { background: var(--primary); opacity: 0.88; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--foreground); }
+.card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.text { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.name {
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted-foreground);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Covers are black in both themes; a workflow's shows its steps on the page's colours. */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 9%, 44px);
+  aspect-ratio: 448 / 235;
+  background: #000;
+  color: #fff;
+}
+.cover :global(svg), .cover img { width: clamp(52px, 17%, 72px); height: auto; }
+.cover > * { flex: none; }
+.cover > span { display: contents; }
+.plus { width: 18px !important; color: #8f8f8f; }
+.steps { zoom: 1.25; background: var(--muted); color: var(--foreground); padding: 0 12px; }
+.steps > span { display: flex; justify-content: center; flex-shrink: 1; }
+/* Helm's navy and Next.js's black cannot be seen on black. */
+.white :global(svg) { filter: brightness(0) invert(1); }
+.large { border-radius: 6px; }
+
+.group { margin: 0 0 20px; padding: 0; border: 0; }
+.group legend { padding: 8px 0; font-size: 14px; font-weight: 600; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.option input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); }
+
+.detail { display: grid; grid-template-columns: minmax(0, 736px) minmax(0, 240px); gap: 24px 48px; justify-content: center; }
+.detail > header { grid-column: 1 / -1; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; font-size: 14px; color: var(--muted-foreground); text-decoration: none; }
+.back:hover { color: var(--foreground); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.error { margin: 16px 0 0; font-size: 14px; color: var(--destructive); }
+.facts { display: flex; flex-direction: column; gap: 20px; margin: 0; font-size: 14px; }
+.facts dt { margin-bottom: 6px; color: var(--foreground); }
+.facts dd { margin: 0; line-height: 21px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.facts a { color: inherit; }
+.facts a:hover { color: var(--foreground); }
+.body { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; font-size: 16px; line-height: 24px; }
+.body h2 { margin: 0; font-family: var(--font-sans); font-size: 32px; font-weight: 450; line-height: 40px; letter-spacing: -0.045em; }
+.body ul { margin: 0; padding-left: 20px; list-style: disc; }
+.body li { padding: 3px 0; }
+
+@media (max-width: 860px) {
+  .page { gap: 40px; }
+  .tools { flex: 1 1 100%; }
+  .detail { grid-template-columns: minmax(0, 1fr); }
+}

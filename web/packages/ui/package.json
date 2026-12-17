@@ -22,6 +22,7 @@
     "./chart": "./src/chart.tsx",
     "./chart-palettes": "./src/chart-palettes.ts",
     "./icon-button": "./src/icon-button.tsx",
+    "./use-reveal": "./src/use-reveal.ts",
     "./confirm-dialog": "./src/confirm-dialog.tsx",
     "./sidebar": "./src/sidebar.tsx",
     "./page-header": "./src/page-header.tsx",

@@ -25,7 +25,7 @@ ACCOUNT = SimpleNamespace(id=1, squad="s", environment="dev")
     [
         lambda db: run.start_iac_scan(WorkerScanDesk(db), STACK, "checkov", "ana"),
         lambda db: run.start_account_scan(WorkerScanDesk(db), "aws", ACCOUNT, "ana"),
-        lambda db: run.run_account_scan_now(WorkerScanDesk(db), 1, "ana"),
+        lambda db: run.run_account_scan_now(WorkerScanDesk(db), "aws", 1, "ana"),
         lambda db: run_policy_now(PolicyRunner(db), 1, "ana"),
         lambda db: CeleryInventoryQueue().listing({}),
     ],

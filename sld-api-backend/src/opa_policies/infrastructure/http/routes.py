@@ -7,7 +7,7 @@ from collections import defaultdict, deque
 from time import monotonic
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Request, Response, status
+from fastapi import APIRouter, HTTPException, Path, Query, Request, Response, status
 
 from src.opa_policies.application import manage
 from src.opa_policies.application.dto import (
@@ -20,8 +20,10 @@ from src.opa_policies.application.dto import (
 from src.opa_policies.application.engine_sync import try_draft
 from src.opa_policies.domain.examples import EXAMPLES
 from src.opa_policies.infrastructure.sql_policies import SqlOpaPolicies
+from src.shared_kernel.application.pagination import PageOut, PageQuery
 from src.shared_kernel.domain.clock import utc_iso
 from src.shared_kernel.domain.errors import NotFoundError
+from src.shared_kernel.domain.pagination import Page
 from src.shared_kernel.infrastructure.http import DbSession, error_responses
 from src.tenancy.domain.workspace import WorkspaceContext, parse_workspace_id
 from src.tenancy.infrastructure.http.context import requires
@@ -88,8 +90,14 @@ def _actor(context: WorkspaceContext) -> str:
 
 
 @router.get("/opa-policies", operation_id="list_opa_policies", summary="The workspace's policies")
-def list_opa_policies(context: Reader, db: DbSession) -> list[OpaPolicyOut]:
-    return [_out(row) for row in _repo(db, context).all()]
+def list_opa_policies(
+    context: Reader, db: DbSession, query: Annotated[PageQuery, Query()]
+) -> PageOut[OpaPolicyOut]:
+    request = query.request()
+    page = Page.of(_repo(db, context).page(request), request, key_of=lambda row: row.name)
+    return PageOut[OpaPolicyOut](
+        items=[_out(row) for row in page.items], next_cursor=page.next_cursor
+    )
 
 
 @router.get("/opa-policies/{policy_id}", operation_id="get_opa_policy", summary="One policy")

@@ -68,3 +68,26 @@ def test_an_unknown_target_is_404(acme):
     body = {"action": "custodian", "cron": "0 3 * * *", "policy_id": 99999}
     assert acme["call"]("alice", "POST", "/schedules", body).status_code == 404
     assert acme["call"]("alice", "GET", f"/schedules/{uuid.uuid4()}").status_code == 404
+
+
+@pytest.mark.parametrize("provider", ["gcp", "azure", "kubernetes"])
+def test_an_account_scan_repeats_on_every_provider(acme, sqlite_db, monkeypatch, provider):
+    """Ids are unique per provider only: the schedule must scan the account it names."""
+    from types import SimpleNamespace
+
+    from src.cloud_accounts.infrastructure import v1_accounts
+    from src.scheduler.infrastructure import runner, sql_schedules
+
+    asked = []
+
+    def find(_db, wanted, legacy_id):
+        asked.append(wanted)
+        return SimpleNamespace(id=legacy_id, squad="*", environment="dev")
+
+    monkeypatch.setattr(v1_accounts, "find", find)
+    body = {"action": "security_scan", "cron": "0 5 * * *", "account_id": 1, "provider": provider}
+    made = acme["call"]("alice", "POST", "/schedules", body)
+    assert made.status_code == 201, made.text
+    assert made.json()["target_kind"] == f"scan_{provider}" and asked == [provider]
+    assert set(runner._RUNNERS) == set(runner._SCOPES)
+    assert f"scan_{provider}" in sql_schedules._FINDERS

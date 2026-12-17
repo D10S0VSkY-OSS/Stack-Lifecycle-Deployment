@@ -97,7 +97,6 @@ export const screens: Messages["screens"] = {
     creating: "A criar…",
     createUser: "Criar utilizador",
     editUser: "Editar {username}",
-    squadsExample: "pagamentos, web, *",
   },
   schedule: {
     title: "Schedule {id}",

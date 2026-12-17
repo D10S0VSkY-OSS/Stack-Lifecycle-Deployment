@@ -1,7 +1,7 @@
 import { pathId, pathKey } from "@/lib/path-id";
 import { projectSlugs, slugOf } from "@/features/workspaces/lib/project-slugs";
-import { sld, sldAll, type Policy } from "@/lib/sld";
-import type { PolicyRun, PolicyTemplateWithParams } from "../types";
+import { sld, sldAll } from "@/lib/sld";
+import type { ListedPolicy, PolicyRun, PolicyTemplateWithParams } from "../types";
 
 /** A governance policy as /api/v2 answers it (`project` is the v1 squad string). */
 export interface GovernancePolicyV2 {
@@ -16,12 +16,13 @@ export interface GovernancePolicyV2 {
   project_id: string | null;
   project: string;
   enabled: boolean;
+  last_run?: RunV2 | null;
 }
 
-type RunV2 = Omit<PolicyRun, "id" | "policy_id"> & { id: string; policy_id: string };
+export type RunV2 = Omit<PolicyRun, "id" | "policy_id"> & { id: string; policy_id: string };
 
 /** `squad` is the project's slug (the v1 squad only when unknown). */
-export const toPolicy = (p: GovernancePolicyV2, slugs = new Map<string, string>()): Policy => ({
+export const toPolicy = (p: GovernancePolicyV2, slugs = new Map<string, string>()): ListedPolicy => ({
   id: Number(p.id),
   name: p.name,
   template_key: p.template_key,
@@ -32,9 +33,10 @@ export const toPolicy = (p: GovernancePolicyV2, slugs = new Map<string, string>(
   region: p.region,
   squad: slugOf(slugs, p.project_id, p.project),
   enabled: p.enabled,
+  last_run: p.last_run ? toRun(p.last_run) : null,
 });
 
-const toRun = (r: RunV2): PolicyRun => ({ ...r, id: Number(r.id), policy_id: Number(r.policy_id) });
+export const toRun = (r: RunV2): PolicyRun => ({ ...r, id: Number(r.id), policy_id: Number(r.policy_id) });
 
 /** The create form's body in v2: the squad field names the project (slug). */
 export function policyBody(form: Record<string, unknown> & { squad?: unknown }) {
@@ -54,11 +56,12 @@ export function governanceApi(ws: string) {
       return rows.map((row) => toPolicy(row, slugs));
     },
     create: (form: Record<string, unknown>) =>
-      sld(`${base()}/policies`, { method: "POST", body: JSON.stringify(policyBody(form)) }),
+      sld<GovernancePolicyV2>(`${base()}/policies`, { method: "POST", body: JSON.stringify(policyBody(form)) }),
     change: (id: number, body: Record<string, unknown>) =>
       sld(one(id), { method: "PATCH", body: JSON.stringify(body) }),
     path: one,
     run: (id: number) => sld(`${one(id)}/runs`, { method: "POST" }),
-    runs: async (id: number) => (await sldAll<RunV2>(`${one(id)}/runs`, 50, 50)).map(toRun),
+    remove: (id: number) => sld(one(id), { method: "DELETE" }),
+    runsPath: (id: number) => `${one(id)}/runs`,
   };
 }

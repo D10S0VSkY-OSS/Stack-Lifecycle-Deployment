@@ -1,6 +1,6 @@
 # Événements et webhooks
 
-Stack Lifecycle Deployment peut prévenir d'autres systèmes lorsqu'un deployment démarre, réussit ou échoue. Il couvre apply, destroy, plan et drift. D'autres systèmes peuvent aussi l'appeler pour exécuter une action.
+kiboUp Stacks peut prévenir d'autres systèmes lorsqu'un deployment démarre, réussit ou échoue. Il couvre apply, destroy, plan et drift. D'autres systèmes peuvent aussi l'appeler pour exécuter une action.
 
 ## Webhooks
 

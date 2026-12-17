@@ -2,9 +2,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pathKey } from "@/lib/path-id";
-import { sld } from "@/lib/sld";
+import { sld, sldAll } from "@/lib/sld";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 
-type Page<T> = { items: T[] };
 export type Binding = {
   id: string;
   role_id: string;
@@ -40,13 +40,13 @@ export const wsPath = (ws: string, rest: string) => `/api/v2/workspaces/${pathKe
 function useList<T>(ws: string | undefined, rest: string) {
   return useQuery({
     queryKey: ["v2", ws, rest],
-    queryFn: () => sld<Page<T>>(wsPath(ws ?? "", `${rest}?limit=200`)),
+    queryFn: () => sldAll<T>(wsPath(ws ?? "", rest)),
     enabled: Boolean(ws),
-    select: (page) => page.items,
   });
 }
 
-export const useMembers = (ws?: string) => useList<Member>(ws, "/members");
+export const useMembers = (ws?: string) =>
+  useInfiniteList<Member>(["v2", ws, "/members"], ws ? wsPath(ws, "/members") : "", (m) => m, { enabled: Boolean(ws) });
 export const useWorkspaceRoles = (ws?: string) => useList<Role>(ws, "/roles");
 
 export function usePermissions(ws?: string) {

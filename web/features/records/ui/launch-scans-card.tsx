@@ -1,18 +1,19 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, Card, Label } from "@sld/ui";
 import { useCloudAccounts, type Account } from "@/features/cloud-accounts/lib/api";
 import { useStacks } from "@/features/stacks/lib/queries";
-import { projectSlugs } from "@/features/workspaces/lib/project-slugs";
+import { useProjectSlugs } from "@/features/workspaces/lib/use-project-slugs";
 import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 import { useTranslations } from "@/lib/i18n-client";
 import { scansApi } from "../lib/scans-v2";
+import { DailyScan } from "./daily-scan";
 
 const SCANNABLE = ["aws", "gcp", "azure", "kubernetes"] as const;
-type Option = { value: string; label: string; ready: boolean };
+type Option = { value: string; label: string; ready: boolean; project: string };
 
 /** One option per binding, `provider:legacyId`; without an environment the API refuses it. */
 export function accountOptions(accounts: Account[], slugs: Map<string, string>, noEnv: string) {
@@ -25,7 +26,7 @@ export function accountOptions(accounts: Account[], slugs: Map<string, string>, 
           const where = b.all_projects ? "*" : (slugs.get(b.project_id ?? "") ?? "");
           const ready = Boolean(b.environment_id);
           const label = [a.name, where].filter(Boolean).join(" · ") + (ready ? "" : ` (${noEnv})`);
-          return { value: `${provider}:${b.legacy_id}`, label, ready };
+          return { value: `${provider}:${b.legacy_id}`, label, ready, project: b.all_projects ? "" : where };
         }),
       ),
   })).filter((group) => group.options.length > 0);
@@ -37,7 +38,7 @@ function AccountScan({ ws, onStarted }: { ws: string; onStarted: () => void }) {
   const copy = useTranslations("screens.scans");
   const names = useTranslations("cloudAccounts.providers");
   const accounts = useCloudAccounts(ws).data ?? [];
-  const { data: slugs } = useQuery({ queryKey: ["project-slugs", ws], queryFn: () => projectSlugs(ws), enabled: Boolean(ws) });
+  const slugs = useProjectSlugs(ws);
   const groups = accountOptions(accounts, slugs ?? new Map(), copy("noEnvironment"));
   const [picked, setPicked] = useState("");
   const scan = useMutation({
@@ -56,7 +57,7 @@ function AccountScan({ ws, onStarted }: { ws: string; onStarted: () => void }) {
           {copy("noAccounts")} <Link href="/providers">{copy("connect")}</Link>
         </p>
       ) : (
-        <div className="mt-auto flex items-stretch gap-3 [&>button]:h-auto">
+        <div className="flex items-stretch gap-3 [&>button]:h-auto">
           <select className={`${SELECT} flex-1`} id="sc-acc" onChange={(e) => setPicked(e.target.value)} value={picked}>
             <option value="">{copy("pickAccount")}</option>
             {groups.map((group) => (
@@ -74,6 +75,7 @@ function AccountScan({ ws, onStarted }: { ws: string; onStarted: () => void }) {
           </Button>
         </div>
       )}
+      {picked ? <DailyScan key={picked} target={picked} ws={ws} /> : null}
       {scan.isError ? <p className="text-sm text-destructive">{String(scan.error)}</p> : null}
       {scan.isSuccess ? <p className="text-sm" role="status">{copy("started")}</p> : null}
     </section>
@@ -89,7 +91,7 @@ function CodeScan({ ws, onStarted }: { ws: string; onStarted: () => void }) {
     <section className="flex flex-col gap-2">
       <Label htmlFor="sc-stack">{copy("iac")}</Label>
       <p className="text-sm text-muted-foreground">{copy("iacHelp")}</p>
-      <div className="mt-auto flex items-stretch gap-3 [&>button]:h-auto">
+      <div className="flex items-stretch gap-3 [&>button]:h-auto">
         <select className={`${SELECT} flex-1`} id="sc-stack" onChange={(e) => setStackId(e.target.value)} value={stackId}>
           <option value="">{copy("pickStack")}</option>
           {(stacks ?? []).map((s) => (

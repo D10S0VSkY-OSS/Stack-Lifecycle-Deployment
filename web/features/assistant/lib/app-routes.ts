@@ -13,7 +13,7 @@ export const APP_ROUTES = [
   "/stacks", "/stacks/import", "/stacks/{id}", "/stacks/{id}/import-infra",
   "/schedules", "/schedules/{id}", "/scans", "/scans/{id}", "/tasks", "/tasks/{key}",
   "/workflows", "/workflows/new", "/workflows/{id}", "/workflows/runs/{id}", "/members",
-  "/webhooks",
+  "/webhooks", "/blueprints", "/blueprints/{key}",
 ] as const; // prettier-ignore
 
 /** Query keys the board filters and the deployment panels read. */

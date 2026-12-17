@@ -35,7 +35,7 @@ export default function InvitationPage({ params }: { params: Promise<{ token: st
       ? t("failed")
       : t("loading");
   return (
-    <OnboardingFrame intro={intro} step={1} title={t("title")}>
+    <OnboardingFrame intro={intro} title={t("title")}>
       <div className="flex flex-col items-center gap-4">
         {invite && !failed ? (
           <>

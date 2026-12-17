@@ -2,7 +2,7 @@
 
 Pulumi YAML program (`runtime: yaml`, no language runtime needed) named
 `sld-localstack-sqs` that creates one SQS queue on LocalStack. It is deployed by
-SLD's `pulumi` engine. Pulumi state lives in a LocalStack S3 bucket, set by the
+kiboUp Stacks's `pulumi` engine. Pulumi state lives in a LocalStack S3 bucket, set by the
 stack's `backend_url` engine option, not by this file.
 
 ## Resources
@@ -44,12 +44,12 @@ flowchart LR
     Q -->|"output queueUrl"| O["queueUrl"]
 ```
 
-## Deploy on LocalStack with SLD
+## Deploy on LocalStack with kiboUp Stacks
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = pulumi-sqs`.
 
-1. Create a stack in SLD with the `pulumi` engine pointing at that repository,
+1. Create a stack in kiboUp Stacks with the `pulumi` engine pointing at that repository,
    branch `main`, project path `pulumi-sqs`, with the `backend_url` engine option
    set to a LocalStack S3 bucket.
 2. Create a deployment with the required config `queueName`.

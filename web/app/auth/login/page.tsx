@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AmbientBackground, Button, Input, Label } from "@sld/ui";
 import { BrandSpinner } from "@/features/shell/ui/brand-spinner";
 import { BrandArrow, BrandMark } from "@sld/ui/brand";
+import { SetupGate } from "@/features/onboarding/ui/setup-gate";
 import { SsoButtons } from "@/features/onboarding/ui/sso-buttons";
 import { LocaleSelect } from "@/features/shell/ui/locale-select";
 import { useLocaleControl, useTranslations } from "@/lib/i18n-client";
@@ -97,6 +98,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={null}>
+      <SetupGate />
       <LoginForm />
     </Suspense>
   );

@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     # API server  config
     API_V1_STR: str = "/api/v1"
     # Display/brand name (override with SLD_BRAND_NAME)
-    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "Stack Lifecycle Deployment")
+    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "kiboUp Stacks")
     PROJECT_NAME: str = f"API {BRAND_NAME}"
     DESCRIPTION: str = """
     OpenSource solution that defines and manages the complete lifecycle of resources used and provisioned into a cloud
@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     # NO insecure defaults for platform secrets — they are validated fail-closed
     # below (see _enforce_secure_config). Supply them via the environment / the
     # global .env (see play-with-sld/.env.example).
+    PUBLIC_URL: str = os.getenv("SLD_SSO_WEB_URL", "")  # where people open the portal
     SECRET_KEY: str = os.getenv("SLD_SECRET_KEY", "")
     ALGORITHM: str = "HS256"
     # 60 minutes * 24 hours * 8 days = 8 days

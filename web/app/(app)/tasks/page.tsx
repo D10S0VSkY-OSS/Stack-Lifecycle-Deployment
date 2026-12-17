@@ -21,7 +21,7 @@ const ACTION_VARIANT: Record<string, "default" | "secondary" | "destructive"> = 
 
 export default function TasksPage() {
   const ws = useWorkspaces().current?.slug ?? "";
-  const list = useInfiniteList<TaskV2, TaskRow>(["tasks-pages", ws], tasksPath(ws), toTaskRow, Boolean(ws));
+  const list = useInfiniteList<TaskV2, TaskRow>(["tasks-pages", ws], tasksPath(ws), toTaskRow, { enabled: Boolean(ws) });
   const { items: data, isLoading } = list;
   const col = useTranslations("columns");
   const common = useTranslations("common");

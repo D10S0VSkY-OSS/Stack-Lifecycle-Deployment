@@ -39,7 +39,7 @@ function Header({ t }: { t: T }) {
     <header className={styles.header}>
       <a className={styles.brand} href="#top">
         <BrandMark size={26} />
-        <span><strong>Stack Lifecycle Deployment</strong><small>kiboUp</small></span>
+        <strong>kiboUp Stacks</strong>
       </a>
       <nav aria-label={t("nav.label")} className={styles.nav}>
         {NAV.map((id) => <a href={`#${id}`} key={id}>{t(`nav.${id}`)}</a>)}

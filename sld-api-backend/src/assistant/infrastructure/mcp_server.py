@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""SLD's MCP server as every runtime names it, and how its results read."""
+"""kiboUp Stacks's MCP server as every runtime names it, and how its results read."""
 
 from typing import Any
 
 Wire = dict[str, Any]
 SERVER = "sld"
 MCP_PREFIX = f"mcp__{SERVER}__"
-NO_TOOLS = "the assistant could not reach SLD's tools (check sld-mcp and the workspace assistant credential)"
+NO_TOOLS = "the assistant could not reach kiboUp Stacks's tools (check sld-mcp and the workspace assistant credential)"
 
 
 def result_text(content: Any) -> str:

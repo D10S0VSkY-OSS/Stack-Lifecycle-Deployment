@@ -5,6 +5,7 @@ import { ChevronRight, History } from "lucide-react";
 import { Badge } from "@sld/ui";
 import { Avatar } from "@sld/ui/avatar";
 import { useMemberAvatar } from "@/features/members/lib/avatar";
+import { useReveal } from "@sld/ui/use-reveal";
 import { EmptyState } from "@sld/ui/empty-state";
 import { useTranslations } from "@/lib/i18n-client";
 import { recentRuns, type ListedRun } from "../../lib/list-view";
@@ -53,15 +54,20 @@ function RunRow({ run, workflowName }: { run: ListedRun; workflowName: string })
   );
 }
 
-/** The latest runs of every workflow, newest first, each linking to its detail. */
+/** The runs of every workflow, newest first, each linking to its detail; more as you scroll. */
 export function RecentRuns({
   runs,
   workflowNames,
+  hasMore,
+  loadMore,
 }: {
   runs: ListedRun[];
+  hasMore: boolean;
+  loadMore: () => void;
   workflowNames: Map<number, string>;
 }) {
   const t = useTranslations("workflowList");
+  const { limit, sentinel, pending } = useReveal(runs.length, { hasMore, onEndReached: loadMore });
   return (
     <section aria-labelledby="wf-runs" className={list.section}>
       <h2 className={list.sectionTitle} id="wf-runs">
@@ -75,7 +81,7 @@ export function RecentRuns({
         />
       ) : (
         <ul className={styles.list}>
-          {recentRuns(runs).map((run) => (
+          {recentRuns(runs, limit).map((run) => (
             <RunRow
               key={run.id}
               run={run}
@@ -84,6 +90,7 @@ export function RecentRuns({
           ))}
         </ul>
       )}
+      {pending ? <div aria-hidden className="h-px" ref={sentinel} /> : null}
     </section>
   );
 }

@@ -1,12 +1,11 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { sld } from "@/lib/sld";
+import { sld, sldAll } from "@/lib/sld";
 import { pathKey } from "@/lib/path-id";
 import { WORKSPACES_KEY, type Workspace } from "@/features/workspaces/lib/use-workspaces";
 
-type Page<T> = { items: T[] };
-export type Project = { id: string; slug: string; name: string };
+export type Project = { id: string; slug: string; squad: string; name: string };
 export type Environment = { id: string; slug: string; name: string; project_id: string | null };
 
 const v2 = (ws: string, rest: string) => `/api/v2/workspaces/${pathKey(ws)}${rest}`;
@@ -34,18 +33,16 @@ export function useCreateWorkspace() {
 export function useProjects(ws: string | undefined) {
   return useQuery({
     queryKey: ["v2", ws, "projects"],
-    queryFn: () => sld<Page<Project>>(v2(ws ?? "", "/projects?limit=200")),
+    queryFn: () => sldAll<Project>(v2(ws ?? "", "/projects")),
     enabled: Boolean(ws),
-    select: (page) => page.items,
   });
 }
 
 export function useEnvironments(ws: string | undefined) {
   return useQuery({
     queryKey: ["v2", ws, "environments"],
-    queryFn: () => sld<Page<Environment>>(v2(ws ?? "", "/environments?limit=200")),
+    queryFn: () => sldAll<Environment>(v2(ws ?? "", "/environments")),
     enabled: Boolean(ws),
-    select: (page) => page.items,
   });
 }
 
@@ -55,8 +52,8 @@ export function useCreateProject(ws: string | undefined) {
   return useMutation({
     mutationFn: async ({ name, environments }: { name: string; environments: string[] }) => {
       await sld(v2(ws ?? "", "/projects"), { method: "POST", body: JSON.stringify({ name }) });
-      const existing = await sld<Page<Environment>>(v2(ws ?? "", "/environments?limit=200"));
-      const have = new Set(existing.items.filter((e) => !e.project_id).map((e) => e.slug));
+      const existing = await sldAll<Environment>(v2(ws ?? "", "/environments"));
+      const have = new Set(existing.filter((e) => !e.project_id).map((e) => e.slug));
       for (const env of environments.filter((e) => !have.has(e))) {
         await sld(v2(ws ?? "", "/environments"), {
           method: "POST",

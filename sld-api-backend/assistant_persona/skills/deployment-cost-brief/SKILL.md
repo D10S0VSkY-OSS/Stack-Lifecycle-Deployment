@@ -4,7 +4,7 @@ description: "Brief the estimated monthly cost of deployments by squad, stack an
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [SLD, Cost, FinOps]
+  tags: [kiboUp Stacks, Cost, FinOps]
 ---
 
 # Deployment cost brief

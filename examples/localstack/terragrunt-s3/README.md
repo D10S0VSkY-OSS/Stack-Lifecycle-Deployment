@@ -2,7 +2,7 @@
 
 Terragrunt single-unit stack wrapping a Terraform module that creates one S3
 bucket named `<bucket_prefix>-logs`. `terragrunt.hcl` has no `remote_state` block:
-SLD injects its own http backend. Deployment variables arrive as `TF_VAR_*`; the
+kiboUp Stacks injects its own http backend. Deployment variables arrive as `TF_VAR_*`; the
 `inputs` in `terragrunt.hcl` are the defaults. The provider is LocalStack only
 (dummy keys, path-style S3, checks skipped, endpoints for dynamodb, iam, lambda,
 logs, s3, sqs and sts overridden).
@@ -41,12 +41,12 @@ flowchart LR
     B -->|"output logs_bucket"| O["logs_bucket"]
 ```
 
-## Deploy on LocalStack with SLD
+## Deploy on LocalStack with kiboUp Stacks
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = terragrunt-s3`.
 
-1. Create a stack in SLD with the Terragrunt engine pointing at that repository,
+1. Create a stack in kiboUp Stacks with the Terragrunt engine pointing at that repository,
    branch `main`, project path `terragrunt-s3`.
 2. Create a deployment with the required variable `bucket_prefix` (and optionally
    `team`).

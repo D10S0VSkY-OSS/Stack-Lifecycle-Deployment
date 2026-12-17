@@ -28,8 +28,10 @@ export function scansApi(ws: string) {
     body: JSON.stringify(body),
   });
   return {
+    /** Severity counts only: the findings come with one scan. */
+    listPath: () => `${base()}/scans?brief=true`,
     list: async (max = 500) => {
-      const [rows, slugs] = await Promise.all([sldAll<ScanV2>(`${base()}/scans`, 200, max), projectSlugs(ws)]);
+      const [rows, slugs] = await Promise.all([sldAll<ScanV2>(`${base()}/scans?brief=true`, 200, max), projectSlugs(ws)]);
       return rows.map((row) => toScan(row, slugs));
     },
     get: async (id: string | number) => toScan(await sld<ScanV2>(`${base()}/scans/${pathId(String(id))}`)),

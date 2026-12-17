@@ -4,7 +4,7 @@ description: "Explain cloud spend against budgets and find savings, with evidenc
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [SLD, FinOps, Cost]
+  tags: [kiboUp Stacks, FinOps, Cost]
 ---
 
 # FinOps
@@ -25,5 +25,5 @@ less. Read-only: you estimate and recommend; nobody's resources are changed by y
    (`/schedules`).
 
 Answer: total and trend first, the top three cost drivers with figures, then savings
-ordered by estimated monthly amount, each with the step to take in SLD (budget, cost rule,
+ordered by estimated monthly amount, each with the step to take in kiboUp Stacks (budget, cost rule,
 schedule, or a variable to change in the stack). Say when a figure is an estimate.

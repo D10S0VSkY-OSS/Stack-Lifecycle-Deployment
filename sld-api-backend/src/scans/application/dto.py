@@ -15,6 +15,7 @@ _STRICT = ConfigDict(extra="forbid")
 
 
 class ScanQuery(PageQuery):
+    brief: bool = Field(default=False, description="only the severity counts, no findings")
     target: str | None = Field(default=None, max_length=150, description="only this stack's")
 
 
@@ -71,6 +72,17 @@ class AccountScanCreate(BaseModel):
 
 # Long prose per finding; dropped by `brief` so a large scan fits an assistant's context.
 _PROSE = ("risk", "remediation")
+
+
+def counts_only(summary: str | None) -> str | None:
+    """The summary without its findings: a list of scans would carry megabytes of them."""
+    try:
+        data = json.loads(summary or "")
+    except ValueError:
+        return summary
+    if not isinstance(data, dict):
+        return summary
+    return json.dumps({k: v for k, v in data.items() if k != "findings"})
 
 
 def narrow_summary(summary: str | None, severity: str | None, brief: bool) -> str | None:

@@ -14,11 +14,13 @@ import { useTranslations } from "@/lib/i18n-client";
 import { useRoleCopy } from "@/features/admin/lib/role-copy";
 import { useRoles } from "@/features/admin/lib/use-roles";
 import { CreateUserCard, EditUserCard } from "@/features/admin/ui/user-cards";
-import { platformApi } from "@/features/admin/lib/platform-api";
+import { platformApi, toUser, type PlatformUser } from "@/features/admin/lib/platform-api";
+import { ALL } from "@/features/workspaces/ui/project-picker";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 
 const PENDING_KEY = ["users", "pending"] as const;
 
-function UsersHeader({ users }: { users: SldUser[] }) {
+function UsersHeader() {
   const t = useTranslations("admin");
   const common = useTranslations("common");
   const s = useTranslations("screens.users");
@@ -31,7 +33,7 @@ function UsersHeader({ users }: { users: SldUser[] }) {
           {t("pending.link")} {pending ? `(${String(pending)})` : ""}
         </Link>
         <Link className="sld-btn sld-btn-outline" href="/account">{t("users.account")}</Link>
-        <Button onClick={() => exportCsv("users.csv", users)} variant="outline">
+        <Button onClick={() => void platformApi.users().then((users) => exportCsv("users.csv", users))} variant="outline">
           {common("exportCsv")}
         </Button>
       </div>
@@ -68,10 +70,7 @@ function DeactivateUserDialog({ user, onClose }: { user: SldUser | null; onClose
 
 export default function UsersPage() {
   const tp = useTranslations("projectTerm");
-  const { data, isLoading } = useQuery({
-    queryKey: ["users"],
-    queryFn: platformApi.users,
-  });
+  const list = useInfiniteList<PlatformUser, SldUser>(["users", "pages"], platformApi.usersPath, toUser);
   const { data: roles } = useRoles();
   const copy = useRoleCopy();
   const t = useTranslations("admin.users");
@@ -81,11 +80,11 @@ export default function UsersPage() {
   const roleLabel = (key: string) => copy(roles?.find((r) => r.key === key) ?? { key }).label;
   const [deactivating, setDeactivating] = useState<SldUser | null>(null);
   const [editing, setEditing] = useState<SldUser | null>(null);
-  const search = useListSearch(data ?? [], (u) =>
+  const search = useListSearch(list.items, (u) =>
     [u.username, u.fullname, u.email, ...u.squad, ...u.role.map(roleLabel)].join(" "),
   );
 
-  if (isLoading) {
+  if (list.isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
         <BrandSpinner size={40} />
@@ -95,7 +94,7 @@ export default function UsersPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <UsersHeader users={data ?? []} />
+      <UsersHeader />
       <HubTabs active="users" hub="admin" />
       {editing ? (
         <EditUserCard key={editing.id} onClose={() => setEditing(null)} user={editing} />
@@ -125,7 +124,7 @@ export default function UsersPage() {
           {
             key: "squad",
             header: tp("labelPlural"),
-            render: (u) => <span className="font-mono text-xs">{u.squad.join(", ") || "—"}</span>,
+            render: (u) => <span className="font-mono text-xs">{u.squad.map((slug) => (slug === ALL ? tp("picker.all") : slug)).join(", ") || "—"}</span>,
           },
           {
             key: "is_active",
@@ -153,6 +152,8 @@ export default function UsersPage() {
         data={search.shown}
         emptyLabel={s("empty")}
         getRowKey={(u) => u.id}
+        hasMore={list.hasMore}
+        onEndReached={list.loadMore}
         hoverable
       />
       <DeactivateUserDialog onClose={() => setDeactivating(null)} user={deactivating} />

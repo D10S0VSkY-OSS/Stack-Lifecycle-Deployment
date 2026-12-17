@@ -4,7 +4,7 @@ description: "Review a deployment's plan or drift: what changes, what is destroy
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [SLD, Plan, Drift]
+  tags: [kiboUp Stacks, Plan, Drift]
 ---
 
 # Plan and drift review
@@ -20,9 +20,9 @@ Use when someone asks what a plan will do, whether it is safe to apply, or why a
 3. Flag high-risk changes: databases, storage buckets, networks (VPC, subnets,
    gateways), IAM and security groups, DNS, anything in a `prod` environment.
 4. For drift, compare `/deployments/{deployment_id}/state` (the recorded state)
-   with the plan: changes made outside SLD show up as updates back to the code.
+   with the plan: changes made outside kiboUp Stacks show up as updates back to the code.
    Say whether applying would overwrite a manual change.
-5. If the deployment is protected or needs approval, say who must act in SLD.
+5. If the deployment is protected or needs approval, say who must act in kiboUp Stacks.
 
 Answer: the verdict first (safe to apply / review first / do not apply), then the
 counts, the destroys and replaces one per line, and one next step (approve, fix the

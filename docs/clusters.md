@@ -19,7 +19,7 @@ commands:
 | CA certificate | PEM, 1 to 5 certificates. The server must chain to it; the system CAs are not used. |
 | Token | Bearer token of a service account. It is stored sealed (`SLD_SECRET_VAULT`) and never returned. Changing the server or the CA needs the token again. |
 
-The token's RBAC decides what SLD can do. A read-only role (`view` plus
+The token's RBAC decides what kiboUp Stacks can do. A read-only role (`view` plus
 `list` on secrets for Helm releases) is enough for the read tabs. Scale, restart,
 delete pod and apply need write verbs on those objects.
 
@@ -66,9 +66,9 @@ written to the activity log.
   lacks reads as "not installed".
 - **Secrets and config maps:** key names only; values never leave the API.
 - **Helm releases:** read from Helm's release secrets. Only the chart name, version
-  and app version come out of them, never the values. A release SLD deployed carries
+  and app version come out of them, never the values. A release kiboUp Stacks deployed carries
   the label `sld-deployment` and links to its deployment; the others read "Outside
-  SLD". Charts are deployed from a stack, never from this page.
+  kiboUp Stacks". Charts are deployed from a stack, never from this page.
 - **Usage:** read from `metrics.k8s.io`, when a metrics server runs.
 - **Add-ons:** detected by the API group they serve or by the workload they run
   (`src/clusters/domain/catalog.py`): node autoscaling, DNS, certificates, secret

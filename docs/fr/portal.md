@@ -6,13 +6,14 @@
 | --- | --- |
 | Deployments | Plan, apply, destroy et vérification du drift. Chacun garde son log, son coût estimé et son historique. |
 | Stacks | Enregistrer les dossiers Git qui peuvent être déployés, et choisir quels projets peuvent les utiliser. |
+| [Blueprints](blueprints.md) | Choisir un modèle prêt à l'emploi, remplir son formulaire et le déployer. |
 | [Workflows](workflows.md) | Déployer plusieurs stacks dans l'ordre, avec des approbations. |
 | Planifications | Lancer un deployment, une vérification de drift, une politique ou un scan selon un calendrier. |
 | Fournisseurs | Connecter des comptes cloud, des clusters et des serveurs. |
 | [Kubernetes](clusters.md) | Voir et gérer ce qui tourne dans Kubernetes. |
 | Intégrations | Conserver les tokens de GitHub, GitLab, Jira et d'autres. Les dépôts privés les utilisent. |
-| Scans (Pro) | Vérifier le code de vos stacks et la posture de vos comptes cloud. |
-| Gouvernance (Pro) | Repérer les ressources risquées ou gaspilleuses. Une politique qui détecte ne fait que lire ; une qui applique effectue des changements et demande un rôle qui l'autorise. |
+| Scans (Pro) | Vérifier le code de vos stacks et la posture de vos comptes cloud, une fois ou chaque jour. Un constat dont la correction est connue mène à sa règle. |
+| Gouvernance (Pro) | Surveiller un compte avec des règles prêtes à l'emploi, de sécurité ou de coût. Elles ne font que signaler jusqu'à ce que vous choisissiez de corriger, et une suppression demande de saisir le nom du compte. Corriger exige un rôle qui l'autorise. |
 | FinOps | Comparer les budgets aux dépenses et examiner les économies possibles. |
 
 ## Rôles

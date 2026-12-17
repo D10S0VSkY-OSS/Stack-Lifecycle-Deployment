@@ -7,6 +7,7 @@ import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 import { useTranslations } from "@/lib/i18n-client";
 import { pathKey } from "@/lib/path-id";
 import { sld } from "@/lib/sld";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 import type { OpaExample, OpaPolicy } from "../types";
 import { OpaPolicyEditor } from "./opa-policy-editor";
 
@@ -17,11 +18,7 @@ export function OpaPolicies() {
   const slug = useWorkspaces().current?.slug;
   const base = slug ? `/api/v2/workspaces/${pathKey(slug)}` : "";
   const [editing, setEditing] = useState<OpaPolicy | "new" | null>(null);
-  const policies = useQuery({
-    queryKey: ["opa-policies", base],
-    queryFn: () => sld<OpaPolicy[]>(`${base}/opa-policies`),
-    enabled: Boolean(base),
-  });
+  const policies = useInfiniteList<OpaPolicy>(["opa-policies", base], `${base}/opa-policies`, (p) => p, { enabled: Boolean(base) });
   const examples = useQuery({
     queryKey: ["opa-examples", base],
     queryFn: () => sld<OpaExample[]>(`${base}/opa-policy-examples`),
@@ -97,9 +94,11 @@ export function OpaPolicies() {
             ),
           },
         ]}
-        data={policies.data ?? []}
+        data={policies.items}
         emptyLabel={t("empty")}
         getRowKey={(p) => p.id}
+        hasMore={policies.hasMore}
+        onEndReached={policies.loadMore}
       />
     </div>
   );

@@ -10,7 +10,7 @@ import { TermPicker } from "@/features/workspaces/ui/term-picker";
 import { useCreateWorkspace } from "../lib/api";
 import { SLUG_PATTERN, slugFrom } from "../lib/slug";
 
-/** Step 1: name → slug (editable); the new workspace becomes the active one. */
+/** Name → slug (editable); the new workspace becomes the active one. */
 export function CreateWorkspaceForm() {
   const t = useTranslations("onboarding.workspace");
   const router = useRouter();
@@ -25,7 +25,7 @@ export function CreateWorkspaceForm() {
     event.preventDefault();
     create.mutate(
       { name: name.trim(), slug: shownSlug, project_term: termBody(term) },
-      { onSuccess: () => router.push("/onboarding/project") },
+      { onSuccess: () => router.push("/onboarding/start") },
     );
   };
   return (

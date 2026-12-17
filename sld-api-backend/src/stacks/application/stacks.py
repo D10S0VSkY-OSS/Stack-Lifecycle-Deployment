@@ -65,11 +65,17 @@ def _legacy(fields: dict, squads: list[str]) -> v1.StackCreate:
     return v1.StackCreate(**fields, squad_access=squads)
 
 
-def create_stack(repo, context, find_project, register, data: StackCreate) -> StackOut:
+def check_new(repo, context, find_project, data: StackCreate) -> list[str]:
+    """The v1 squads of a stack the caller may register under a free name."""
     ids, squads = _squads(find_project, data.projects)
     _may_write(context, ids)
     if repo.named(data.name) is not None:
         raise ConflictError("a stack with that name exists", "STACK_NAME_TAKEN")
+    return squads
+
+
+def create_stack(repo, context, find_project, register, data: StackCreate) -> StackOut:
+    squads = check_new(repo, context, find_project, data)
     fields = data.model_dump(exclude={"name", "projects"}) | {"stack_name": data.name}
     return StackOut.of(register(_legacy(fields, squads), None))
 

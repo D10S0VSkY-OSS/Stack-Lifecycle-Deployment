@@ -1,4 +1,4 @@
-# Stack Lifecycle Deployment on Azure: one Container App per component, PostgreSQL Flexible Server and a
+# kiboUp Stacks on Azure: one Container App per component, PostgreSQL Flexible Server and a
 # Blob container for states.
 
 locals {

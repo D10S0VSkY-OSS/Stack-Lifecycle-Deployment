@@ -187,6 +187,11 @@ COVERED = {
         "git_repo": "https://example.com/r.git",
         "projects": [refs["project"]],
     },
+    "create_app": lambda refs: {
+        "template": "fastapi",
+        "name": "planted",
+        "projects": [refs["project"]],
+    },
     "get_stack": None,
     "update_stack": {"description": "taken over"},
     "delete_stack": None,

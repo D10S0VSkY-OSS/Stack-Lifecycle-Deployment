@@ -134,3 +134,12 @@ def test_a_large_scan_reads_back_by_severity_and_without_the_prose():
     assert narrowed["shown"] == 2 and narrowed["total_fail"] == 3
     assert narrow_summary(summary, None, False) == summary
     assert narrow_summary("not json", "high", True) == "not json"
+
+
+def test_a_brief_list_keeps_the_counts_and_drops_the_findings():
+    from src.scans.application.dto import counts_only
+
+    full = json.dumps({"severity": {"high": 2}, "findings": [{"check": "a"}], "error": None})
+    assert json.loads(counts_only(full)) == {"severity": {"high": 2}, "error": None}
+    assert counts_only(None) is None
+    assert counts_only("not json") == "not json"

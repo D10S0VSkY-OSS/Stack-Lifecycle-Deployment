@@ -1,11 +1,12 @@
 .tabs {
   display: flex;
   gap: 4px;
+  overflow: auto hidden;
   border-bottom: 1px solid var(--border);
 }
 
 .tab {
-  margin-bottom: -1px;
+  flex: none;
   padding: 8px 14px;
   border-bottom: 2px solid transparent;
   color: var(--muted-foreground) !important;

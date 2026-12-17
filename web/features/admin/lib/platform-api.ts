@@ -5,7 +5,7 @@ import type { Role, SettingItem } from "../types";
 /** Global rows for the platform admin: /api/v2/platform (ids come as strings). */
 const BASE = "/api/v2/platform";
 
-interface PlatformUser extends Omit<SldUser, "id"> {
+export interface PlatformUser extends Omit<SldUser, "id"> {
   id: string;
   pending: boolean;
 }
@@ -33,6 +33,7 @@ const pending = (id: number) => `${BASE}/pending-users/${pathId(String(id))}`;
 const role = (id: number) => `${BASE}/roles/${pathId(String(id))}`;
 
 export const platformApi = {
+  usersPath: `${BASE}/users`,
   users: async () => (await sldAll<PlatformUser>(`${BASE}/users`)).map(toUser),
   createUser: async (fields: Required<Omit<UserFields, "is_active">> & { password: string }) =>
     toUser(await send<PlatformUser>("POST", `${BASE}/users`, fields)),

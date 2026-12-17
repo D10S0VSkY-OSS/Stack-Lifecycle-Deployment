@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
+from src.scheduler.domain.actions import SCAN_KINDS
 from src.scheduler.infrastructure.models import Schedule, ScheduleRun
 from src.shared_kernel.domain.pagination import PageRequest
 from src.tenancy.infrastructure.scoped import ScopedRepository
@@ -94,14 +95,21 @@ def _policy(db: Session, target_id: int) -> Target | None:
     return Target("policy", row.id, row.squad, row.project_id) if row else None
 
 
-def _account(db: Session, target_id: int) -> Target | None:
-    from src.cloud_accounts.infrastructure import v1_accounts
+def _account_of(provider: str, kind: str):
+    def find(db: Session, target_id: int) -> Target | None:
+        from src.cloud_accounts.infrastructure import v1_accounts
 
-    row = v1_accounts.find(db, "aws", target_id)
-    return Target("scan_account", row.id, row.squad) if row else None
+        row = v1_accounts.find(db, provider, target_id)
+        return Target(kind, row.id, row.squad) if row else None
+
+    return find
 
 
-_FINDERS = {"deployment_id": _deployment, "policy_id": _policy, "account_id": _account}
+_FINDERS = {
+    "deployment_id": _deployment,
+    "policy_id": _policy,
+    **{kind: _account_of(provider, kind) for provider, kind in SCAN_KINDS.items()},
+}
 
 
 def find_target(db: Session, field: str, target_id: int) -> Target | None:

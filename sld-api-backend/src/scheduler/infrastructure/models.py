@@ -37,7 +37,7 @@ class Schedule(Base):
     # (also mirrored in target_id). Nullable now that schedules can target other
     # things (a governance/cost policy, a cloud account to scan).
     deploy_id = Column(Integer, index=True, nullable=True)
-    # What this schedule acts on: deploy | policy | scan_account.
+    # What this schedule acts on: deploy | policy | scan_* (domain/actions.py SCAN_KINDS).
     target_kind = Column(String(20), nullable=False, default="deploy")
     # The id of the target (deployment id, policy id, or cloud-account id).
     target_id = Column(Integer, nullable=True)

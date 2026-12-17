@@ -44,6 +44,9 @@ export interface SourceStack {
 }
 export interface SourceStacks { ref: string; stacks: SourceStack[] }
 
+/** An application to create; no owner: the account of the GitHub token. */
+export interface NewApp { template: string; name: string; owner: string; projects: string[] }
+
 /** The v2 answer in the shape the stack screens read; projects shown by slug, "*" = all. */
 export function toStack(row: StackV2, slugOf: Map<string, string>): StackRecord {
   const { name, project_ids, branch, description, tf_version, ...rest } = row;
@@ -87,6 +90,8 @@ export function stacksApi(ws: string) {
     },
     create: (payload: Record<string, unknown>) =>
       send("POST", `${base()}/stacks`, stackBody(payload, false)),
+    createApp: (app: NewApp) =>
+      sld<{ repository_url: string; stack: StackV2 }>(`${base()}/apps`, { method: "POST", body: JSON.stringify(app) }),
     update: (id: number, payload: Record<string, unknown>) => send("PATCH", one(id), stackBody(payload, true)),
     variables: (id: number | string) => sld<StackVariables>(`${one(id)}/variables`),
     /** Queues a static IaC scan (the admin's default scanner); one key per click. */

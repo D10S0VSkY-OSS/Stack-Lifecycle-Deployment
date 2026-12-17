@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button, Card, Input, Label, Select } from "@sld/ui";
 import type { SldUser } from "@/lib/sld";
-import { splitList } from "../lib/forms";
+import { ProjectPicker } from "@/features/workspaces/ui/project-picker";
 import { platformApi } from "../lib/platform-api";
 import { useRoleCopy } from "../lib/role-copy";
 import { useRoles } from "../lib/use-roles";
@@ -29,16 +29,17 @@ export function CreateUserCard() {
   const [fullname, setFullname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [squad, setSquad] = useState("");
+  const [squad, setSquad] = useState<string[]>([]);
   const [role, setRole] = useState("developer");
   const create = useMutation({
     mutationFn: () =>
-      platformApi.createUser({ username, fullname, email, password, squad: splitList(squad), role: [role] }),
+      platformApi.createUser({ username, fullname, email, password, squad, role: [role] }),
     onSuccess: () => {
       setUsername("");
       setFullname("");
       setEmail("");
       setPassword("");
+      setSquad([]);
       void qc.invalidateQueries({ queryKey: ["users"] });
     },
   });
@@ -73,7 +74,7 @@ export function CreateUserCard() {
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="u-squad">{tp("labelPlural")}</Label>
-          <Input id="u-squad" onChange={(e) => setSquad(e.target.value)} placeholder={copy("squadsExample")} value={squad} />
+          <ProjectPicker by="squad" id="u-squad" onChange={setSquad} value={squad} />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="u-role">{col("role")}</Label>
@@ -109,7 +110,7 @@ export function EditUserCard({ user, onClose }: { user: SldUser; onClose: () => 
   const qc = useQueryClient();
   const [fullname, setFullname] = useState(user.fullname ?? "");
   const [email, setEmail] = useState(user.email ?? "");
-  const [squad, setSquad] = useState(user.squad.join(", "));
+  const [squad, setSquad] = useState(user.squad);
   const [role, setRole] = useState(user.role[0] ?? "developer");
   const [active, setActive] = useState(user.is_active);
   const [password, setPassword] = useState("");
@@ -119,7 +120,7 @@ export function EditUserCard({ user, onClose }: { user: SldUser; onClose: () => 
         fullname,
         ...(email ? { email } : {}),
         is_active: active,
-        squad: splitList(squad),
+        squad,
         role: [role],
       });
       // Empty keeps the current password; a new one has its own call.
@@ -146,7 +147,7 @@ export function EditUserCard({ user, onClose }: { user: SldUser; onClose: () => 
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="eu-squad">{tp("labelPlural")}</Label>
-          <Input id="eu-squad" onChange={(e) => setSquad(e.target.value)} value={squad} />
+          <ProjectPicker by="squad" id="eu-squad" onChange={setSquad} value={squad} />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="eu-role">{col("role")}</Label>

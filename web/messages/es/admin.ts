@@ -97,7 +97,7 @@ export const admin = {
   skill: {
     title: "Skill de Claude + MCP",
     intro:
-      "Permite a Claude consultar SLD en solo lectura con tu API key. Descarga los dos ficheros, sustituye <YOUR_SLD_API_KEY> en .mcp.json y copia SKILL.md en ~/.claude/skills/sld-platform/.",
+      "Permite a Claude consultar kiboUp Stacks en solo lectura con tu API key. Descarga los dos ficheros, sustituye <YOUR_SLD_API_KEY> en .mcp.json y copia SKILL.md en ~/.claude/skills/sld-platform/.",
     downloadSkill: "Descargar SKILL.md",
     downloadMcp: "Descargar .mcp.json",
     readme: "Instrucciones",

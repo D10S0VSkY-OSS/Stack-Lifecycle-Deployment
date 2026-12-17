@@ -1,6 +1,6 @@
 /** Sign-in and first steps of a new workspace. */
 export const auth = {
-  title: "Stack Lifecycle Deployment",
+  title: "kiboUp Stacks",
   subtitle: "Accede con tu cuenta de la plataforma",
   username: "Usuario",
   password: "Contraseña",
@@ -16,8 +16,6 @@ export const auth = {
 };
 
 export const onboarding = {
-  steps: "Paso {current} de {total}",
-  skip: "Omitir por ahora",
   workspace: {
     title: "Crea tu workspace",
     intro: "Un workspace agrupa tus {terms}, cuentas cloud y equipo. Podrás invitar a más personas después.",
@@ -35,7 +33,6 @@ export const onboarding = {
     connect: "Conectar",
     connectTo: "Conectar {name}",
     connected: "{count, plural, one {# cuenta conectada} other {# cuentas conectadas}}",
-    start: "Ir al panel",
     cards: {
       aws: { name: "AWS", subtitle: "Amazon Web Services" },
       azure: { name: "Azure", subtitle: "Microsoft Azure" },
@@ -74,6 +71,5 @@ export const onboarding = {
     existing: "Ya tienes: {names}",
     create: "Crear {term}",
     failed: "No se ha podido crear {gender, select, f {la} other {el}} {term}.",
-    finish: "Ir al panel",
   },
 };

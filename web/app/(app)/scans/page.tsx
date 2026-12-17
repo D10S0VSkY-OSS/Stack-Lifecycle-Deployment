@@ -1,7 +1,6 @@
 "use client";
 
 import { HubTabs } from "@/features/shell/ui/hub-tabs";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "@/lib/i18n-client";
 import Link from "next/link";
 import { Badge, DataTable } from "@sld/ui";
@@ -12,7 +11,9 @@ import { LaunchScansCard } from "@/features/records/ui/launch-scans-card";
 import type { ScanResult } from "@/features/records/types";
 import { usePermissions } from "@/features/workspaces/lib/use-permissions";
 import { scanKind } from "@/features/records/lib/scan-model";
-import { scansApi } from "@/features/records/lib/scans-v2";
+import { scansApi, toScan, type ScanV2 } from "@/features/records/lib/scans-v2";
+import { useProjectSlugs } from "@/features/workspaces/lib/use-project-slugs";
+import { useInfiniteList } from "@/lib/use-infinite-list";
 import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 
 const STATUS_VARIANT: Record<string, "default" | "secondary" | "destructive"> = {
@@ -43,18 +44,17 @@ export default function ScansPage() {
   const kind = useTranslations("records.scans");
   const kindOf = (s: ScanResult) => kind(scanKind(s));
   const ws = useWorkspaces().current?.slug ?? "";
-  const { data, isLoading } = useQuery({
-    queryKey: ["scans", ws],
-    queryFn: () => scansApi(ws).list(),
-    enabled: Boolean(ws),
-    refetchInterval: 15_000,
-  });
+  const slugs = useProjectSlugs(ws);
+  const list = useInfiniteList<ScanV2, ScanResult>(
+    ["scans", "pages", ws], ws ? scansApi(ws).listPath() : "", (s) => toScan(s, slugs),
+    { enabled: Boolean(ws), refetchInterval: 15_000 },
+  );
   const can = usePermissions();
-  const search = useListSearch(data ?? [], (s) =>
+  const search = useListSearch(list.items, (s) =>
     [s.provider, kindOf(s), s.target, s.squad, s.environment, s.status].join(" "),
   );
 
-  if (isLoading) {
+  if (list.isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
         <BrandSpinner size={40} />
@@ -119,6 +119,8 @@ export default function ScansPage() {
         data={search.shown}
         emptyLabel={copy("empty")}
         getRowKey={(s) => s.id}
+        hasMore={list.hasMore}
+        onEndReached={list.loadMore}
         hoverable
       />
     </div>

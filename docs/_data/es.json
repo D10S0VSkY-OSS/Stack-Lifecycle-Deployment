@@ -10,7 +10,7 @@
   "install": "Instalar",
   "architecture": "Arquitectura",
   "license": "Código abierto con <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">licencia Apache 2.0</a>. Creado y mantenido por Diego Hernan La Falce.",
-  "title": "Stack Lifecycle Deployment: todo el ciclo de vida de tu infraestructura",
+  "title": "kiboUp Stacks: todo el ciclo de vida de tu infraestructura",
   "description": "Despliega, gobierna, protege y controla el gasto de tu infraestructura desde un portal en tus propias máquinas.",
   "nav": [
     [
@@ -82,6 +82,10 @@
         [
           "assistant",
           "Asistente"
+        ],
+        [
+          "blueprints",
+          "Blueprints"
         ],
         [
           "workflows",

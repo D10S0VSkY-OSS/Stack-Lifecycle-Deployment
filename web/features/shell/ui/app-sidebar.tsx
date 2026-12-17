@@ -26,7 +26,7 @@ function useFailedCount() {
   return countStages(useDeployStages(deploys)).failed;
 }
 
-/** The SLD mark or the workspace's own logo, with its platform name. */
+/** The kiboUp Stacks mark or the workspace's own logo, with its platform name. */
 function Brand() {
   const { branding, logoUrl: src } = useAppearance();
   const icon = src ? (
@@ -35,7 +35,7 @@ function Brand() {
   ) : (
     <BrandMark size={28} />
   );
-  return <SidebarBrand icon={icon} subtitle="kiboUp" title={branding.name ?? "SLD"} />;
+  return <SidebarBrand icon={icon} subtitle={branding.name ? "kiboUp Stacks" : undefined} title={branding.name ?? "kiboUp Stacks"} />;
 }
 
 export function AppSidebar({ nav }: { nav: readonly NavItem[] }) {

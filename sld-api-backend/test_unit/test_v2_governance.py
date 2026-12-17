@@ -185,3 +185,14 @@ def test_the_catalog_offers_gcp_and_azure(acme):
     templates = acme["call"]("alice", "GET", "/governance/templates").json()
     providers = {t["provider"] for t in templates}
     assert {"aws", "gcp", "azure"} <= providers
+
+
+def test_catalog_says_what_enforce_does_and_which_findings_it_fixes(acme):
+    items = acme["call"]("alice", "GET", "/governance/templates").json()
+    by_key = {t["key"]: t for t in items}
+    admin = by_key["gcp-open-admin-ports"]
+    # Off, never deleted: a person can turn the rule back on.
+    assert admin["fix"] == by_key["gcp-open-firewall"]["fix"] == "disable"
+    assert "compute_firewall_ssh_access_from_the_internet_allowed" in admin["scan_checks"]
+    assert all((t["fix"] is not None) == t["supports_enforce"] for t in items)
+    assert by_key["gcp-public-bucket"]["fix"] is None

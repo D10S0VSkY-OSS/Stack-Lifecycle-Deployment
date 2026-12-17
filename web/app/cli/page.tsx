@@ -37,7 +37,7 @@ export default function CliLoginPage() {
     ? t(decide.variables ? "approved" : "denied")
     : pending.isError || decide.isError ? t("failed") : t("intro");
   return (
-    <OnboardingFrame intro={intro} step={1} title={t("title")}>
+    <OnboardingFrame intro={intro} title={t("title")}>
       {!code || pending.isError ? (
         <form className="flex flex-col gap-3" onSubmit={submit}>
           <Label htmlFor={inputId}>{t("enter")}</Label>

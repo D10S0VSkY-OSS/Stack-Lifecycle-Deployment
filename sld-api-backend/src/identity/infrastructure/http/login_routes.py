@@ -4,14 +4,15 @@
 """Password sign-in and the first-user setup of /api/v2: public by necessity (the caller
 has no token yet); each route is declared in PUBLIC_V2 with its reason. Same rules as
 v1 had: the login throttle (429 with retry-after), the per-device token header, and a
-setup that only ever creates the configured first user, once."""
+setup that only ever creates the first user, while there is none."""
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from config.api import settings
 from src.identity.infrastructure.login_throttle import LoginThrottle, login_throttle
 from src.identity.infrastructure.password_login import throttled_login
+from src.identity.infrastructure.setup_code import accepts, setup_code
 from src.shared.security import deps
 from src.shared_kernel.infrastructure.http import DbSession, error_responses
 from src.users.infrastructure import repositories as crud_users
@@ -32,8 +33,18 @@ class TokenOut(BaseModel):
     access_token: str
 
 
+class SetupState(BaseModel):
+    needed: bool
+    code_required: bool = False
+
+
 class SetupIn(BaseModel):
+    username: str | None = Field(default=None, description="admin when left out")
     password: str
+    code: str | None = Field(
+        default=None,
+        description="from setup_code.py in the API container; a local install has none",
+    )
 
 
 class SetupOut(BaseModel):
@@ -53,27 +64,33 @@ def create_token(
     return TokenOut(**token)
 
 
+@router.get(SETUP_PATH, operation_id="get_setup", summary="Whether this install has no user yet")
+def get_setup(db: DbSession) -> SetupState:
+    needed = not crud_users.has_users(db)
+    return SetupState(needed=needed, code_required=needed and setup_code() is not None)
+
+
 @router.post(
     SETUP_PATH,
     status_code=status.HTTP_201_CREATED,
     operation_id="create_first_user",
-    summary="Create the first administrator; refused once it exists",
+    summary="Create the first administrator; refused once any user exists",
     responses=error_responses(400, 409),
 )
 def create_first_user(data: SetupIn, db: DbSession) -> SetupOut:
-    username = settings.INIT_USER.get("username")
+    crud_users.lock_first_user(db)
+    if crud_users.has_users(db):
+        raise HTTPException(status_code=409, detail="This install already has a user")
+    if not accepts(data.code):
+        raise HTTPException(status_code=403, detail="The setup code is not right")
+    username = data.username or settings.INIT_USER["username"]
     deps.validate_password(username, data.password)
-    if crud_users.get_user_by_username(db, username=username):
-        raise HTTPException(status_code=409, detail="Username already registered")
-    try:  # the username is unique: a concurrent setup loses on the insert
-        user = crud_users.create_init_user(db=db, password=data.password)
-    except Exception as err:
-        db.rollback()
-        raise HTTPException(status_code=409, detail="Username already registered") from err
+    user = crud_users.create_init_user(db=db, username=username, password=data.password)
     return SetupOut(id=str(user.id), username=user.username)
 
 
 PUBLIC = {
     ("POST", TOKEN_PATH): "password sign-in issues the caller's first credential",
+    ("GET", SETUP_PATH): "the sign-in page asks whether the first user is still missing",
     ("POST", SETUP_PATH): "a fresh install has no user to authenticate the first one",
 }

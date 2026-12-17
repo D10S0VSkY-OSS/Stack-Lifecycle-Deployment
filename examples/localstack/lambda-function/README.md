@@ -49,12 +49,12 @@ flowchart LR
     Z -->|"code"| F
 ```
 
-## Deploy on LocalStack with SLD
+## Deploy on LocalStack with kiboUp Stacks
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = lambda-function`.
 
-1. Create a stack in SLD (Terraform or OpenTofu engine) pointing at that
+1. Create a stack in kiboUp Stacks (Terraform or OpenTofu engine) pointing at that
    repository, branch `main`, project path `lambda-function`.
 2. Create a deployment with the required variable `function_name`; set
    `create_function` to true only if LocalStack has Docker access.

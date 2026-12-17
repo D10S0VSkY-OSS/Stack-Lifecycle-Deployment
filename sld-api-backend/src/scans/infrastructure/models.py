@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-import datetime
 
 from sqlalchemy import Column, DateTime, Integer, String, Text
 from sqlalchemy.dialects.mysql import MEDIUMTEXT
 
 from config.database import Base
+from src.shared_kernel.domain.clock import utc_now
 from src.shared_kernel.infrastructure.tenant import (
     environment_column,
     project_column,
@@ -41,5 +41,5 @@ class ScanResult(Base):
         nullable=True,
     )
     username = Column(String(50), nullable=True)
-    created_at = Column(DateTime, default=datetime.datetime.now())
+    created_at = Column(DateTime, default=utc_now)
     updated_at = Column(DateTime, nullable=True)

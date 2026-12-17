@@ -1,4 +1,4 @@
-# Stack Lifecycle Deployment, light edition: deploy, approve, schedule and keep state on one host.
+# kiboUp Stacks, light edition: deploy, approve, schedule and keep state on one host.
 # ./init.sh writes .env with strong secrets; compose.pro.yaml adds the Pro services.
 name: cloudstack
 

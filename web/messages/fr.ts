@@ -5,6 +5,7 @@ import { cloudAccounts } from "./fr/cloud-accounts";
 import { clusters } from "./fr/clusters";
 import { clouds } from "./fr/clouds";
 import { deploys } from "./fr/deploys";
+import { firstSteps, setup } from "./fr/first-steps";
 import { language } from "./fr/language";
 import { landing } from "./fr/landing";
 import { members } from "./fr/members";
@@ -13,9 +14,11 @@ import { auth, onboarding } from "./fr/onboarding";
 import { ops } from "./fr/ops";
 import { projectTerm } from "./fr/project-term";
 import { records } from "./fr/records";
+import { rules } from "./fr/rules";
 import { columns, screens } from "./fr/screens";
 import { stackForm } from "./fr/stack-form";
 import { stacks } from "./fr/stacks";
+import { blueprints } from "./fr/blueprints";
 import { webhooks } from "./fr/webhooks";
 import { workflowList } from "./fr/workflow-list";
 import { workflows } from "./fr/workflows";
@@ -42,7 +45,7 @@ export const fr: Messages = {
   auth,
   cliLogin: {
     title: "Connecter la CLI",
-    intro: "Un terminal demande à se connecter à SLD en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
+    intro: "Un terminal demande à se connecter à kiboUp Stacks en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
     code: "Code",
     from: "Demandé depuis",
     approve: "Approuver",
@@ -67,11 +70,15 @@ export const fr: Messages = {
   admin,
   appearance,
   workflows,
+  blueprints,
   webhooks,
   workflowList,
   ops,
   projectTerm,
   records,
+  rules,
+  setup,
+  firstSteps,
   columns,
   screens,
   landing,
@@ -372,6 +379,7 @@ export const fr: Messages = {
       administration: "Administration",
       overview: "Vue d'ensemble",
       deployments: "Deployments",
+      blueprints: "Blueprints",
       stacks: "Stacks",
       workflows: "Workflows",
       schedules: "Planifications",

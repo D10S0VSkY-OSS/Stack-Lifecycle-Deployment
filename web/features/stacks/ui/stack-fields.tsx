@@ -4,8 +4,7 @@ import type { ReactNode } from "react";
 import { Input, Label, Switch } from "@sld/ui";
 import { Listbox } from "@sld/ui/listbox";
 import { TagInput } from "@sld/ui/collection-inputs";
-import { useProjects } from "@/features/onboarding/lib/api";
-import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
+import { ALL, ProjectPicker } from "@/features/workspaces/ui/project-picker";
 import { useTranslations } from "@/lib/i18n-client";
 import { IAC_TYPES } from "../lib/engine-options";
 import { ENGINES } from "../lib/engines";
@@ -117,19 +116,13 @@ export function EngineFields(props: SectionProps & { source: FormSource }) {
 
 export function AccessFields({ form, set }: SectionProps) {
   const t = useTranslations("stacks.fields");
-  const input = useTranslations("stackForm.input");
   const help = useTranslations("stacks.fieldHelp");
-  const projects = useProjects(useWorkspaces().current?.slug).data ?? [];
-  const suggestions = ["*", ...projects.map((p) => p.slug)];
   return (
     <>
       <Field help={help("squad_access")} id="s-squad_access" label={t("squad_access")} wide>
-        <TagInput
+        <ProjectPicker
           id="s-squad_access"
-          onChange={(squads) => set("squad_access", squads.join(", "))}
-          placeholder={input("addTag")}
-          removeLabel={input("removeTag", { tag: "{tag}" })}
-          suggestions={suggestions}
+          onChange={(squads) => set("squad_access", squads.join(", ") || ALL)}
           value={list(form.squad_access)}
         />
       </Field>

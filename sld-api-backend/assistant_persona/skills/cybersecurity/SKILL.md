@@ -4,7 +4,7 @@ description: "Explain the security posture of accounts, clusters and code, and h
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [SLD, Security, Compliance, Kubernetes]
+  tags: [kiboUp Stacks, Security, Compliance, Kubernetes]
 ---
 
 # Cybersecurity

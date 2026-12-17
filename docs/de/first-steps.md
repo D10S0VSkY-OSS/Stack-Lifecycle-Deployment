@@ -4,18 +4,30 @@ Von einer leeren Installation bis zum ersten Deployment, in fünf Schritten.
 
 ## 1. Den Administrator anlegen
 
-Führe es im API-Container aus. Es fragt nach dem Passwort, und die Plattform verweigert es, sobald ein Administrator existiert.
+Öffne das Portal. Bei einer neuen Installation fordert es dich auf, den Administrator anzulegen, dem alles gehört. Danach führt dich eine Anleitung in fünf Schritten zum ersten Deployment. Die Seite schließt sich endgültig, sobald ein Benutzer existiert.
+
+Ohne Browser führst du es im API-Container aus. Es fragt nach dem Passwort und legt `admin` an.
 
 ```sh
 docker compose exec api python first_admin.py                              # Docker Compose
 kubectl -n cloudstack exec -it deploy/cloudstack-api -- python first_admin.py   # Kubernetes
 ```
 
-Melde dich als `admin` an.
+Läuft die Installation nicht auf `localhost`, fragt die Seite zusätzlich nach einem Code, damit dir niemand zuvorkommt. Frag ihn auf dem Server ab:
 
-## 2. Einen Workspace anlegen
+```sh
+docker compose exec api python -m src.identity.infrastructure.setup_code
+```
 
-Das Portal fragt beim ersten Mal danach. Ein Workspace enthält Projekte, und jedes Projekt hat Umgebungen, etwa `dev` und `prod`.
+Ohne Zugang zum Container leitest du ihn aus dem Geheimnis der Installation ab:
+
+```sh
+printf first-administrator | openssl dgst -sha256 -hmac "$SLD_SECRET_KEY" -r | cut -c1-20
+```
+
+## 2. Benenne dein Projekt
+
+Die Anleitung fragt danach: Ein Projekt fasst deine Deployments zusammen und hat Umgebungen wie `dev` und `prod`. Danach kannst du Git verbinden, das ist optional: Ein öffentliches Repository braucht nichts. Die folgenden Abschnitte sind dieselben Schritte, ohne die Anleitung.
 
 ## 3. Ein Konto verbinden
 

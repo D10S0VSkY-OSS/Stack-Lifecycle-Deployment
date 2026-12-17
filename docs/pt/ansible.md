@@ -1,7 +1,7 @@
 # Ansible via SSH
 
 Uma stack Ansible tem o nome `vps_…` e roda com uma **conta SSH** (Fornecedores → VPS (SSH)):
-host, porta, usuário, host key fixada e uma chave privada somente de escrita. O SLD grava a chave
+host, porta, usuário, host key fixada e uma chave privada somente de escrita. O kiboUp Stacks grava a chave
 e um `known_hosts` com essa única chave, e dá ao host o nome `server` no inventário.
 Se a host key não corresponder, a execução para; nada é aceito na primeira conexão.
 
@@ -42,5 +42,5 @@ da instância.
    implantada com as três variáveis acima, mais
    `instance_id = ${deployments.<id>.outputs.instance_id}`.
 
-O apply imprime `Hello world from SLD on instance i-…` e deixa
+O apply imprime `Hello world from kiboUp Stacks on instance i-…` e deixa
 `~/hello-from-sld.txt` no servidor.

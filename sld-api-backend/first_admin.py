@@ -12,6 +12,8 @@ import sys
 import urllib.error
 import urllib.request
 
+from src.identity.infrastructure.setup_code import setup_code
+
 URL = "http://localhost:8000/api/v2/setup"
 
 
@@ -22,7 +24,7 @@ def main() -> int:
         return 1
     request = urllib.request.Request(
         URL,
-        data=json.dumps({"password": password}).encode(),
+        data=json.dumps({"password": password, "code": setup_code()}).encode(),
         headers={"Content-Type": "application/json"},
     )
     try:

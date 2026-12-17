@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from src.scheduler.domain.actions import SCAN_KINDS
 from src.shared_kernel.application.pagination import PageQuery
 from src.shared_kernel.domain.clock import utc_iso
 
@@ -20,7 +21,11 @@ DEPLOY_ACTIONS = frozenset({"apply", "destroy", "plan", "drift", "power_off", "p
 TARGET_OF = {**dict.fromkeys(DEPLOY_ACTIONS, "deployment_id"), "custodian": "policy_id"}
 TARGET_OF["security_scan"] = "account_id"
 # a stored schedule's target_kind -> the same field
-FIELD_OF_KIND = {"deploy": "deployment_id", "policy": "policy_id", "scan_account": "account_id"}
+FIELD_OF_KIND = {
+    "deploy": "deployment_id",
+    "policy": "policy_id",
+    **{kind: kind for kind in SCAN_KINDS.values()},
+}
 
 
 class ScheduleQuery(PageQuery):
@@ -35,13 +40,24 @@ class ScheduleCreate(BaseModel):
     enabled: bool = True
     deployment_id: int | None = Field(default=None, description="for deployment actions")
     policy_id: int | None = Field(default=None, description="for custodian")
-    account_id: int | None = Field(default=None, description="AWS account, for security_scan")
+    account_id: int | None = Field(
+        default=None, description="cloud account or cluster binding, for security_scan"
+    )
+    provider: Literal["aws", "gcp", "azure", "kubernetes"] = Field(
+        default="aws", description="the account's provider, for security_scan"
+    )
 
     @model_validator(mode="after")
     def _one_target(self) -> ScheduleCreate:
         if getattr(self, TARGET_OF[self.action]) is None:
             raise ValueError(f"{self.action} needs {TARGET_OF[self.action]}")
         return self
+
+    def target_field(self) -> str:
+        """Which finder looks the target up; an account's says its provider."""
+        return (
+            SCAN_KINDS[self.provider] if self.action == "security_scan" else TARGET_OF[self.action]
+        )
 
     def target_id(self) -> int:
         return getattr(self, TARGET_OF[self.action])

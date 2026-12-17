@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 /** Appearance settings: presets, brand customisation and their checks. */
 export const appearance: Messages["appearance"] = {
   title: "Appearance",
-  intro: "How SLD looks: a starting theme and, on top of it, your brand.",
+  intro: "How kiboUp Stacks looks: a starting theme and, on top of it, your brand.",
   shared: "Saved in the workspace: all members see it.",
   readOnly:
     "Saved in the workspace: all members see it. Only people with permission to customise it can change it (owners by default).",
@@ -19,7 +19,7 @@ export const appearance: Messages["appearance"] = {
       kiboup: { name: "kiboUP", description: "Monochrome with a brand bar and violet accent." },
       minimal: { name: "Minimal", description: "Black and white, square corners, no decoration." },
       corporate: { name: "Corporate", description: "Sober: bone background, serif headings and dark green." },
-      embudo: { name: "Embudo", description: "SLD's classic: light grey, black ink and serif headings." },
+      embudo: { name: "Embudo", description: "kiboUp Stacks's classic: light grey, black ink and serif headings." },
     },
   },
   drawer: {
@@ -39,8 +39,8 @@ export const appearance: Messages["appearance"] = {
     logoHelp: "Shown in the sidebar instead of the default brand. PNG, JPEG or WebP, max. 2 MB.",
     logoPreview: "Logo preview",
     name: "Platform name",
-    namePlaceholder: "SLD",
-    nameHelp: "Replaces «SLD» in the sidebar and in the browser tab.",
+    namePlaceholder: "kiboUp Stacks",
+    nameHelp: "Replaces «kiboUp Stacks» in the sidebar and in the browser tab.",
     colours: "Brand colours",
     primary: "Primary colour",
     accent: "Accent colour",

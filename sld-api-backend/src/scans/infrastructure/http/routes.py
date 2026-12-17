@@ -22,6 +22,7 @@ from src.scans.application.dto import (
     IacScanCreate,
     ScanOut,
     ScanQuery,
+    counts_only,
     narrow_summary,
 )
 from src.scans.application.run import resolve_scanner, start_account_scan, start_iac_scan
@@ -62,6 +63,8 @@ def list_scans(
     rows = _scans(db, context, "scans:read").page(request.cursor, request.limit, query.target)
     page = Page.of(rows, request, key_of=lambda r: str(r.id))
     items = [ScanOut.of(r) for r in page.items if _readable(context, r)]
+    if query.brief:
+        items = [i.model_copy(update={"summary": counts_only(i.summary)}) for i in items]
     return PageOut[ScanOut](items=items, next_cursor=page.next_cursor)
 
 

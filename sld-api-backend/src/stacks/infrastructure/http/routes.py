@@ -37,12 +37,12 @@ Writer = Annotated[WorkspaceContext, requires_somewhere("stacks:write")]
 StackRef = Annotated[str, Path(max_length=20, description="stack id")]
 
 
-def _repo(db: Session, context: WorkspaceContext) -> SqlStacks:
+def scoped_stacks(db: Session, context: WorkspaceContext) -> SqlStacks:
     bind_workspace(db, context.workspace_id)  # squads and v1 helpers resolve through it
     return SqlStacks(db, context.workspace_id)
 
 
-def _wiring(db: Session, context: WorkspaceContext):
+def wiring(db: Session, context: WorkspaceContext):
     """(find a project by id or slug, register a v1 StackCreate as the caller)."""
     projects = SqlProjects(db, context.workspace_id)
     user = db.get(User, context.principal.user_id)
@@ -58,7 +58,7 @@ def _wiring(db: Session, context: WorkspaceContext):
 def list_stacks(
     context: Reader, db: DbSession, query: Annotated[StackQuery, Query()]
 ) -> PageOut[StackOut]:
-    return use_cases.list_stacks(_repo(db, context), context, query.request())
+    return use_cases.list_stacks(scoped_stacks(db, context), context, query.request())
 
 
 @router.post(
@@ -71,8 +71,8 @@ def list_stacks(
 def create_stack(
     data: StackCreate, context: Writer, db: DbSession, request: Request, response: Response
 ) -> StackOut:
-    repo = _repo(db, context)
-    created = use_cases.create_stack(repo, context, *_wiring(db, context), data)
+    repo = scoped_stacks(db, context)
+    created = use_cases.create_stack(repo, context, *wiring(db, context), data)
     record(db, context, [], f"Create Stack {created.name}")
     location = request.url_for("get_stack", **request.path_params, stack_id=created.id)
     response.headers["Location"] = str(location)
@@ -81,7 +81,7 @@ def create_stack(
 
 @router.get("/stacks/{stack_id}", operation_id="get_stack", summary="One stack")
 def get_stack(stack_id: StackRef, context: Reader, db: DbSession) -> StackOut:
-    return StackOut.of(use_cases.found(_repo(db, context), context, stack_id))
+    return StackOut.of(use_cases.found(scoped_stacks(db, context), context, stack_id))
 
 
 @router.patch(
@@ -90,8 +90,8 @@ def get_stack(stack_id: StackRef, context: Reader, db: DbSession) -> StackOut:
     summary="Change a stack; its variables are read again",
 )
 def update_stack(stack_id: StackRef, data: StackUpdate, context: Writer, db: DbSession) -> StackOut:
-    repo = _repo(db, context)
-    changed = use_cases.update_stack(repo, context, *_wiring(db, context), stack_id, data)
+    repo = scoped_stacks(db, context)
+    changed = use_cases.update_stack(repo, context, *wiring(db, context), stack_id, data)
     record(db, context, [], f"Update Stack {changed.name}")
     return changed
 
@@ -107,14 +107,14 @@ def delete_stack(stack_id: StackRef, context: Writer, db: DbSession) -> Response
     def used_by(name):
         return deployments.count_deploys_by_stack(db, name)
 
-    name = use_cases.delete_stack(_repo(db, context), context, stack_id, used_by)
+    name = use_cases.delete_stack(scoped_stacks(db, context), context, stack_id, used_by)
     record(db, context, [], f"Delete Stack {name}")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/stacks/{stack_id}/form", operation_id="get_stack_form", summary="Deploy form")
 def get_stack_form(stack_id: StackRef, context: Reader, db: DbSession) -> FormOut:
-    stack = use_cases.found(_repo(db, context), context, stack_id)
+    stack = use_cases.found(scoped_stacks(db, context), context, stack_id)
     return FormOut(**forms.stack_form(SqlStackForms(db), stack))
 
 
@@ -122,7 +122,7 @@ def get_stack_form(stack_id: StackRef, context: Reader, db: DbSession) -> FormOu
     "/stacks/{stack_id}/form", operation_id="put_stack_form", summary="Save the deploy form"
 )
 def put_stack_form(stack_id: StackRef, data: FormIn, context: Writer, db: DbSession) -> FormOut:
-    stack = use_cases.found(_repo(db, context), context, stack_id)
+    stack = use_cases.found(scoped_stacks(db, context), context, stack_id)
     use_cases.may_write(context, stack)
     check_form(stack, data)
     saved = forms.save_form(SqlStackForms(db), stack, data.as_overlay(), context.principal.username)

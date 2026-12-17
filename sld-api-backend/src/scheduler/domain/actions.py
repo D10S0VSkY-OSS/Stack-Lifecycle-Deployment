@@ -16,11 +16,18 @@ PERMISSIONS = {
 # Protection applies to changes only: a protected deployment can be powered off and on,
 # never destroyed.
 GUARDED = frozenset({"apply", "destroy"})
+# An account's id is unique per provider only, so the kind says which one it is.
+SCAN_KINDS = {
+    "aws": "scan_account",
+    "gcp": "scan_gcp",
+    "azure": "scan_azure",
+    "kubernetes": "scan_kubernetes",
+}
 # What each kind of target can run: an action never reaches another kind's path.
 ACTIONS_OF_KIND = {
     "deploy": frozenset({"apply", "destroy", "plan", "drift", "power_off", "power_on"}),
     "policy": frozenset({"custodian"}),
-    "scan_account": frozenset({"security_scan"}),
+    **dict.fromkeys(SCAN_KINDS.values(), frozenset({"security_scan"})),
 }
 
 

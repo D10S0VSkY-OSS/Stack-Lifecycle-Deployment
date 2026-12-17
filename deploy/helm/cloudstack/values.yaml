@@ -1,4 +1,4 @@
-# Stack Lifecycle Deployment, light edition. values-pro.yaml adds the Pro services:
+# kiboUp Stacks, light edition. values-pro.yaml adds the Pro services:
 #   helm install cloudstack . -f values-pro.yaml --set publicUrl=https://... --set secrets.existingSecret=...
 
 # Address people open in the browser. With https the session cookie is Secure.

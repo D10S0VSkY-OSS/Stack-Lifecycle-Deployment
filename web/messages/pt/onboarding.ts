@@ -2,7 +2,7 @@ import type { Messages } from "../types";
 
 /** Sign-in and first steps of a new workspace. */
 export const auth: Messages["auth"] = {
-  title: "Stack Lifecycle Deployment",
+  title: "kiboUp Stacks",
   subtitle: "Iniciar sessão com a sua conta da plataforma",
   username: "Utilizador",
   password: "Palavra-passe",
@@ -18,8 +18,6 @@ export const auth: Messages["auth"] = {
 };
 
 export const onboarding: Messages["onboarding"] = {
-  steps: "Passo {current} de {total}",
-  skip: "Ignorar por agora",
   workspace: {
     title: "Criar o seu workspace",
     intro:
@@ -39,7 +37,6 @@ export const onboarding: Messages["onboarding"] = {
     connect: "Ligar",
     connectTo: "Ligar {name}",
     connected: "{count, plural, one {# conta ligada} other {# contas ligadas}}",
-    start: "Ir para o painel",
     cards: {
       aws: { name: "AWS", subtitle: "Amazon Web Services" },
       azure: { name: "Azure", subtitle: "Microsoft Azure" },
@@ -78,6 +75,5 @@ export const onboarding: Messages["onboarding"] = {
     existing: "Já tem: {names}",
     create: "Criar {term}",
     failed: "Não foi possível criar {gender, select, f {a} other {o}} {term}.",
-    finish: "Ir para o painel",
   },
 };

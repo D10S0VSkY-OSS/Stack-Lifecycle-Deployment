@@ -106,7 +106,7 @@ def _tenant(workspace_id):
 
 
 def _update_row(table, workspace_id, row_id, fields):
-    fields = {**fields, "updated_at": datetime.datetime.now()}
+    fields = {**fields, "updated_at": datetime.datetime.now(datetime.UTC).replace(tzinfo=None)}
     sets = ", ".join(f"{k} = :{k}" for k in fields)
     with _tenant(workspace_id) as conn:
         conn.execute(
@@ -340,6 +340,7 @@ def _parse_results(outdir):
                                 {
                                     "severity": sev,
                                     "service": _get(r, "SERVICE_NAME", "service_name", "SERVICE"),
+                                    "check_id": _get(r, "CHECK_ID", "check_id"),
                                     "check": _get(r, "CHECK_TITLE", "check_title", "CHECK_ID"),
                                     "region": _get(r, "REGION", "region", "LOCATION"),
                                     "resource": _get(
@@ -807,7 +808,7 @@ def _policy_summary(outdir, policy_name):
         matched = len(data)
         for r in data[:_MAX_ROWS]:
             row = _resource_row(r)
-            resources.append({"id": row["id"], "type": row["type"], "az": row["location"],
+            resources.append({"id": row["id"], "name": row["name"], "type": row["type"], "az": row["location"],
                               "tags": row["tags"]})  # fmt: skip
     except FileNotFoundError:
         pass

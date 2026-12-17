@@ -25,8 +25,8 @@ describe("accountOptions", () => {
     );
     expect(groups.map((g) => g.provider)).toEqual(["aws", "gcp", "kubernetes"]);
     expect(groups[0].options).toEqual([
-      { value: "aws:4", label: "prod · data", ready: true },
-      { value: "aws:5", label: "prod · * (no env)", ready: false },
+      { value: "aws:4", label: "prod · data", ready: true, project: "data" },
+      { value: "aws:5", label: "prod · * (no env)", ready: false, project: "" },
     ]);
   });
 });

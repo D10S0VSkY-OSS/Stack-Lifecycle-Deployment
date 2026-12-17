@@ -5,7 +5,7 @@ import datetime
 import logging
 import sys
 
-from sqlalchemy import exc
+from sqlalchemy import exc, text
 from sqlalchemy.orm import Session
 
 import src.users.domain.users as schemas
@@ -20,6 +20,7 @@ logging.getLogger("uvicorn.error").propagate = False
 logging.basicConfig(stream=sys.stdout, level=logging.INFO)
 
 hashing_passwd = get_password_hash
+FIRST_USER_LOCK = 0x534C44555352  # "SLDUSR"
 
 
 def is_active(db: Session, user: schemas.UserCreate) -> bool:
@@ -75,10 +76,22 @@ def get_user_by_id(db: Session, id: int):
         raise err
 
 
-def create_init_user(db: Session, password: str):
+def has_users(db: Session) -> bool:
+    return db.query(models.User.id).first() is not None
+
+
+def lock_first_user(db: Session) -> None:
+    """Two setups at once: the second waits for the first, then finds its user."""
+    if db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": FIRST_USER_LOCK})
+
+
+def create_init_user(db: Session, username: str, password: str):
     db_user = models.User(
-        username=settings.INIT_USER.get("username"),
-        fullname=settings.INIT_USER.get("fullname"),
+        username=username,
+        fullname=settings.INIT_USER["fullname"]
+        if username == settings.INIT_USER["username"]
+        else username,
         email=settings.INIT_USER.get("email"),
         squad=["*"],
         role=stored_role_keys(db.connection(), ["owner"]),

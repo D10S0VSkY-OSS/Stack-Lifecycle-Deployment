@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-import datetime
 
 from sqlalchemy.orm import Session
 
 import src.scans.infrastructure.models as models
+from src.shared_kernel.domain.clock import utc_now
 
 
 def create_scan(
@@ -27,7 +27,7 @@ def create_scan(
         environment=environment,
         status="PENDING",
         username=username,
-        created_at=datetime.datetime.now(),
+        created_at=utc_now(),
     )
     db.add(row)
     db.commit()

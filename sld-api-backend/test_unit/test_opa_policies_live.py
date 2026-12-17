@@ -93,7 +93,7 @@ def test_crud_compiles_first_and_versions_changes(acme, v2_client, sqlite_db):
     rego = EXAMPLES["allowed-regions"][1]
     made = call("alice", "POST", "/opa-policies", {"name": "regions", "rego": rego})
     assert made.status_code == 201
-    assert call("alice", "GET", "/opa-policies").json()[0]["name"] == "regions"
+    assert call("alice", "GET", "/opa-policies").json()["items"][0]["name"] == "regions"
     sample = {"phase": "admission", "variables": {"region": "sa-east-1"}}
     tried = call("alice", "POST", "/opa-policy-evaluations", {"rego": rego, "input": sample})
     assert tried.json()["allowed"] is False

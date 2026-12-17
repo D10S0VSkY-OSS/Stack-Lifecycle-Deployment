@@ -161,8 +161,6 @@ export const ACTIONS: Record<Trigger["target_kind"], readonly string[]> = {
   workflow: ["plan", "apply", "destroy"],
 };
 
-const HISTORY = 50; // the newest ones are what a person looks for
-
 /** "tag, size" as names, without blanks or repeats. */
 export const variableNames = (text: string) => [...new Set(text.split(/[\s,]+/).filter(Boolean))];
 
@@ -180,13 +178,13 @@ export function webhooksApi(ws: string) {
     toggle: (hook: Webhook) => change(one("webhooks", hook.id), !hook.enabled),
     path: (id: string) => one("webhooks", id),
     test: (id: string) => post<Delivery>(`${one("webhooks", id)}/tests`),
-    deliveries: (id: string) => sldAll<Delivery>(`${one("webhooks", id)}/deliveries`, HISTORY, HISTORY),
+    deliveriesPath: (id: string) => `${one("webhooks", id)}/deliveries`,
     redeliver: (id: string, delivery: string) =>
       post<Delivery>(`${one("webhooks", id)}/deliveries/${pathId(delivery)}/redeliveries`),
     triggers: () => sldAll<Trigger>(of("webhook-triggers")),
     createTrigger: (body: TriggerCreate) => post<WithSecret<Trigger>>(of("webhook-triggers"), body),
     toggleTrigger: (t: Trigger) => change(one("webhook-triggers", t.id), !t.enabled),
     triggerPath: (id: string) => one("webhook-triggers", id),
-    calls: (id: string) => sldAll<Call>(`${one("webhook-triggers", id)}/calls`, HISTORY, HISTORY),
+    callsPath: (id: string) => `${one("webhook-triggers", id)}/calls`,
   };
 }

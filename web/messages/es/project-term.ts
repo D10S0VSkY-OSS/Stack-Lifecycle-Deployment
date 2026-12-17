@@ -8,6 +8,12 @@ export const projectTerm = {
   byTerm: "Despliegues por {term}",
   budgetVsSpend: "Gasto vs presupuesto por {term}",
   newBudget: "Nuevo presupuesto por {term}",
+  picker: {
+    all: "{gender, select, f {Todas las} other {Todos los}} {terms}",
+    choose: "Elige {terms}",
+    remove: "Quitar {name}",
+    none: "Sin resultados",
+  },
   presets: {
     project: { singular: "proyecto", plural: "proyectos", gender: "m", example: "Pagos, Web pública" },
     application: { singular: "aplicación", plural: "aplicaciones", gender: "f", example: "Checkout, App móvil" },
@@ -15,7 +21,7 @@ export const projectTerm = {
     team: { singular: "equipo", plural: "equipos", gender: "m", example: "Plataforma, Datos" },
     account: { singular: "cuenta", plural: "cuentas", gender: "f", example: "Cliente Acme, Cliente Beta" },
     service: { singular: "servicio", plural: "servicios", gender: "m", example: "API de pedidos, Facturación" },
-    product: { singular: "producto", plural: "productos", gender: "m", example: "SLD Cloud, SLD On-prem" },
+    product: { singular: "producto", plural: "productos", gender: "m", example: "Cloud, On-prem" },
   },
   settings: {
     title: "Terminología",

@@ -1,27 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button, Card, Input, Label } from "@sld/ui";
 import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 import { useTranslations } from "@/lib/i18n-client";
 import { useCreateProject, useProjects } from "../lib/api";
 import { DEFAULT_ENVIRONMENTS, EnvironmentChips } from "./environment-chips";
 
-/** Step 2: first project and its environments (shared by every project). */
-export function FirstProjectForm() {
+/** Step 1: first project and its environments (shared by every project). */
+export function FirstProjectForm({ onDone }: { onDone: () => void }) {
   const t = useTranslations("onboarding.project");
-  const skip = useTranslations("onboarding");
-  const router = useRouter();
+  const steps = useTranslations("firstSteps");
   const ws = useWorkspaces().current?.slug;
   const projects = useProjects(ws).data ?? [];
   const create = useCreateProject(ws);
   const [name, setName] = useState("");
   const [environments, setEnvironments] = useState(DEFAULT_ENVIRONMENTS);
-  const finish = () => router.push("/onboarding/cloud");
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    create.mutate({ name: name.trim(), environments }, { onSuccess: finish });
+    create.mutate({ name: name.trim(), environments }, { onSuccess: onDone });
   };
   return (
     <Card className="flex flex-col gap-4 p-6">
@@ -56,9 +53,7 @@ export function FirstProjectForm() {
           <Button disabled={!ws || !name.trim() || create.isPending} type="submit" variant="cta">
             {t("create")}
           </Button>
-          <Button onClick={finish} type="button" variant="ghost">
-            {projects.length ? t("finish") : skip("skip")}
-          </Button>
+          {projects.length ? <Button onClick={onDone} type="button" variant="ghost">{steps("next")}</Button> : null}
         </div>
       </form>
     </Card>

@@ -206,15 +206,18 @@ export interface PolicyLastRun {
 export class SldError extends Error {
   readonly status: number;
   readonly detail: unknown;
+  /** v2's error code (`PERMISSION_DENIED`…). */
+  readonly code?: string;
 
   constructor(status: number, path: string, body: unknown) {
     const detail = (body as { detail?: unknown } | null)?.detail;
     // v2 answers {error: {code, message}} instead of v1's {detail}.
-    const v2 = (body as { error?: { message?: unknown } } | null)?.error?.message;
-    super(detailText(detail) ?? detailText(v2) ?? `SLD ${String(status)} en ${path}`);
+    const v2 = (body as { error?: { code?: string; message?: unknown } } | null)?.error;
+    super(detailText(detail) ?? detailText(v2?.message) ?? `SLD ${String(status)} en ${path}`);
     this.name = "SldError";
     this.status = status;
     this.detail = detail;
+    this.code = v2?.code;
   }
 }
 

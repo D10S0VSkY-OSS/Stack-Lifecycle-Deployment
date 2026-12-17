@@ -1,7 +1,7 @@
 # ec2-instance
 
 Terraform / OpenTofu stack that creates a single tiny EC2 instance, meant to try
-power off / power on from SLD: it has nothing else, so the power plan lists one
+power off / power on from kiboUp Stacks: it has nothing else, so the power plan lists one
 resource. The provider is LocalStack only (dummy keys, checks skipped, only the
 `ec2` and `sts` endpoints overridden to `localstack_endpoint`).
 
@@ -40,12 +40,12 @@ flowchart LR
     I -->|"output instance_id"| O["instance_id"]
 ```
 
-## Deploy on LocalStack with SLD
+## Deploy on LocalStack with kiboUp Stacks
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = ec2-instance`.
 
-1. Create a stack in SLD (Terraform or OpenTofu engine) pointing at that
+1. Create a stack in kiboUp Stacks (Terraform or OpenTofu engine) pointing at that
    repository, branch `main`, project path `ec2-instance`.
 2. Create a deployment; every variable has a default, so none is mandatory.
 3. Run plan, review it, then apply. Afterwards the power off / on actions act on

@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from config.api import settings
 from config.database import SessionLocal
 from src.activity_logs.infrastructure.http import routes as activity_routes
+from src.app_templates.infrastructure.http import routes as app_routes
 from src.assistant.infrastructure.delegated_v2 import DelegatedReads
 from src.assistant.infrastructure.http import assistant_v2, credential_routes, mcp_token_routes
 from src.branding.infrastructure.http import routes as branding_routes
@@ -136,6 +137,7 @@ CONTEXT_ROUTES = (
     stack_sources,
     stack_repos,
     stack_inference,
+    app_routes,
     scan_routes,
     inventory_routes,
     activity_routes,

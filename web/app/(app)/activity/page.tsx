@@ -16,7 +16,7 @@ export default function ActivityPage() {
   const common = useTranslations("common");
   const ws = useWorkspaces().current?.slug ?? "";
   const list = useInfiniteList<ActivityEntry>(
-    ["activity", ws], `/api/v2/workspaces/${pathKey(ws)}/activity`, (a) => a, Boolean(ws),
+    ["activity", ws], `/api/v2/workspaces/${pathKey(ws)}/activity`, (a) => a, { enabled: Boolean(ws) },
   );
   const { items: data, isLoading } = list;
   const search = useListSearch(data ?? [], (a) => `${a.username} ${a.action} ${a.created_at ?? ""}`);

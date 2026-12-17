@@ -27,7 +27,7 @@ const whole = (permission: string) => ({ permission, workspace: true });
 const NAV: readonly NavItem[] = [
   { href: "/", icon: "overview", label: "overview", group: "workspace" },
   { href: "/deploys", icon: "deployments", label: "deployments", group: "workspace", needs: some("deployments:read") },
-  { href: "/stacks", icon: "stacks", label: "stacks", group: "workspace", needs: some("stacks:read") },
+  ...HUBS.stacks.pages,
   ...HUBS.workflows.pages,
   { href: "/providers", icon: "providers", label: "providers", group: "cloud", needs: whole("cloud-accounts:read") },
   { href: "/clusters", icon: "clusters", label: "clusters", group: "cloud", needs: whole("clusters:read") },

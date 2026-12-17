@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-import datetime
 
 from sqlalchemy.orm import Session
 
 from src.policies.infrastructure import models
+from src.shared_kernel.domain.clock import utc_now
 
 
 def get_policy(db: Session, policy_id: int) -> models.Policy | None:
@@ -26,7 +26,7 @@ def create_run(db: Session, policy_id: int, mode: str, username: str) -> models.
         status="PENDING",
         mode=mode,
         username=username,
-        created_at=datetime.datetime.now(),
+        created_at=utc_now(),
     )
     db.add(row)
     db.commit()

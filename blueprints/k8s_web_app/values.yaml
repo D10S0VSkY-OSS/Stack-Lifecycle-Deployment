@@ -1,0 +1,7 @@
+image: nginxinc/nginx-unprivileged:1.27-alpine
+port: 8080
+replicas: 2
+cpu: 50m
+memory: 64Mi
+# Only /tmp can be written. Turn it off for an image that writes elsewhere.
+read_only: true

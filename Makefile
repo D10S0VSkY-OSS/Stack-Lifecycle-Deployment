@@ -1,4 +1,4 @@
-# Stack Lifecycle Deployment - developer workflow
+# kiboUp Stacks - developer workflow
 #
 # Fast local loop: run infra (postgres/redis/rabbit/mongo) in Docker, run the service
 # you are working on natively with `uv` + hot reload. pyproject.toml + uv.lock
@@ -108,6 +108,8 @@ export UV_PYTHON ?= 3.14
 RUFF    := ruff@0.15.16
 KIBO    := uvx -q --from kibo-fwk==0.2.1 \
 	--with ruff==0.15.16 --with import-linter==2.15
+APPS    := sld-api-backend/src/app_templates/infrastructure/templates
+ACTIONLINT := rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 PYTHONS := sld-api-backend sld-worker sld-remote-state sld-mcp sld-scanner
 
 # A pre-push hook exports GIT_DIR: without this, the tests would write to this repository.
@@ -134,6 +136,10 @@ ci-deploy: ## Helm chart, both editions, and the Terraform modules
 	@for e in values values-pro; do docker run --rm -v "$(CURDIR)/deploy/helm:/apps:ro" alpine/helm:3.16.4 \
 		lint cloudstack -f cloudstack/$$e.yaml --set secrets.existingSecret=x || exit 1; done
 	@docker run --rm -v "$(CURDIR)/deploy/terraform:/w:ro" -w /w hashicorp/terraform:1.13 fmt -check -recursive
+	@docker run --rm -v "$(CURDIR)/blueprints:/w:ro" -w /w hashicorp/terraform:1.13 fmt -check -recursive
+	@docker run --rm -v "$(CURDIR)/$(APPS):/w:ro" -w /w hashicorp/terraform:1.13 fmt -check -recursive
+	@docker run --rm -v "$(CURDIR)/$(APPS)/shared:/w:ro" -w /w $(ACTIONLINT) .github/workflows/deploy.yml
+	@docker run --rm -v "$(CURDIR)/blueprints:/w:ro" alpine/helm:3.16.4 lint /w/k8s_web_app
 
 .PHONY: ci-web
 ci-web: ## Types and tests of the portal

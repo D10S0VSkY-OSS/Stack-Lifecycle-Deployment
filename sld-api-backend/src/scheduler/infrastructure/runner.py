@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from src.deploy.application.scheduled_actions import run_scheduled_action
 from src.deploy.domain.power import POWERED_DOWN
 from src.identity.domain.scope import request_scope
-from src.scheduler.domain.actions import GUARDED, PERMISSIONS, fits_target
+from src.scheduler.domain.actions import GUARDED, PERMISSIONS, SCAN_KINDS, fits_target
 from src.scheduler.infrastructure.models import Schedule
 from src.shared.helpers.get_data import (
     HELD_LOCKS,
@@ -89,7 +89,11 @@ def _account_scope(_db: Session, _schedule: Schedule, workspace_id) -> str:
 
 
 # Where the permission is asked: always the target itself, never the schedule's copy.
-_SCOPES = {"deploy": _deployment_scope, "policy": _policy_scope, "scan_account": _account_scope}
+_SCOPES = {
+    "deploy": _deployment_scope,
+    "policy": _policy_scope,
+    **dict.fromkeys(SCAN_KINDS.values(), _account_scope),
+}
 
 
 def _scope(db: Session, schedule: Schedule, workspace_id) -> str:
@@ -152,11 +156,14 @@ def _run_policy(db: Session, target: int, _action: str, username: str):
     return run_policy_now(PolicyRunner(db), policy_id=target, username=username)
 
 
-def _scan_account(db: Session, target: int, _action: str, username: str):
-    from src.scans.application.run import run_account_scan_now
-    from src.scans.infrastructure.scan_desk import WorkerScanDesk
+def _scan_of(provider: str):
+    def run(db: Session, target: int, _action: str, username: str):
+        from src.scans.application.run import run_account_scan_now
+        from src.scans.infrastructure.scan_desk import WorkerScanDesk
 
-    return run_account_scan_now(WorkerScanDesk(db), account_id=target, username=username)
+        return run_account_scan_now(WorkerScanDesk(db), provider, target, username)
+
+    return run
 
 
 async def _run_deploy(db: Session, target: int, action: str, username: str):
@@ -167,7 +174,11 @@ async def _run_deploy(db: Session, target: int, action: str, username: str):
     )
 
 
-_RUNNERS = {"deploy": _run_deploy, "policy": _run_policy, "scan_account": _scan_account}
+_RUNNERS = {
+    "deploy": _run_deploy,
+    "policy": _run_policy,
+    **{kind: _scan_of(provider) for provider, kind in SCAN_KINDS.items()},
+}
 
 
 async def dispatch_action(db: Session, item: dict, username: str) -> str:

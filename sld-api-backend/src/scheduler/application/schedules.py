@@ -18,7 +18,6 @@ from src.scheduler.application.cron import (
 )
 from src.scheduler.application.dto import (
     FIELD_OF_KIND,
-    TARGET_OF,
     ScheduleCreate,
     ScheduleOut,
     ScheduleRunOut,
@@ -67,7 +66,7 @@ def list_schedules(repo, request: PageRequest, deployment_id: int | None) -> Pag
 
 
 def create_schedule(repo, context, find_target: FindTarget, data: ScheduleCreate) -> ScheduleOut:
-    target = find_target(TARGET_OF[data.action], data.target_id())
+    target = find_target(data.target_field(), data.target_id())
     if target is None:
         raise NotFoundError(f"no such target for {data.action}")
     _may_run(context, data.action, target)

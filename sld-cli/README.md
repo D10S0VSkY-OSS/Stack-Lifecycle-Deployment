@@ -1,6 +1,6 @@
 # sld-cli
 
-An interactive terminal UI for **Stack Lifecycle Deployment**, built with [Bubble Tea](https://github.com/charmbracelet/bubbletea).
+An interactive terminal UI for **kiboUp Stacks**, built with [Bubble Tea](https://github.com/charmbracelet/bubbletea).
 It connects to the platform REST API and its assistant, lists resources with
 **command autocomplete**, exports them to **CSV**, and lets you **ask the assistant**.
 
@@ -51,7 +51,7 @@ SLD_TOKEN=... ./sld-cli export deployments deployments.csv
 ```
 deployments | stacks | tasks | activity | users   list resources
 export <kind> <file.csv>                           write a list to CSV
-ask <question>                                     ask the SLD assistant
+ask <question>                                     ask the kiboUp Stacks assistant
 clear | help | quit
 ```
 

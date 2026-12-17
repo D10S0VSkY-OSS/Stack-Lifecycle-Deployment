@@ -1,4 +1,4 @@
-Stack Lifecycle Deployment {{ .Chart.AppVersion }}, {{ if .Values.scanner.enabled }}Pro{{ else }}light{{ end }} edition.
+kiboUp Stacks {{ .Chart.AppVersion }}, {{ if .Values.scanner.enabled }}Pro{{ else }}light{{ end }} edition.
 
 1. Wait for the pods:
      kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "cs.name" . }}-api

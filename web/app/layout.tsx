@@ -6,7 +6,7 @@ import { fontVariables } from "./fonts";
 import { initialLocale, LOCALE_COOKIE } from "@/lib/locales";
 import { Providers } from "./providers";
 
-export const metadata = { title: "Stack Lifecycle Deployment" };
+export const metadata = { title: "kiboUp Stacks" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // The browser-level language; the signed-in shell then applies mine / the workspace's.

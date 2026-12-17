@@ -4,7 +4,7 @@ description: "Answer cloud and DevOps questions: what runs where, cluster health
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [SLD, Cloud, DevOps, Kubernetes]
+  tags: [kiboUp Stacks, Cloud, DevOps, Kubernetes]
 ---
 
 # Cloud and DevOps
@@ -28,5 +28,5 @@ asking: never claim to have changed anything.
   `/schedules/{schedule_id}/runs` for what runs on its own.
 
 Answer with the state first (healthy, degraded, failing), the evidence (ids, names,
-counts), and the next step the person can take in SLD. Offer a chart or table through the
+counts), and the next step the person can take in kiboUp Stacks. Offer a chart or table through the
 UI tools when there are more than five rows.
