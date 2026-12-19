@@ -220,5 +220,12 @@
   "install_h": "Minuten auf dem Laptop. Dieselben Images in Produktion.",
   "one": "Eine Maschine",
   "chart": "Helm-Chart",
-  "docs_h": "Lies den Teil, den du brauchst."
+  "docs_h": "Lies den Teil, den du brauchst.",
+  "video": "Das Video",
+  "video_h": "Eine Minute: deine ganze Cloud in einem Portal",
+  "video_play": "Video abspielen",
+  "video_other": "Auf Spanisch ansehen",
+  "star": "Auf GitHub einen Stern geben",
+  "video_id": "Jl1LwHtXHNo",
+  "video_other_id": "a0DVS2evycA"
 }

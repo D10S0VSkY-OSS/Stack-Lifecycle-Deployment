@@ -23,6 +23,29 @@
   </form>
 </section>
 
+<section class="dark film" aria-labelledby="film-title">
+  <p class="kicker">{{ t.video }}</p>
+  <h2 id="film-title">{{ t.video_h }}</h2>
+  <div class="player">
+    <button type="button" data-video="{{ t.video_id }}" aria-label="{{ t.video_play }}">
+      <img src="{{ '/assets/img/video.png' | relative_url }}" width="1280" height="720" loading="lazy" alt="">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39"/><path d="M32 25v30l24-15z"/></svg>
+    </button>
+  </div>
+  <p class="label"><a href="https://youtu.be/{{ t.video_other_id }}">{{ t.video_other }} ↗</a></p>
+</section>
+<script>
+  // Only a click loads the player, from the no-cookie domain.
+  document.querySelector(".player button").addEventListener("click", (e) => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + e.currentTarget.dataset.video + "?autoplay=1&rel=0";
+    f.title = e.currentTarget.getAttribute("aria-label");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    e.currentTarget.replaceWith(f);
+  });
+</script>
+
 <section aria-labelledby="what-title">
   <p class="kicker">{{ t.what }}</p>
   <h2 id="what-title">{{ t.what_h }}</h2>

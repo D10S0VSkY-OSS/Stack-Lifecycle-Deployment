@@ -6,7 +6,7 @@
     <a class="wide" href="{{ page.prefix }}editions.html">{{ t.editions }}</a>
     <a class="wide" href="{{ page.prefix }}install-compose.html">{{ t.install }}</a>
     <a class="wide" href="{{ page.prefix }}architecture.html">{{ t.architecture }}</a>
-    <a href="https://github.com/{{ site.repository }}">GitHub</a>
+    <a class="star" href="https://github.com/{{ site.repository }}" aria-label="{{ t.star }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2l-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg>Star<span data-stars hidden></span></a>
     <details class="langs">
       <summary aria-label="{{ t.language }}: {{ t.name }}">{{ page.lang }}</summary>
       <ul>{% for code in site.languages %}{% if code == "en" %}{% assign base = "/" %}{% else %}{% assign base = "/" | append: code | append: "/" %}{% endif %}

@@ -220,5 +220,12 @@
   "install_h": "Minutos en un portátil. Las mismas imágenes en producción.",
   "one": "Una máquina",
   "chart": "Chart de Helm",
-  "docs_h": "Lee la parte que necesitas."
+  "docs_h": "Lee la parte que necesitas.",
+  "video": "El vídeo",
+  "video_h": "Un minuto: toda tu nube en un solo portal",
+  "video_play": "Reproducir el vídeo",
+  "video_other": "Verlo en inglés",
+  "star": "Dale una estrella en GitHub",
+  "video_id": "a0DVS2evycA",
+  "video_other_id": "Jl1LwHtXHNo"
 }

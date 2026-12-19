@@ -220,5 +220,12 @@
   "install_h": "Quelques minutes sur un portable. Les mêmes images en production.",
   "one": "Une machine",
   "chart": "Chart Helm",
-  "docs_h": "Lisez la partie utile."
+  "docs_h": "Lisez la partie utile.",
+  "video": "La vidéo",
+  "video_h": "Une minute : tout votre cloud dans un seul portail",
+  "video_play": "Lire la vidéo",
+  "video_other": "La voir en espagnol",
+  "star": "Ajouter une étoile sur GitHub",
+  "video_id": "Jl1LwHtXHNo",
+  "video_other_id": "a0DVS2evycA"
 }

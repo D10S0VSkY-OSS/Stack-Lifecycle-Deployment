@@ -220,5 +220,12 @@
   "install_h": "Minutes on a laptop. The same images in production.",
   "one": "One machine",
   "chart": "Helm chart",
-  "docs_h": "Read the part you need."
+  "docs_h": "Read the part you need.",
+  "video": "The video",
+  "video_h": "One minute: your whole cloud in one portal",
+  "video_play": "Play the video",
+  "video_other": "Watch it in Spanish",
+  "star": "Star on GitHub",
+  "video_id": "Jl1LwHtXHNo",
+  "video_other_id": "a0DVS2evycA"
 }

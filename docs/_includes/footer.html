@@ -2,3 +2,14 @@
   <p class="wordmark" aria-hidden="true">Cloud Stack</p>
   <p>{{ site.data[page.lang].license }}</p>
 </footer>
+<script>
+  // The star count is a nicety: without the API (rate limit, offline) the button still works.
+  fetch("https://api.github.com/repos/{{ site.repository }}").then((r) => r.ok && r.json()).then((repo) => {
+    const n = repo && repo.stargazers_count;
+    if (!n) return;
+    for (const el of document.querySelectorAll("[data-stars]")) {
+      el.textContent = new Intl.NumberFormat("{{ page.lang }}", { notation: "compact" }).format(n);
+      el.hidden = false;
+    }
+  }).catch(() => {});
+</script>
