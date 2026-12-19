@@ -35,7 +35,9 @@ function Brand() {
   ) : (
     <BrandMark size={28} />
   );
-  return <SidebarBrand icon={icon} subtitle={branding.name ? "kiboUp Cloudstack AI" : undefined} title={branding.name ?? "kiboUp Cloudstack AI"} />;
+  // Our own name reads "Cloudstack AI" with "kiboUp" under it; a workspace brand keeps both below.
+  const subtitle = branding.name ? "kiboUp Cloudstack AI" : "kiboUp";
+  return <SidebarBrand icon={icon} subtitle={subtitle} title={branding.name ?? "Cloudstack AI"} />;
 }
 
 export function AppSidebar({ nav }: { nav: readonly NavItem[] }) {

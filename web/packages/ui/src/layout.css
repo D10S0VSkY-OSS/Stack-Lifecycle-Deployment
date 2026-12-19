@@ -22,12 +22,15 @@
   color: var(--sidebar-muted); cursor: pointer; }
 .sld-sidebar-toggle:hover { background: var(--sidebar-hover); color: var(--sidebar-fg); }
 .sld-sidebar-toggle:focus-visible, .sld-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.sld-brand { display: flex; align-items: flex-start; gap: .6rem; min-width: 0; }
-/* As tall as the title's line, so the logo is centred on the name, not on the subtitle too. */
-.sld-brand-icon { display: inline-flex; align-items: center; flex-shrink: 0; height: calc(1.2rem * 1.1); }
+/* The logo sits centred on the whole name block: title and subtitle together. */
+.sld-brand { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.sld-brand-icon { display: inline-flex; align-items: center; flex-shrink: 0; }
 .sld-brand-icon img { display: block; width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+.sld-brand > div { min-width: 0; }
+/* A long name wraps to a second line instead of running under the collapse button. */
 .sld-brand-title { font-family: var(--font-sidebar, var(--font-display)); font-weight: 700; font-size: 1.2rem;
-  line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  line-height: 1.1; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .sld-brand-subtitle { font-size: .7rem; color: var(--sidebar-muted); }
 .sld-section { margin-bottom: .9rem; display: flex; flex-direction: column; gap: 2px; }
 .sld-section-label { font-size: .75rem; font-weight: 600;
