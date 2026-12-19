@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="img/logo.png" alt="" width="80" height="80">
+  <img src="docs/assets/mark.svg" alt="" width="80" height="80">
 </p>
-<h1 align="center">Cloud Stack</h1>
+<h1 align="center">kiboUp Cloudstack AI</h1>
 <p align="center">
-  Deploy, govern, secure and pay for your<br>
-  infrastructure from one portal that runs on your own machines.
+  The open source infrastructure portal with an AI assistant built in.<br>
+  Deploy, secure and control the cost of your cloud, on your own machines.
 </p>
 <p align="center">
   <a href="https://docs.cloudstack.kiboup.com/">Documentation</a> ·
   <a href="#install">Install</a> ·
+  <a href="#ai-that-proposes-you-decide">AI</a> ·
   <a href="https://docs.cloudstack.kiboup.com/editions.html">Editions</a> ·
   <a href="docs/upgrade.md">Upgrade from 3.x</a>
 </p>
@@ -18,7 +19,34 @@
   <a href="https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/stargazers"><img src="https://img.shields.io/github/stars/D10S0VSkY-OSS/Stack-Lifecycle-Deployment?color=black" alt="Stars"></a>
 </p>
 
-![The deployments list, with the state of each one](docs/assets/img/deploys.jpg)
+<p align="center">
+  <a href="https://youtu.be/Jl1LwHtXHNo"><img src="docs/assets/img/video.png" alt="Watch the kiboUp Cloudstack AI video on YouTube" width="720"></a><br>
+  <a href="https://youtu.be/Jl1LwHtXHNo">Watch the video</a> (1 minute) · <a href="https://youtu.be/a0DVS2evycA">en español</a>
+</p>
+
+> **New name.** kiboUp Cloudstack AI is the project you knew as Stack Lifecycle Deployment (SLD) and Cloud Stack. The repository, the images and your data stay the same. The portal and the documentation still say Cloud Stack in some places.
+
+## AI that proposes, you decide
+
+**Kiboop**, the assistant, knows your deployments, logs, costs and findings, and sees only what your role can see.
+
+| Ask it to | What you get |
+| --- | --- |
+| **Explain** a chart, a plan or a failed run | The cause first, then what to check, from your real data |
+| **Draw** a new chart | A chart you can add to your dashboard |
+| **Review** costs, drift or security findings | What matters, and one next step |
+| **Create** infrastructure from a sentence \* | A Terraform stack to review before anything is applied |
+
+<p align="center">
+  <img src="docs/assets/img/kiboop-explains.jpg" alt="Kiboop explains how long each kind of run takes and what to review" width="49%">
+  <img src="docs/assets/img/kiboop-chart.jpg" alt="Kiboop draws a bar chart of the runs per day, with a button to add it to the dashboard" width="49%">
+</p>
+
+- **It cannot apply or destroy.** Its access is read-only: applying always waits for your click, and runs with your session and under your name. [Why](docs/adr/0001-the-assistant-proposes-the-person-executes.md).
+- **Bring your own model**: a Claude or ChatGPT subscription, an Anthropic or OpenAI API key, or an Anthropic-compatible gateway. [Connect it](docs/assistant.md).
+- **Use your own agent**: the read-only [MCP server](docs/api.md#mcp) gives it the same data.
+
+\* *Create with Kiboop* is in `master` and is not part of version 4.0.0.
 
 ## What it does
 
@@ -31,7 +59,6 @@
 - **FinOps**: cost estimates before the apply, budgets, spend and savings recommendations.
 - **Kubernetes**: workloads, logs, events, Helm releases and server-side apply.
 - **Security and governance** (Pro): account posture, IaC scans, scheduled policies and OPA rules that can stop a deployment.
-- **Assistant**: reads what your role reads and asks before it acts. Bring a Claude or ChatGPT subscription, or an API key.
 - **API, terminal client and MCP**: everything the portal does, for your scripts and your own agents.
 
 ## Install
@@ -59,7 +86,8 @@ Open <http://localhost:3110> and follow the [first steps](docs/first-steps.md).
 | | Light | Pro |
 | --- | --- | --- |
 | Services | 8 | 11 |
-| Deployments, workflows, schedules, FinOps, assistant | Yes | Yes |
+| AI assistant and MCP | Yes | Yes |
+| Deployments, workflows, schedules, FinOps | Yes | Yes |
 | Security scans, governance policies, OPA | No | Yes |
 | Queue | Redis | RabbitMQ |
 
@@ -73,7 +101,7 @@ Both are open source and use the same images. You can [change from one to the ot
 | `sld-api-backend/` | The API (FastAPI), organised by business area: [architecture](docs/architecture.md) |
 | `sld-worker/` | Runs the IaC engines |
 | `sld-remote-state/` | Terraform state backend |
-| `sld-mcp/` | Read-only MCP server |
+| `sld-mcp/` | Read-only MCP server, for Kiboop and your own agents |
 | `sld-scanner/` | Scans and governance policies (Pro) |
 | `sld-cli/` | Terminal client (Go) |
 | `deploy/` | Docker Compose, Helm and Terraform |
