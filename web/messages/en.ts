@@ -46,7 +46,7 @@ export const en: Messages = {
   auth,
   cliLogin: {
     title: "Sign in the CLI",
-    intro: "A terminal is asking to sign in to Cloud Stack as you. Check that the code matches the one it shows, then approve.",
+    intro: "A terminal is asking to sign in to kiboUp Cloudstack AI as you. Check that the code matches the one it shows, then approve.",
     code: "Code",
     from: "Requested from",
     approve: "Approve",

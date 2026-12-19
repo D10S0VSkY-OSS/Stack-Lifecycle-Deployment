@@ -11,7 +11,7 @@ Cloud Storage bills stored data and operations, and this bucket stays empty
 
 ```mermaid
 flowchart LR
-  worker[Cloud Stack worker] -->|service account key| GCS[(Cloud Storage bucket, empty and private)]
+  worker[kiboUp Cloudstack AI worker] -->|service account key| GCS[(Cloud Storage bucket, empty and private)]
 ```
 
 ## Inputs

@@ -2,7 +2,7 @@
 
 Ein Ansible-Stack heißt `vps_…` und läuft mit einem **SSH-Konto** (Anbieter → SSH):
 Host, Port, Benutzer, fest hinterlegter Host-Key und ein Private Key, der nur geschrieben werden kann.
-Cloud Stack schreibt den Key und eine `known_hosts` mit genau diesem Key und nennt den Host im Inventory `server`.
+kiboUp Cloudstack AI schreibt den Key und eine `known_hosts` mit genau diesem Key und nennt den Host im Inventory `server`.
 Stimmt der Host-Key nicht überein, bricht der Lauf ab; nichts wird beim ersten Kontakt als vertrauenswürdig angenommen.
 
 ## Konfigurieren, was Terraform erstellt hat
@@ -42,5 +42,5 @@ stellvertretend für die Instanz.
    deployt mit den drei oben genannten Variablen plus
    `instance_id = ${deployments.<id>.outputs.instance_id}`.
 
-Apply gibt `Hello world from Cloud Stack on instance i-…` aus und hinterlässt
+Apply gibt `Hello world from kiboUp Cloudstack AI on instance i-…` aus und hinterlässt
 `~/hello-from-sld.txt` auf dem Server.

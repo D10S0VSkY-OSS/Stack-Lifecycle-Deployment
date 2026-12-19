@@ -81,7 +81,7 @@ export const deploys: Messages["deploys"] = {
     delete: "Delete the deployment record?",
     deleteBody: "The infrastructure must already be destroyed.",
     forceDelete: "Force delete the record?",
-    forceDeleteBody: "Deletes the record even if the infrastructure still exists; it will fall outside Cloud Stack.",
+    forceDeleteBody: "Deletes the record even if the infrastructure still exists; it will fall outside kiboUp Cloudstack AI.",
   },
   summary: { stack: "Stack", branch: "Branch", environment: "Environment", by: "By" },
   power: {

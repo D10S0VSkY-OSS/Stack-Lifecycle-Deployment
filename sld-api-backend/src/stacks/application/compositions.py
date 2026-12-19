@@ -96,7 +96,9 @@ def save(target: Target, composed: CompositionOut, project: str) -> StackOut:
         use_cases.may_write(target.context, row)
         if (row.git_repo, row.branch) != (target.git_repo, branch):
             raise ConflictError("another stack has that name", "STACK_NAME_TAKEN")
-    target.push(branch, spec.folder, composed.files, f"Cloud Stack: {name}\n\n{spec.summary}\n")
+    target.push(
+        branch, spec.folder, composed.files, f"kiboUp Cloudstack AI: {name}\n\n{spec.summary}\n"
+    )
     wiring = (target.repo, target.context, target.find_project, target.register)
     if row is None:
         return use_cases.create_stack(

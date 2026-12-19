@@ -147,7 +147,7 @@ export const clusters = {
     unavailable: "El clúster no publica métricas: instala un servidor de métricas para ver CPU y memoria.",
   },
   addons: {
-    intro: "Capacidades que Cloud Stack reconoce en el clúster.",
+    intro: "Capacidades que kiboUp Cloudstack AI reconoce en el clúster.",
     installed: "Instalado",
     missing: "No instalado",
     browse: "Ver",
@@ -167,7 +167,7 @@ export const clusters = {
   },
   helm: {
     source: "Origen",
-    outsideSld: "Fuera de Cloud Stack",
+    outsideSld: "Fuera de kiboUp Cloudstack AI",
     deployChart: "Desplegar un chart",
     release: "Release",
     chart: "Chart",
@@ -178,7 +178,7 @@ export const clusters = {
     empty: "No hay releases de Helm.",
   },
   apply: {
-    intro: "Pega uno o varios objetos en YAML. Cloud Stack los aplica en el servidor (server-side apply) como «sld» y nunca fuerza un conflicto con otro gestor.",
+    intro: "Pega uno o varios objetos en YAML. kiboUp Cloudstack AI los aplica en el servidor (server-side apply) como «sld» y nunca fuerza un conflicto con otro gestor.",
     manifest: "Manifiesto",
     dryRun: "Validar sin cambiar",
     submit: "Aplicar",

@@ -1,4 +1,4 @@
-# Cloud Stack, light edition: deploy, approve, schedule and keep state on one host.
+# kiboUp Cloudstack AI, light edition: deploy, approve, schedule and keep state on one host.
 # ./init.sh writes .env with strong secrets; compose.pro.yaml adds the Pro services.
 name: cloudstack
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""The Cloud Stack persona every runtime answers with: SOUL.md, then each skill's body
+"""The kiboUp Cloudstack AI persona every runtime answers with: SOUL.md, then each skill's body
 (frontmatter dropped) under a `# Skill:` header."""
 
 from __future__ import annotations
@@ -12,10 +12,10 @@ from src.assistant.domain.model import ModelUnavailableError
 
 FRONTMATTER = "---\n"
 CHAT_HINT = (
-    "You're answering inside Cloud Stack's web chat, which renders Markdown: headings, "
+    "You're answering inside kiboUp Cloudstack AI's web chat, which renders Markdown: headings, "
     "bold, lists, tables and links. Use tables to compare deployments or stacks."
 )
-MISSING = "the Cloud Stack persona (assistant_persona/SOUL.md) is missing"
+MISSING = "the kiboUp Cloudstack AI persona (assistant_persona/SOUL.md) is missing"
 
 
 def persona(root: Path) -> str:

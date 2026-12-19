@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 /** Appearance settings: presets, brand customisation and their checks. */
 export const appearance: Messages["appearance"] = {
   title: "Aparência",
-  intro: "Como se vê o Cloud Stack: um tema de partida e, por cima, a marca.",
+  intro: "Como se vê o kiboUp Cloudstack AI: um tema de partida e, por cima, a marca.",
   shared: "Guarda-se no workspace: todos os membros o veem.",
   readOnly:
     "Guarda-se no workspace: todos os membros o veem. Só pode alterá-lo quem tiver permissão para o personalizar (por defeito, os proprietários).",
@@ -27,7 +27,7 @@ export const appearance: Messages["appearance"] = {
       kiboup: { name: "kiboUP", description: "Monocromático com barra de marca e destaque violeta." },
       minimal: { name: "Minimalista", description: "Branco e preto, cantos retos, sem adornos." },
       corporate: { name: "Corporativo", description: "Sóbrio: fundo cru, títulos com serifa e verde-escuro." },
-      embudo: { name: "Embudo", description: "O de sempre do Cloud Stack: cinzento claro, tinta preta e títulos com serifa." },
+      embudo: { name: "Embudo", description: "O de sempre do kiboUp Cloudstack AI: cinzento claro, tinta preta e títulos com serifa." },
     },
   },
   drawer: {
@@ -48,8 +48,8 @@ export const appearance: Messages["appearance"] = {
       "Mostra-se na barra lateral em vez da marca predefinida. PNG, JPEG ou WebP, máx. 2 MB.",
     logoPreview: "Pré-visualização do logótipo",
     name: "Nome da plataforma",
-    namePlaceholder: "Cloud Stack",
-    nameHelp: "Substitui «Cloud Stack» na barra lateral e no separador do navegador.",
+    namePlaceholder: "kiboUp Cloudstack AI",
+    nameHelp: "Substitui «kiboUp Cloudstack AI» na barra lateral e no separador do navegador.",
     colours: "Cores da marca",
     primary: "Cor principal",
     accent: "Cor de destaque",

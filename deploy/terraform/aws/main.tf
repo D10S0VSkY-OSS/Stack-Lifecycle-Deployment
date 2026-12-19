@@ -1,4 +1,4 @@
-# Cloud Stack on AWS: one ECS service on Fargate per component, RDS, ElastiCache and an
+# kiboUp Cloudstack AI on AWS: one ECS service on Fargate per component, RDS, ElastiCache and an
 # S3 bucket for states. Services find each other by name through Service Connect.
 
 locals {

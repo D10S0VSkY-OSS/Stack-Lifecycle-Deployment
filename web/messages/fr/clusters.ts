@@ -149,7 +149,7 @@ export const clusters: Messages["clusters"] = {
     unavailable: "Le cluster ne publie aucune métrique : un serveur de métriques doit être installé pour voir le CPU et la mémoire.",
   },
   addons: {
-    intro: "Capacités que Cloud Stack reconnaît dans le cluster.",
+    intro: "Capacités que kiboUp Cloudstack AI reconnaît dans le cluster.",
     installed: "Installé",
     missing: "Non installé",
     browse: "Voir",
@@ -169,7 +169,7 @@ export const clusters: Messages["clusters"] = {
   },
   helm: {
     source: "Source",
-    outsideSld: "Hors de Cloud Stack",
+    outsideSld: "Hors de kiboUp Cloudstack AI",
     deployChart: "Déployer un chart",
     release: "Release",
     chart: "Chart",
@@ -180,7 +180,7 @@ export const clusters: Messages["clusters"] = {
     empty: "Aucune release Helm.",
   },
   apply: {
-    intro: "Collez un ou plusieurs objets en YAML. Cloud Stack les applique sur le serveur (server-side apply) en tant que « sld » et ne force jamais un conflit avec un autre gestionnaire.",
+    intro: "Collez un ou plusieurs objets en YAML. kiboUp Cloudstack AI les applique sur le serveur (server-side apply) en tant que « sld » et ne force jamais un conflit avec un autre gestionnaire.",
     manifest: "Manifeste",
     dryRun: "Valider sans modifier",
     submit: "Appliquer",

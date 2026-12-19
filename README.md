@@ -24,7 +24,7 @@
   <a href="https://youtu.be/Jl1LwHtXHNo">Watch the video</a> (1 minute) · <a href="https://youtu.be/a0DVS2evycA">en español</a>
 </p>
 
-> **New name.** kiboUp Cloudstack AI is the project you knew as Stack Lifecycle Deployment (SLD) and Cloud Stack. The repository, the images and your data stay the same. The portal and the documentation still say Cloud Stack in some places.
+> **New name.** kiboUp Cloudstack AI is the project you knew as Stack Lifecycle Deployment (SLD) and Cloud Stack. The repository, the images and your data stay the same.
 
 ## AI that proposes, you decide
 

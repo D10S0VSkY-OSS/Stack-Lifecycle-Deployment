@@ -97,7 +97,7 @@ export const landing = {
   },
   connectors: {
     kicker: "Conectores",
-    title: "Lo que ya habla con Cloud Stack.",
+    title: "Lo que ya habla con kiboUp Cloudstack AI.",
     clouds: { title: "Nubes", body: "AWS, Google Cloud, Azure y Kubernetes, con cuentas por entorno." },
     git: { title: "Git", body: "Tus stacks salen de tus repositorios, con la rama y la carpeta que elijas." },
     sso: { title: "Identidad", body: "Google y Microsoft Entra ID, con la foto de tu perfil." },

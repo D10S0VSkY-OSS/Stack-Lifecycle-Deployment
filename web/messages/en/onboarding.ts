@@ -2,7 +2,7 @@ import type { Messages } from "../types";
 
 /** Sign-in and first steps of a new workspace. */
 export const auth: Messages["auth"] = {
-  title: "Cloud Stack",
+  title: "kiboUp Cloudstack AI",
   subtitle: "Sign in with your platform account",
   username: "Username",
   password: "Password",

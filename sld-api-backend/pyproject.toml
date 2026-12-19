@@ -1,7 +1,7 @@
 [project]
 name = "sld-api-backend"
 version = "3.7.0"
-description = "Cloud Stack API Backend"
+description = "kiboUp Cloudstack AI API Backend"
 requires-python = ">=3.14"
 license = { text = "Apache-2.0" }
 authors = [

@@ -25,7 +25,7 @@ export function LandingFooter({ t }: { t: T }) {
       <p aria-hidden className={styles.wordmark}><KiboupMark />KiboUp</p>
       <nav aria-label={t("footer.label")} className={styles.footCols}>
         <div>
-          <h3><a href="#top">Cloud Stack</a></h3>
+          <h3><a href="#top">kiboUp Cloudstack AI</a></h3>
           <ul>{SECTIONS.map((id) => <li key={id}><a href={id === "docs" ? DOCS_URL : `#${id}`}>{t(`nav.${id}`)}</a></li>)}</ul>
         </div>
         {PRODUCTS.map(([id, name, href]) => (

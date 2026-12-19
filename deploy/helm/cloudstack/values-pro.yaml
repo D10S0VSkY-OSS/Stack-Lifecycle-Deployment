@@ -1,4 +1,4 @@
-# Cloud Stack, Pro edition: scans and governance, OPA policies and a durable queue.
+# kiboUp Cloudstack AI, Pro edition: scans and governance, OPA policies and a durable queue.
 scanner: {enabled: true}
 opa: {enabled: true}
 rabbitmq: {enabled: true}

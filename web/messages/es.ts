@@ -45,7 +45,7 @@ export const es = {
   auth,
   cliLogin: {
     title: "Iniciar sesión en la CLI",
-    intro: "Un terminal pide iniciar sesión en Cloud Stack en tu nombre. Comprueba que el código coincide con el que muestra y apruébalo.",
+    intro: "Un terminal pide iniciar sesión en kiboUp Cloudstack AI en tu nombre. Comprueba que el código coincide con el que muestra y apruébalo.",
     code: "Código",
     from: "Solicitado desde",
     approve: "Aprobar",

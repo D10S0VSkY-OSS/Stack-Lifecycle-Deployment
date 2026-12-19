@@ -1,4 +1,4 @@
-# Cloud Stack assistant: API contract
+# kiboUp Cloudstack AI assistant: API contract
 
 Contract between `sld-api-backend` (assistant + dashboards contexts) and the web
 (`web/`). Every assistant path is under `/api/v2/workspaces/{ws}` (the paths below
@@ -74,7 +74,7 @@ Notes:
 
 ### `POST /assistant/runs/{run_id}/stop`
 
-Cloud Stack addition (not in the original design, where only a client abort stops a run).
+kiboUp Cloudstack AI addition (not in the original design, where only a client abort stops a run).
 `run_id` is the AG-UI `runId` the caller started. `204` when a run of the caller
 was stopped, `404` when there is no live run with that id for the caller.
 Aborting the SSE request has the same effect and remains the primary way.
@@ -174,7 +174,7 @@ Every string in a surface (components, data model, title), a choice and a chart 
 is **plain text**: the server refuses Markdown links or images, URLs
 (`http(s)://`, `//`, `data:`, `javascript:`) and HTML tags. The web must still render
 A2UI `Text` and every other A2UI string as plain text (never Markdown or HTML), as
-defence in depth; chart rows are Cloud Stack data and are rendered as plain labels too. A `Button.action` is always
+defence in depth; chart rows are kiboUp Cloudstack AI data and are rendered as plain labels too. A `Button.action` is always
 `{"event": {"name": "<visible answer, ≤80 chars>", "context": {...}}}`: the web sends
 `name` as the next user message, with the resolved `context` as JSON after it.
 
@@ -209,7 +209,7 @@ The whole conversation holds at most 200 000 characters (`422` beyond).
 
 ## 3. Notices (inbox)
 
-Generated from Cloud Stack data by the server (refreshed at most once a minute, when the
+Generated from kiboUp Cloudstack AI data by the server (refreshed at most once a minute, when the
 inbox is read). A notice belongs to a squad; the caller sees the notices of their
 squads (admins: all). Read/dismissed state is per user.
 
@@ -331,7 +331,7 @@ a dimension and no grain; `line`/`area` need a grain. Rows come in long format:
 
 ## Scope of the assistant's data
 
-The agent reads Cloud Stack only through `sld-mcp`, and only with the turn's own pass:
+The agent reads kiboUp Cloudstack AI only through `sld-mcp`, and only with the turn's own pass:
 the workspace's assistant credential plus the asking user's delegation (signed
 by the API with `SLD_MCP_DELEGATION_KEY`, carrying the projects the user may
 read whole and the single environments they reach). MCP answers the

@@ -10,7 +10,7 @@
   "install": "Instalar",
   "architecture": "Arquitetura",
   "license": "Código aberto sob a <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">licença Apache 2.0</a>. Criado e mantido por Diego Hernan La Falce.",
-  "title": "Cloud Stack: todo o ciclo de vida da sua infraestrutura",
+  "title": "kiboUp Cloudstack AI: todo o ciclo de vida da sua infraestrutura",
   "description": "Implante, governe, proteja e controle o custo da sua infraestrutura em um portal nas suas próprias máquinas.",
   "nav": [
     [

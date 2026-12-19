@@ -17,12 +17,12 @@ service `vps-sshd`, not LocalStack.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `message` | string | `hello from Cloud Stack` | Text written to the file; only letters, digits, spaces and `. , _ -`, 1 to 200 chars (it goes into a shell) |
-| `sld_ssh_host` | string | `""` | SSH host; set by Cloud Stack |
-| `sld_ssh_port` | number | `22` | SSH port; set by Cloud Stack |
-| `sld_ssh_user` | string | `""` | SSH user; set by Cloud Stack |
-| `sld_ssh_private_key_file` | string | `""` | Path to the 0600 private key file; set by Cloud Stack |
-| `sld_ssh_host_key` | string | `""` | Pinned host key; set by Cloud Stack, must not be empty (validation fails otherwise) |
+| `message` | string | `hello from kiboUp Cloudstack AI` | Text written to the file; only letters, digits, spaces and `. , _ -`, 1 to 200 chars (it goes into a shell) |
+| `sld_ssh_host` | string | `""` | SSH host; set by kiboUp Cloudstack AI |
+| `sld_ssh_port` | number | `22` | SSH port; set by kiboUp Cloudstack AI |
+| `sld_ssh_user` | string | `""` | SSH user; set by kiboUp Cloudstack AI |
+| `sld_ssh_private_key_file` | string | `""` | Path to the 0600 private key file; set by kiboUp Cloudstack AI |
+| `sld_ssh_host_key` | string | `""` | Pinned host key; set by kiboUp Cloudstack AI, must not be empty (validation fails otherwise) |
 
 The `sld_ssh_*` variables come from the deployment's ssh cloud account as
 `TF_VAR_sld_ssh_*`; never set them by hand. Only `message` is yours to choose.
@@ -37,16 +37,16 @@ The `sld_ssh_*` variables come from the deployment's ssh cloud account as
 
 ```mermaid
 flowchart LR
-    worker["Cloud Stack ssh cloud account (TF_VAR_sld_ssh_*)"]
+    worker["kiboUp Cloudstack AI ssh cloud account (TF_VAR_sld_ssh_*)"]
     TF["terraform_data.hello"]
     VPS["VPS host vps-sshd:22 (user deploy)"]
     F["File /home/user/sld-hello.txt"]
-    Cloud Stack -->|"host, port, user, key, host key"| TF
+    kiboUp Cloudstack AI -->|"host, port, user, key, host key"| TF
     TF -->|"SSH remote-exec (pinned host key)"| VPS
     VPS --> F
 ```
 
-## Deploy on the vps-sshd container with Cloud Stack
+## Deploy on the vps-sshd container with kiboUp Cloudstack AI
 
 This stack does not use LocalStack. The local demo
 (`play-with-sld/docker/docker-compose.localstack.yml`) provides `vps-sshd`: an
@@ -63,7 +63,7 @@ The stack is served as `git://git-examples/sld-examples.git` (branch `main`) wit
 
 1. Create an ssh cloud account for `vps-sshd` (port 22, user `deploy`, the
    throwaway private key and the pinned host key).
-2. Create a stack in Cloud Stack pointing at that repository, branch `main`, project path
+2. Create a stack in kiboUp Cloudstack AI pointing at that repository, branch `main`, project path
    `vps-ssh`; the stack name must start with `vps_`.
 3. Create a deployment with that account and, optionally, `message`.
 4. Run plan, review it, then apply.

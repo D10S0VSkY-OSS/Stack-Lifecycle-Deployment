@@ -99,7 +99,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Claude-Skill + MCP",
     intro:
-      "Ermöglicht Claude, Cloud Stack mit deinem API-Key nur lesend abzufragen. Lade die beiden Dateien herunter, ersetze <YOUR_SLD_API_KEY> in .mcp.json und kopiere SKILL.md nach ~/.claude/skills/sld-platform/.",
+      "Ermöglicht Claude, kiboUp Cloudstack AI mit deinem API-Key nur lesend abzufragen. Lade die beiden Dateien herunter, ersetze <YOUR_SLD_API_KEY> in .mcp.json und kopiere SKILL.md nach ~/.claude/skills/sld-platform/.",
     downloadSkill: "SKILL.md herunterladen",
     downloadMcp: ".mcp.json herunterladen",
     readme: "Anleitung",

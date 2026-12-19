@@ -99,7 +99,7 @@ export const landing: Messages["landing"] = {
   },
   connectors: {
     kicker: "Connectors",
-    title: "What already talks to Cloud Stack.",
+    title: "What already talks to kiboUp Cloudstack AI.",
     clouds: { title: "Clouds", body: "AWS, Google Cloud, Azure and Kubernetes, with accounts per environment." },
     git: { title: "Git", body: "Your stacks come from your repositories, at the branch and folder you choose." },
     sso: { title: "Identity", body: "Google and Microsoft Entra ID, with your profile photo." },

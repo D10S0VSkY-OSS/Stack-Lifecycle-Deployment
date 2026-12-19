@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     # API server  config
     API_V1_STR: str = "/api/v1"
     # Display/brand name (override with SLD_BRAND_NAME)
-    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "Cloud Stack")
+    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "kiboUp Cloudstack AI")
     PROJECT_NAME: str = f"API {BRAND_NAME}"
     DESCRIPTION: str = """
     OpenSource solution that defines and manages the complete lifecycle of resources used and provisioned into a cloud

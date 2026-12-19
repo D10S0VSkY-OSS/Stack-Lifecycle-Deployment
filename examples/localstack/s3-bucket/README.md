@@ -40,12 +40,12 @@ flowchart LR
     B -->|"output bucket_arn"| O["bucket_arn"]
 ```
 
-## Deploy on LocalStack with Cloud Stack
+## Deploy on LocalStack with kiboUp Cloudstack AI
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = s3-bucket`.
 
-1. Create a stack in Cloud Stack (Terraform or OpenTofu engine) pointing at that
+1. Create a stack in kiboUp Cloudstack AI (Terraform or OpenTofu engine) pointing at that
    repository, branch `main`, project path `s3-bucket`.
 2. Create a deployment with the required variable `bucket_name`.
 3. Run plan, review it, then apply.

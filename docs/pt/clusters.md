@@ -19,7 +19,7 @@ comandos:
 | Certificado da CA | PEM, de 1 a 5 certificados. O servidor precisa encadear até ela; as CAs do sistema não são usadas. |
 | Token | Bearer token de uma service account. É guardado selado (`SLD_SECRET_VAULT`) e nunca devolvido. Mudar o servidor ou a CA exige o token de novo. |
 
-O RBAC do token decide o que o Cloud Stack pode fazer. Uma função somente leitura (`view` mais
+O RBAC do token decide o que o kiboUp Cloudstack AI pode fazer. Uma função somente leitura (`view` mais
 `list` em secrets para os releases do Helm) basta para as abas de leitura.
 Escalar, reiniciar, apagar pod e apply exigem verbos de escrita nesses objetos.
 
@@ -66,9 +66,9 @@ escolhem quais deployments a usam, não quem pode navegar por ela. Toda mudança
   não tem aparece como "não instalado".
 - **Secrets e config maps:** apenas os nomes das chaves; os valores nunca saem da API.
 - **Releases do Helm:** lidos dos secrets de release do Helm. Deles saem apenas o nome do chart, a versão
-  e a versão do app, nunca os values. Um release que o Cloud Stack implantou carrega
+  e a versão do app, nunca os values. Um release que o kiboUp Cloudstack AI implantou carrega
   o label `sld-deployment` e leva ao seu deployment; os demais aparecem como "Fora do
-  Cloud Stack". Os charts são implantados a partir de uma stack, nunca por esta página.
+  kiboUp Cloudstack AI". Os charts são implantados a partir de uma stack, nunca por esta página.
 - **Uso:** lido de `metrics.k8s.io`, quando há um metrics server rodando.
 - **Add-ons:** detectados pelo grupo de API que servem ou pela carga de trabalho que rodam
   (`src/clusters/domain/catalog.py`): autoscaling de nós, DNS, certificados, sincronização

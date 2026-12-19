@@ -4,7 +4,7 @@ description: "Find why a deployment's plan, apply or destroy failed and the smal
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [Cloud Stack, Deployments, Troubleshooting]
+  tags: [kiboUp Cloudstack AI, Deployments, Troubleshooting]
 ---
 
 # Failed deployment triage
@@ -27,5 +27,5 @@ Use when someone asks why a deployment failed, or a `failed_deployment` notice i
 
 Answer: one sentence with the cause and the failing resource or line, the evidence
 (task id, the 1-3 error lines that matter), the smallest fix the person can make in
-Cloud Stack (variable, branch, account, version) and whether a new plan is the next step.
+kiboUp Cloudstack AI (variable, branch, account, version) and whether a new plan is the next step.
 Never say you re-ran or fixed anything.

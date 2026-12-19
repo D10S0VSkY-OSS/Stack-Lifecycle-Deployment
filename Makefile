@@ -1,4 +1,4 @@
-# Cloud Stack - developer workflow
+# kiboUp Cloudstack AI - developer workflow
 #
 # Fast local loop: run infra (postgres/redis/rabbit/mongo) in Docker, run the service
 # you are working on natively with `uv` + hot reload. pyproject.toml + uv.lock

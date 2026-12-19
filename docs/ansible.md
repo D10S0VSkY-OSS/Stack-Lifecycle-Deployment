@@ -1,7 +1,7 @@
 # Ansible over SSH
 
 An Ansible stack is named `vps_…` and runs with an **SSH account** (Providers → SSH):
-host, port, user, pinned host key and a write-only private key. Cloud Stack writes the key
+host, port, user, pinned host key and a write-only private key. kiboUp Cloudstack AI writes the key
 and a `known_hosts` with that one key, and names the host `server` in the inventory.
 A host key that does not match stops the run; nothing is trusted on first use.
 
@@ -42,5 +42,5 @@ for the instance.
    deployed with the three variables above plus
    `instance_id = ${deployments.<id>.outputs.instance_id}`.
 
-Apply prints `Hello world from Cloud Stack on instance i-…` and leaves
+Apply prints `Hello world from kiboUp Cloudstack AI on instance i-…` and leaves
 `~/hello-from-sld.txt` on the server.

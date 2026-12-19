@@ -3,7 +3,7 @@ import type { Messages } from "../types";
 /** German copy of the appearance settings: presets, brand customisation and their checks. */
 export const appearance: Messages["appearance"] = {
   title: "Erscheinungsbild",
-  intro: "So sieht Cloud Stack aus: ein Ausgangsdesign und darüber dein Branding.",
+  intro: "So sieht kiboUp Cloudstack AI aus: ein Ausgangsdesign und darüber dein Branding.",
   shared: "Wird im Workspace gespeichert: alle Mitglieder sehen es.",
   readOnly:
     "Wird im Workspace gespeichert: alle Mitglieder sehen es. Nur wer die Berechtigung zum Anpassen hat (standardmäßig die Eigentümer), kann es ändern.",
@@ -47,8 +47,8 @@ export const appearance: Messages["appearance"] = {
     logoHelp: "Wird in der Seitenleiste anstelle der Standardmarke angezeigt. PNG, JPEG oder WebP, max. 2 MB.",
     logoPreview: "Vorschau des Logos",
     name: "Name der Plattform",
-    namePlaceholder: "Cloud Stack",
-    nameHelp: "Ersetzt „Cloud Stack“ in der Seitenleiste und im Browser-Tab.",
+    namePlaceholder: "kiboUp Cloudstack AI",
+    nameHelp: "Ersetzt „kiboUp Cloudstack AI“ in der Seitenleiste und im Browser-Tab.",
     colours: "Markenfarben",
     primary: "Hauptfarbe",
     accent: "Akzentfarbe",

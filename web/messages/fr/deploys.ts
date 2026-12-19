@@ -83,7 +83,7 @@ export const deploys: Messages["deploys"] = {
     deleteBody: "L'infrastructure doit déjà être détruite.",
     forceDelete: "Forcer la suppression de l'enregistrement ?",
     forceDeleteBody:
-      "Supprime l'enregistrement même si l'infrastructure existe encore ; elle restera hors de Cloud Stack.",
+      "Supprime l'enregistrement même si l'infrastructure existe encore ; elle restera hors de kiboUp Cloudstack AI.",
   },
   summary: { stack: "Stack", branch: "Branche", environment: "Environnement", by: "Par" },
   power: {

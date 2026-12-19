@@ -1,6 +1,6 @@
 # Événements et webhooks
 
-Cloud Stack peut prévenir d'autres systèmes lorsqu'un deployment démarre, réussit ou échoue. Il couvre apply, destroy, plan et drift. D'autres systèmes peuvent aussi l'appeler pour exécuter une action.
+kiboUp Cloudstack AI peut prévenir d'autres systèmes lorsqu'un deployment démarre, réussit ou échoue. Il couvre apply, destroy, plan et drift. D'autres systèmes peuvent aussi l'appeler pour exécuter une action.
 
 ## Webhooks
 

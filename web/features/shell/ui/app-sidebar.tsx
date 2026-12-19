@@ -26,7 +26,7 @@ function useFailedCount() {
   return countStages(useDeployStages(deploys)).failed;
 }
 
-/** The Cloud Stack mark or the workspace's own logo, with its platform name. */
+/** The kiboUp Cloudstack AI mark or the workspace's own logo, with its platform name. */
 function Brand() {
   const { branding, logoUrl: src } = useAppearance();
   const icon = src ? (
@@ -35,7 +35,7 @@ function Brand() {
   ) : (
     <BrandMark size={28} />
   );
-  return <SidebarBrand icon={icon} subtitle={branding.name ? "Cloud Stack" : undefined} title={branding.name ?? "Cloud Stack"} />;
+  return <SidebarBrand icon={icon} subtitle={branding.name ? "kiboUp Cloudstack AI" : undefined} title={branding.name ?? "kiboUp Cloudstack AI"} />;
 }
 
 export function AppSidebar({ nav }: { nav: readonly NavItem[] }) {
