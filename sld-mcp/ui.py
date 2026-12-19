@@ -27,6 +27,8 @@ COMPONENTS = frozenset(
     }
 )
 MAX_COMPONENTS, MAX_DATA_BYTES, MAX_TEXT, MAX_ACTION, MAX_CHARTS = 150, 64_000, 2000, 80, 4
+# Told to the model in the result: an echo alone reads as "not answered" and it asks again.
+SHOWN = "The person already sees this. Do not call this tool again: end your turn and wait."
 MIN_OPTIONS, MAX_OPTIONS, MAX_OPTION_CHARS = 2, 5, 60
 # Links, images, URLs and HTML: a rendered one could carry SLD data to another site.
 # Defence in depth only; the web renders these fields as plain text.
@@ -198,4 +200,4 @@ def choice(question: str, options: list[str]) -> dict[str, Any]:
     too_long = any(len(option) > MAX_OPTION_CHARS for option in cleaned)
     if not MIN_OPTIONS <= len(cleaned) <= MAX_OPTIONS or too_long or not question.strip():
         raise UiError(f"ask with a question and {MIN_OPTIONS}-{MAX_OPTIONS} short options")
-    return {"question": question.strip(), "options": cleaned}
+    return {"question": question.strip(), "options": cleaned, "status": SHOWN}

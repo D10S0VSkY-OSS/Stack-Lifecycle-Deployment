@@ -82,7 +82,7 @@ export const deploys: Messages["deploys"] = {
     deleteBody: "A infraestrutura deve já estar destruída.",
     forceDelete: "Forçar a eliminação do registo?",
     forceDeleteBody:
-      "Elimina o registo mesmo que a infraestrutura continue a existir; ficará fora do kiboUp Stacks.",
+      "Elimina o registo mesmo que a infraestrutura continue a existir; ficará fora do Cloud Stack.",
   },
   summary: { stack: "Stack", branch: "Ramo", environment: "Ambiente", by: "Por" },
   power: {

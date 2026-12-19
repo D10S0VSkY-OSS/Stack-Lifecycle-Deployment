@@ -161,6 +161,10 @@ def test_an_apply_waits_for_approval(acme, deployment, queued, sqlite_db):
     assert approved.status_code == 200 and approved.json()["approved_by"] == "alice"
     assert _act(acme, "bob", deployment, "applies", _key()).status_code == 202
     assert queued == [("apply", deployment.id, "bob")]
+    log = acme["call"]("alice", "GET", "/activity").json()["items"]
+    done = {(e["username"], e["action"]) for e in log if "Deployment" in e["action"]}
+    name = deployment.name
+    assert {("alice", f"Approve Deployment {name}"), ("bob", f"Apply Deployment {name}")} <= done
 
 
 @pytest.fixture

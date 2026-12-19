@@ -66,7 +66,12 @@ def base_dir(identity: str, project_path: str = "") -> str:
     if not os.path.isdir(base):
         os.makedirs(base, mode=0o700, exist_ok=True)
         os.chmod(base, 0o700)
-    return f"{base}/{project_path}" if project_path else base
+    if not project_path:
+        return base
+    inside = os.path.normpath(os.path.join(base, project_path))
+    if not inside.startswith(base + os.sep):
+        raise ValueError("the project path leaves the repository")
+    return inside
 
 
 def fresh(identity: str) -> str:

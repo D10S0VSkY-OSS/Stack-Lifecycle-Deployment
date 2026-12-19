@@ -4,7 +4,7 @@ description: "Help pick a stack from the catalog and prepare its variables for a
 version: 1.0.0
 license: Apache-2.0
 metadata:
-  tags: [kiboUp Stacks, Stacks, Catalog]
+  tags: [Cloud Stack, Stacks, Catalog]
 ---
 
 # Stack catalog help
@@ -22,6 +22,6 @@ Use when someone asks which stack to use, what a stack needs, or how to deploy o
    their non-secret variable values as examples.
 
 Answer: the stack you recommend and why in one line, the required variables as a
-short table (name, type, example), the target environment, and the next step in kiboUp Stacks
+short table (name, type, example), the target environment, and the next step in Cloud Stack
 (create the deployment, then plan). Offer a `ui_surface` form when there are more
-than three variables. Never ask for or repeat secrets: they go in the kiboUp Stacks form.
+than three variables. Never ask for or repeat secrets: they go in the Cloud Stack form.

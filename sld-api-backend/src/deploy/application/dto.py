@@ -3,14 +3,17 @@
 
 """Request and response models of /workspaces/{ws}/deployments (v2)."""
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from src.deploy.domain.cloud import CLOUDS, ENGINES, Kind
 from src.deploy.domain.entities.deploy import FileName, GitRef, Name, OptionalCron, RepoPath, Tag
 from src.shared_kernel.application.pagination import PageQuery
 from src.shared_kernel.domain.clock import utc_iso
+
+# Where a deployment's events go: https to a host (no user:pass@), checked again on send.
+WebhookUrl = Annotated[str, StringConstraints(pattern=r"^https://[A-Za-z0-9.-]+(:[0-9]+)?(/\S*)?$")]
 
 _STRICT = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -35,7 +38,7 @@ class DeploymentCreate(BaseModel):
     project_path: RepoPath | None = None
     tags: list[Tag] | None = None
     tf_version: str | None = Field(default=None, max_length=50)
-    webhook_url: str | None = Field(default=None, max_length=500)
+    webhook_url: WebhookUrl | None = Field(default=None, max_length=500)
     start_time: OptionalCron = None
     destroy_time: OptionalCron = None
     source_deployment_id: int | None = Field(
@@ -148,7 +151,7 @@ class DeploymentUpdate(BaseModel):
     project_path: RepoPath | None = None
     tags: list[Tag] | None = None
     tf_version: str | None = Field(default=None, max_length=50)
-    webhook_url: str | None = Field(default=None, max_length=500)
+    webhook_url: WebhookUrl | None = Field(default=None, max_length=500)
 
 
 class ProtectionIn(BaseModel):

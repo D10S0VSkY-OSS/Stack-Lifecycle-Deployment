@@ -62,3 +62,10 @@ def test_a_wrong_password_is_refused(v2_client, make_user):
     make_user("alice")
     refused = v2_client.post(f"{PREFIX}/auth/token", json={"username": "alice", "password": "no"})
     assert refused.status_code == 403  # as v1 answered
+
+
+def test_an_unknown_user_gets_the_same_answer_as_a_wrong_password(v2_client):
+    body = {"username": "nobody-here", "password": "no"}
+    refused = v2_client.post(f"{PREFIX}/auth/token", json=body)
+    assert refused.status_code == 403
+    assert refused.json()["detail"] == "Incorrect username or password"

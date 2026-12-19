@@ -69,6 +69,7 @@ from src.scheduler.infrastructure.http import routes as schedule_routes
 from src.shared_kernel.application.idempotency import IdempotencyStore
 from src.shared_kernel.infrastructure.http import install_error_mapping
 from src.shared_kernel.infrastructure.redis_idempotency import RedisIdempotency
+from src.stacks.infrastructure.http import composition_routes as stack_compositions
 from src.stacks.infrastructure.http import inference_routes as stack_inference
 from src.stacks.infrastructure.http import repo_routes as stack_repos
 from src.stacks.infrastructure.http import routes as stack_routes
@@ -138,6 +139,7 @@ CONTEXT_ROUTES = (
     stack_repos,
     stack_inference,
     app_routes,
+    stack_compositions,
     scan_routes,
     inventory_routes,
     activity_routes,

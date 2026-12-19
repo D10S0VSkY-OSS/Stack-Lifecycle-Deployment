@@ -36,6 +36,7 @@ export const TOOLS = {
   askChoice: "ui_ask_choice",
   proposeChart: "ui_propose_chart",
   surface: "ui_surface",
+  proposeStack: "ui_propose_stack",
   navigate: "ui_navigate",
   openDeployment: "ui_open_deployment",
   filterDeployments: "ui_filter_deployments",

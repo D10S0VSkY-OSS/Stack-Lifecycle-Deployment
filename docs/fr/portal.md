@@ -11,7 +11,7 @@
 | Planifications | Lancer un deployment, une vérification de drift, une politique ou un scan selon un calendrier. |
 | Fournisseurs | Connecter des comptes cloud, des clusters et des serveurs. |
 | [Kubernetes](clusters.md) | Voir et gérer ce qui tourne dans Kubernetes. |
-| Intégrations | Conserver les tokens de GitHub, GitLab, Jira et d'autres. Les dépôts privés les utilisent. |
+| Intégrations | Conserver le token de GitHub ou GitLab. Les dépôts privés et Kiboop l'utilisent. |
 | Scans (Pro) | Vérifier le code de vos stacks et la posture de vos comptes cloud, une fois ou chaque jour. Un constat dont la correction est connue mène à sa règle. |
 | Gouvernance (Pro) | Surveiller un compte avec des règles prêtes à l'emploi, de sécurité ou de coût. Elles ne font que signaler jusqu'à ce que vous choisissiez de corriger, et une suppression demande de saisir le nom du compte. Corriger exige un rôle qui l'autorise. |
 | FinOps | Comparer les budgets aux dépenses et examiner les économies possibles. |

@@ -34,7 +34,7 @@ class SsoSettings(BaseSettings):
     entra_client_secret: SecretStr = SecretStr("")
     # false: only people who already have an account (by verified email) sign in by SSO.
     # A new user can create a workspace and run jobs, so a shared host turns this off.
-    signup: bool = True
+    signup: bool = False
 
 
 def _google_issuer(claims: dict[str, Any]) -> str | None:

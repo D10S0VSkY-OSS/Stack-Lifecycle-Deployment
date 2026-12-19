@@ -3,6 +3,7 @@ import { Markdown } from "@sld/ui/markdown";
 import styles from "./chat.module.css";
 import { textOf } from "../lib/conversation-history";
 import { visibleText } from "../lib/hidden-context";
+import { askedAlready } from "../lib/repeated-question";
 import { rendererFor } from "./tools/registry";
 import type { ToolProps } from "./tools/tool-props";
 
@@ -35,7 +36,7 @@ export function MessageView({ message, all, chat, streaming }: Props) {
       )}
       {message.toolCalls?.map((call) => {
         const Renderer = rendererFor(call.function.name);
-        if (!Renderer) return null;
+        if (!Renderer || askedAlready(all, call.id)) return null;
         return (
           <Renderer
             key={call.id}

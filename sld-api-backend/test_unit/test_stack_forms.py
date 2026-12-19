@@ -5,6 +5,7 @@
 refresh, server-side value checks and the HTTP edge."""
 
 import json
+import uuid
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -253,3 +254,26 @@ def test_a_form_stays_in_its_workspace(v1_db, sqlite_sessions):
     bind_workspace(other, other.query(WorkspaceRow).filter_by(slug="other").one().id)
     assert SqlStackForms(other).get(stack.id) is None
     other.close()
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://169.254.169.254/latest/meta-data/",
+        "file:///etc",
+        "ssh://git@github.com/acme/vpc.git",
+        "https://10.0.0.1/acme/vpc.git",
+        "https://intranet.example/acme/vpc.git",
+    ],
+)
+def test_worker_never_clones_what_the_api_would_not_read(v1_db, monkeypatch, url):
+    from src.shared.helpers import push_task
+    from src.shared_kernel.domain.errors import DomainError
+
+    sent = []
+    monkeypatch.setattr(push_task.celery_app, "send_task", lambda *a, **k: sent.append(a))
+    with pytest.raises(DomainError):
+        push_task.sync_git(
+            "s", url, "main", "", "default", "squad", "n", workspace_id=str(uuid.uuid4()), db=v1_db
+        )
+    assert not sent

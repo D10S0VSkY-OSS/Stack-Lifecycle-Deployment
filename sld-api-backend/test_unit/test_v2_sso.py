@@ -30,8 +30,9 @@ def idp():
 @pytest.fixture
 def client(sqlite_sessions, idp):
     settings = SsoSettings(
-        web_url="http://web.test", google_client_id="client-1", google_client_secret="s"
-    )
+        web_url="http://web.test", google_client_id="client-1", google_client_secret="s",
+        signup=True,
+    )  # fmt: skip
     wiring = SsoWiring(
         settings, configured_providers(settings, idp.transport()), FernetPendingSeal(SEAL_KEY)
     )

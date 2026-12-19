@@ -92,6 +92,17 @@ async def deactivate_user(user_id: UserId, admin: PlatformAdmin) -> PlatformUser
     return PlatformUserOut.of(await v1_users.deactivate(admin, target))
 
 
+@router.delete(
+    "/{user_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    operation_id="delete_platform_user",
+    summary="Delete a deactivated user account and its API keys",
+    responses=error_responses(404, 409),
+)
+async def delete_user(user_id: UserId, admin: PlatformAdmin) -> None:
+    await v1_users.delete(admin, v1_users.find(admin.db, user_id))
+
+
 @router.put(
     "/{user_id}/password",
     status_code=status.HTTP_204_NO_CONTENT,

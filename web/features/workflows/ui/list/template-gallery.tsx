@@ -1,23 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Boxes, GitCompareArrows, Rocket, Undo2, type LucideIcon } from "lucide-react";
 import { useStacks } from "@/features/stacks/lib/queries";
 import { useTranslations } from "@/lib/i18n-client";
 import { TEMPLATES, availableTemplates, type TemplateId } from "../../lib/templates";
 import styles from "./list.module.css";
-import { StepPreview } from "./step-preview";
-
-const ICONS: Record<TemplateId, LucideIcon> = {
-  promote: Rocket,
-  blueGreen: GitCompareArrows,
-  rollback: Undo2,
-  localstack: Boxes,
-};
+import { FlowCover } from "./flow-cover";
 
 function TemplateCard({ id, stacks }: { id: TemplateId; stacks: string[] }) {
   const t = useTranslations("workflowList");
-  const Icon = ICONS[id];
   const steps = TEMPLATES[id](stacks);
   const name = t(`templateCards.${id}.name`);
   return (
@@ -27,17 +18,12 @@ function TemplateCard({ id, stacks }: { id: TemplateId; stacks: string[] }) {
         className={styles.card}
         href={`/workflows/new?template=${id}`}
       >
-        <span className={styles.cardHead}>
-          <span className={styles.icon}>
-            <Icon aria-hidden size={18} />
-          </span>
-          <span className={styles.titles}>
-            <span className={`${styles.name} ${styles.wrap}`}>{name}</span>
-            <span className={styles.muted}>{t("steps", { count: Object.keys(steps).length })}</span>
-          </span>
+        <FlowCover steps={steps} />
+        <span className={styles.body}>
+          <span className={`${styles.name} ${styles.wrap}`}>{name}</span>
+          <span className={styles.muted}>{t(`templateCards.${id}.text`)}</span>
+          <span className={styles.meta}>{t("steps", { count: Object.keys(steps).length })}</span>
         </span>
-        <span className={styles.muted}>{t(`templateCards.${id}.text`)}</span>
-        <StepPreview steps={steps} />
       </Link>
     </li>
   );

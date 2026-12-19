@@ -2,7 +2,7 @@
 
 AWS CDK (Python) app that creates one SQS queue and one S3 bucket inside a single
 stack, `SldCdkSqs`, and tags the whole stack with `ManagedBy=sld`. It is deployed
-by kiboUp Stacks's `cdk` engine. Region, keys and endpoint come from the deployment's cloud
+by Cloud Stack's `cdk` engine. Region, keys and endpoint come from the deployment's cloud
 account (LocalStack in the demo), not from the app.
 
 ## Resources
@@ -47,12 +47,12 @@ flowchart LR
     B -->|"output BucketArn"| O2["BucketArn"]
 ```
 
-## Deploy on LocalStack with kiboUp Stacks
+## Deploy on LocalStack with Cloud Stack
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = cdk-sqs`.
 
-1. Create a stack in kiboUp Stacks with the `cdk` engine, repository
+1. Create a stack in Cloud Stack with the `cdk` engine, repository
    `git://git-examples/sld-examples.git`, branch `main`, project path `cdk-sqs`.
 2. Create a deployment on a LocalStack cloud account and set `queue_name` and
    `bucket_name` (optional: the `cdk.json` defaults apply otherwise).

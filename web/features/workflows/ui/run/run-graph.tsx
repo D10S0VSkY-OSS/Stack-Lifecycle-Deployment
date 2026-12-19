@@ -31,7 +31,7 @@ export function RunGraph({ run }: { run: WorkflowRun }) {
   const items = useMemo(() => runSteps(run.nodes), [run.nodes]);
   const node = run.nodes.find((n) => n.key === selected) ?? null;
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className={node ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]" : "grid gap-4"}>
       <div className="min-w-0">
         <FlowCanvas items={items} onSelect={setSelected} selected={selected} />
       </div>

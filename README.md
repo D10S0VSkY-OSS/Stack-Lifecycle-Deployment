@@ -1,7 +1,7 @@
 <p align="center">
   <img src="img/logo.png" alt="" width="80" height="80">
 </p>
-<h1 align="center">kiboUp Stacks</h1>
+<h1 align="center">Cloud Stack</h1>
 <p align="center">
   Deploy, govern, secure and pay for your<br>
   infrastructure from one portal that runs on your own machines.

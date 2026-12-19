@@ -17,6 +17,10 @@ docker compose -f docker-compose.dev.yml -f docker-compose.opa.yml \
 Secrets and settings come from `play-with-sld/.env` (git-ignored); pass it with
 `--env-file ../.env`.
 
+The ports listen on 127.0.0.1 only. To open them to your network, set
+`SLD_BIND_ADDRESS=0.0.0.0` and `SLD_SSO_WEB_URL` to the address people use: creating
+the first administrator then asks for the code from `setup_code.py`.
+
 ## Compose files
 
 | File | Adds |

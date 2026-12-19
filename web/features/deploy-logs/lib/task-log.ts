@@ -1,17 +1,10 @@
 import type { TaskResult } from "@/lib/sld";
 
-// DESTROYING included: deleting the record mid-destroy breaks the worker's workspace,
-// so the UI blocks actions until the task resolves.
-export const RUNNING_STATES = new Set([
-  "PENDING",
-  "STARTED",
-  "PLANNING",
-  "APPLYING",
-  "DESTROYING",
-  "RETRY",
-]);
+/** Anything else is a step of the run (PULLING, PLANNING, APPLYING…): naming the steps here
+ *  froze the log, and unblocked the actions, at each one the worker added. */
+const FINISHED = new Set(["SUCCESS", "FAILURE", "REVOKED"]);
 
-export const isRunning = (state: string | undefined) => !!state && RUNNING_STATES.has(state);
+export const isRunning = (state: string | undefined) => !!state && !FINISHED.has(state);
 
 /** The task's stdout flattened (it arrives as a list of lines or a string). */
 export function taskLog(task?: TaskResult): string {

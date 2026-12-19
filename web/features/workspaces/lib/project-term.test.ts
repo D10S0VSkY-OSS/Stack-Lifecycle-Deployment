@@ -37,9 +37,7 @@ describe("project term", () => {
   it("agrees list hints and keeps fixed words where the noun is not the term", () => {
     expect(say("admin.pending.squads", CUENTA)).toBe("Cuentas (separadas por comas)");
     expect(say("admin.pending.squads")).toBe("Proyectos (separados por comas)");
-    expect(say("admin.integrations.squads", CUENTA)).toBe(
-      "Cuentas (separadas por comas, o * para todas)",
-    );
+    expect(say("admin.integrations.squads", CUENTA)).toBe("Cuentas que pueden usarla");
     expect(say("projectTerm.pickOrAll")).toBe("— todas, o la de cada proyecto —");
     expect(say("stacks.fieldHelp.squad_access", CUENTA)).toBe("* da acceso a todas las cuentas.");
   });

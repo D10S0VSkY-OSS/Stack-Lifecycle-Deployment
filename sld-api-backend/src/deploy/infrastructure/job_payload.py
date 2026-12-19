@@ -65,18 +65,29 @@ def stamp(db: Session, params: DeployParams) -> DeployParams:
 
 
 def cost_estimator(db: Session) -> dict[str, str]:
-    """Coin's endpoint and key when the platform setting picks it and all three are set;
-    the key travels vault-encrypted, as cloud credentials do."""
+    """The estimator the platform setting picks, when its settings are all there; the key
+    travels vault-encrypted, as cloud credentials do. Empty: the built-in price book."""
     from src.appsettings.infrastructure.repositories import resolve
     from src.shared.security.vault import encrypt
 
-    if (resolve(db, "SLD_COST_ESTIMATOR") or "").strip().lower() != "coin":
+    def setting(key: str) -> str:
+        return (resolve(db, key) or "").strip()
+
+    chosen = setting("SLD_COST_ESTIMATOR").lower()
+    if chosen == "price-api":
+        found = {
+            "kind": "price-api",
+            "url": setting("SLD_PRICE_API_URL").rstrip("/"),
+            "api_key": setting("SLD_PRICE_API_KEY"),
+        }
+    elif chosen == "coin":
+        found = {
+            "url": setting("SLD_COIN_URL").rstrip("/"),
+            "workspace_id": setting("SLD_COIN_WORKSPACE_ID"),
+            "api_key": setting("SLD_COIN_API_KEY"),
+        }
+    else:
         return {}
-    found = {
-        "url": (resolve(db, "SLD_COIN_URL") or "").strip().rstrip("/"),
-        "workspace_id": (resolve(db, "SLD_COIN_WORKSPACE_ID") or "").strip(),
-        "api_key": (resolve(db, "SLD_COIN_API_KEY") or "").strip(),
-    }
     if not all(found.values()):
         return {}
     return found | {"api_key": encrypt(found["api_key"])}

@@ -19,6 +19,7 @@ def read_variables(db: Session, stack) -> tuple[str, dict, list[str]]:
     # A token from a matching integration lets private repos be cloned (host + squad).
     scope_squad = stack.squad_access[0] if stack.squad_access else "*"
     task_id, var_json = sync_git(
+        db=db,
         workspace_id=str(current_workspace(db)),
         stack_name=stack.stack_name,
         git_repo=stack.git_repo,

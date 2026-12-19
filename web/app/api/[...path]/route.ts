@@ -61,7 +61,8 @@ async function proxy(
   const headers = new Headers();
   // if-none-match: the branding logo answers 304 to a browser that already has it.
   // idempotency-key: a retried deploy action must reach the API with its first key.
-  for (const name of ["accept", "content-type", "if-none-match", "idempotency-key"]) {
+  // x-forwarded-for: the caller's address from the front proxy, so limits are per person.
+  for (const name of ["accept", "content-type", "if-none-match", "idempotency-key", "x-forwarded-for"]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }

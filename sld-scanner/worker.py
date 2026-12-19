@@ -541,14 +541,32 @@ def _trusted_git_hosts() -> set[str]:
     return {host.strip().lower() for host in raw.split(",") if host.strip()}
 
 
-def _allowed_repo(git_repo: str) -> bool:
-    """https and git@ as always; git:// (plain, unauthenticated) only from the hosts the
-    operator trusts in SLD_GIT_TRUSTED_HOSTS, the same rule the API applies."""
-    if git_repo.startswith(("https://", "git@")):
-        return True
+def _repo_env(git_repo: str) -> dict:
+    """git's environment for the stack's repo, by the API's rule: git:// (plain) only from
+    the hosts in SLD_GIT_TRUSTED_HOSTS; https only to public addresses, pinned so a second
+    DNS answer or a redirect cannot send git elsewhere. ssh and the rest are refused."""
     parts = urllib.parse.urlsplit(git_repo)
-    plain = parts.scheme == "git" and "@" not in parts.netloc
-    return plain and not parts.query and (parts.hostname or "") in _trusted_git_hosts()
+    host = (parts.hostname or "").lower().rstrip(".")
+    # GIT_TERMINAL_PROMPT=0: a private repo fails fast instead of waiting for a password.
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ALLOW_PROTOCOL": "https:git"}
+    plain = parts.scheme == "git" and "@" not in parts.netloc and not parts.query
+    if plain and host in _trusted_git_hosts():
+        return env
+    if parts.scheme != "https" or not host:
+        raise RuntimeError("Unsupported git repo (expected https:// or git:// from a trusted host)")
+    try:
+        port = parts.port or 443
+        found = [i[4][0] for i in socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)]
+    except (ValueError, OSError):
+        raise RuntimeError("the repository's host does not resolve") from None
+    if not found or not all(map(_public_ip, found)):
+        raise RuntimeError("the repository's host resolves to a non-public address")
+    shown = f"[{found[0]}]" if ":" in found[0] else found[0]
+    config = [("http.followRedirects", "false"), ("http.curloptResolve", f"{host}:{port}:{shown}")]
+    env["GIT_CONFIG_COUNT"] = str(len(config))
+    for i, (key, value) in enumerate(config):
+        env[f"GIT_CONFIG_KEY_{i}"], env[f"GIT_CONFIG_VALUE_{i}"] = key, value
+    return env
 
 
 def _clone(git_repo, branch, workdir, workspace_id):
@@ -558,10 +576,7 @@ def _clone(git_repo, branch, workdir, workspace_id):
     validate them and pass `--` before the positionals so a value beginning with
     `-` can't be smuggled in as a git flag (argument injection). Private repos are
     cloned with a token resolved from a matching gitlab/github integration."""
-    if not _allowed_repo(git_repo):
-        raise RuntimeError(
-            "Unsupported git repo (expected https://, git@ or git:// from a trusted host)"
-        )
+    env = _repo_env(git_repo)
     if not _BRANCH_RE.match(branch):
         raise RuntimeError("Invalid branch name")
     token = _resolve_git_token(git_repo, workspace_id)
@@ -570,9 +585,6 @@ def _clone(git_repo, branch, workdir, workspace_id):
         "[iac-scan] cloning %s (branch=%s) auth=%s", host, branch, "token" if token else "anonymous"
     )
     clone_url = _authed_url(git_repo, token)
-    # GIT_TERMINAL_PROMPT=0: never block on an interactive username/password
-    # prompt for a private repo — fail fast with a clear message instead.
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
     cmd = ["git", "clone", "--depth", "1", "--branch", branch, "--", clone_url, workdir]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300, env=env)
     if proc.returncode != 0 and "Remote branch" in (proc.stderr or ""):

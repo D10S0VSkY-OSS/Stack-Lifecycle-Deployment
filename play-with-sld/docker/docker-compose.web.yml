@@ -10,6 +10,6 @@ services:
     environment:
       API_BASE_URL: http://api-backend:8000
     ports:
-      - "${SLD_WEB_PORT:-3110}:3100"
+      - "${SLD_BIND_ADDRESS:-127.0.0.1}:${SLD_WEB_PORT:-3110}:3100"
     depends_on:
       - api-backend

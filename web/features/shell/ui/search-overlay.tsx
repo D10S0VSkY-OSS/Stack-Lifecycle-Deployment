@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "@/lib/i18n-client";
+import { useSearchShortcut } from "../lib/search-shortcut";
 import { SEARCH_KINDS, searchResults, type SearchKind } from "../lib/search-results";
 import { useSearchSources } from "../lib/use-search-sources";
 import type { NavItem } from "./breadcrumb";
@@ -97,9 +98,10 @@ function SearchOverlay({ nav, onClose }: { nav: readonly NavItem[]; onClose: () 
 export function MinimalSearch({ nav }: { nav: readonly NavItem[] }) {
   const t = useTranslations("shell.searchOverlay");
   const [open, setOpen] = useState(false);
+  useSearchShortcut(useCallback(() => setOpen(true), []));
   return (
     <>
-      <button aria-haspopup="dialog" className={styles.trigger} onClick={() => setOpen(true)} type="button">
+      <button aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" className={styles.trigger} onClick={() => setOpen(true)} type="button">
         {t("open")}
       </button>
       {open ? <SearchOverlay nav={nav} onClose={() => setOpen(false)} /> : null}

@@ -4,7 +4,7 @@ import { EngineLogo } from "@/features/stacks/ui/engine-logo";
 import { StackIcon } from "@/features/stacks/ui/stack-icon";
 import { galleryUrl } from "@/features/stacks/lib/gallery";
 import { TEMPLATES } from "@/features/workflows/lib/templates";
-import { StepPreview } from "@/features/workflows/ui/list/step-preview";
+import { FlowCover } from "@/features/workflows/ui/list/flow-cover";
 import type { Blueprint } from "../lib/catalogue";
 import styles from "./blueprints.module.css";
 
@@ -13,8 +13,8 @@ export function Cover({ item, large }: { item: Blueprint; large?: boolean }) {
   const size = large ? styles.large : "";
   if (item.template) {
     return (
-      <span aria-hidden className={`${styles.cover} ${styles.steps} ${size}`}>
-        <StepPreview steps={TEMPLATES[item.template]([])} />
+      <span aria-hidden className={`${styles.flow} ${size}`}>
+        <FlowCover steps={TEMPLATES[item.template]([])} />
       </span>
     );
   }

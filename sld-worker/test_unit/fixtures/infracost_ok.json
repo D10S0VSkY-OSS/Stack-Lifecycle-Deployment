@@ -1,0 +1,66 @@
+{
+ "currency": "USD",
+ "totalMonthlyCost": "251.106",
+ "diffTotalMonthlyCost": "251.106",
+ "summary": {
+  "totalDetectedResources": 8,
+  "totalSupportedResources": 8,
+  "totalUnsupportedResources": 0,
+  "totalUsageBasedResources": 7,
+  "totalNoPriceResources": 0,
+  "unsupportedResourceCounts": {},
+  "noPriceResourceCounts": {}
+ },
+ "projects": [
+  {
+   "name": "plan.json",
+   "metadata": {
+    "type": "terraform_plan_json"
+   },
+   "breakdown": {
+    "resources": [
+     {
+      "name": "module.db.aws_db_instance.main",
+      "resourceType": "aws_db_instance",
+      "monthlyCost": "110.45"
+     },
+     {
+      "name": "aws_instance.app[\"a\"]",
+      "resourceType": "aws_instance",
+      "monthlyCost": "61.536"
+     },
+     {
+      "name": "aws_instance.app[\"b\"]",
+      "resourceType": "aws_instance",
+      "monthlyCost": "61.536"
+     },
+     {
+      "name": "aws_instance.web[0]",
+      "resourceType": "aws_instance",
+      "monthlyCost": "8.392"
+     },
+     {
+      "name": "aws_instance.web[1]",
+      "resourceType": "aws_instance",
+      "monthlyCost": "8.392"
+     },
+     {
+      "name": "aws_instance.unknown",
+      "resourceType": "aws_instance",
+      "monthlyCost": "0.8"
+     },
+     {
+      "name": "aws_eip.ip",
+      "resourceType": "aws_eip",
+      "monthlyCost": "0"
+     },
+     {
+      "name": "aws_kinesis_stream.odd",
+      "resourceType": "aws_kinesis_stream",
+      "monthlyCost": null
+     }
+    ]
+   }
+  }
+ ]
+}

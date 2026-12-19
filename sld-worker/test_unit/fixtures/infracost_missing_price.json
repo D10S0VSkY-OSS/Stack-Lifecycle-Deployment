@@ -1,0 +1,55 @@
+{
+ "currency": "USD",
+ "totalMonthlyCost": "3.42",
+ "diffTotalMonthlyCost": "3.42",
+ "summary": {
+  "totalDetectedResources": 2,
+  "totalSupportedResources": 2,
+  "totalUnsupportedResources": 0,
+  "totalUsageBasedResources": 2,
+  "totalNoPriceResources": 0,
+  "unsupportedResourceCounts": {},
+  "noPriceResourceCounts": {}
+ },
+ "projects": [
+  {
+   "name": "vpc",
+   "metadata": {
+    "type": "terraform_plan_json"
+   },
+   "breakdown": {
+    "resources": [
+     {
+      "name": "aws_db_instance.x1",
+      "resourceType": "aws_db_instance",
+      "monthlyCost": "2.54",
+      "costComponents": [
+       {
+        "name": "Database instance (on-demand, Single-AZ, db.zz9)",
+        "monthlyCost": "0",
+        "priceNotFound": true
+       },
+       {
+        "name": "Storage (general purpose SSD, gp2)",
+        "monthlyCost": "2.54",
+        "priceNotFound": false
+       }
+      ]
+     },
+     {
+      "name": "aws_instance.x0",
+      "resourceType": "aws_instance",
+      "monthlyCost": "0.88",
+      "costComponents": [
+       {
+        "name": "Instance usage (Linux/UNIX, on-demand, zz9.enorme)",
+        "monthlyCost": "0",
+        "priceNotFound": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

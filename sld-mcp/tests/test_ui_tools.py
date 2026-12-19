@@ -121,7 +121,11 @@ def test_bad_surfaces_are_refused_before_any_api_call(api, components):
 
 
 def test_choice_needs_two_to_five_short_options():
-    assert ui.choice(" Which? ", ["a", " b ", ""]) == {"question": "Which?", "options": ["a", "b"]}
+    assert ui.choice(" Which? ", ["a", " b ", ""]) == {
+        "question": "Which?",
+        "options": ["a", "b"],
+        "status": ui.SHOWN,
+    }
     with pytest.raises(ui.UiError):
         ui.choice("Which?", ["only"])
 

@@ -1,7 +1,7 @@
-kiboUp Stacks (formerly Stack Lifecycle Deployment)
+Cloud Stack (formerly Stack Lifecycle Deployment)
 Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-The kiboUp Stacks assistant (sld-api-backend/src/assistant, sld-api-backend/src/dashboards and
+The Cloud Stack assistant (sld-api-backend/src/assistant, sld-api-backend/src/dashboards and
 the UI tools of sld-mcp) is adapted from openfinops, Copyright (c) the openfinops
 authors, licensed under the Apache License, Version 2.0.
 

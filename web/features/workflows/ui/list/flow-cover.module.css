@@ -1,0 +1,16 @@
+/* Black in both themes, like every other cover of the gallery. */
+.cover { display: block; width: 100%; height: auto; background: #000; }
+
+.line { fill: none; stroke: #5c5c5c; stroke-width: 1.5; }
+.line[data-when="failure"],
+.line[data-when="false"] { stroke: #ff6166; stroke-dasharray: 4 4; }
+
+.step { color: #ededed; }
+.step rect { fill: #141414; stroke: #3d3d3d; }
+.step text { fill: #a1a1a1; font: 500 12px var(--font-sans); text-anchor: middle; }
+.step[data-kind="approval"] { color: #ffb224; }
+.step[data-kind="approval"] rect { fill: #2a1d04; stroke: #7a5200; }
+.step[data-kind="condition"] { color: #52a8ff; }
+.step[data-kind="condition"] rect { fill: #071d33; stroke: #0f4a80; }
+.step[data-kind="rollback"] { color: #ff6166; }
+.step[data-kind="rollback"] rect { fill: #2d0a0c; stroke: #7d1c20; }

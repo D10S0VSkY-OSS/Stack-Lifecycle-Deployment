@@ -4,7 +4,7 @@ Version 4 is a new platform with the same idea. Read this before you touch an in
 
 ## The name
 
-The project is called kiboUp Stacks. Before it was Stack Lifecycle Deployment, or SLD. Version 4.0.0 used the name Cloud Stack; we dropped it because it is too close to Apache CloudStack, a different project. Internal names that contain `sld` or `cloudstack`, such as the database, the Helm chart and the resources in Terraform, stay the same so that an install of 4.0.0 keeps its data.
+The project is called Cloud Stack. Before it was Stack Lifecycle Deployment, or SLD. Version 4.0.0 used the name Cloud Stack; we dropped it because it is too close to Apache CloudStack, a different project. Internal names that contain `sld` or `cloudstack`, such as the database, the Helm chart and the resources in Terraform, stay the same so that an install of 4.0.0 keeps its data.
 
 ## What is gone
 

@@ -62,8 +62,12 @@ function useInitialPrompt(
 
 /** The agent on the conversation the dock shows, saved after each run with history on. */
 function useSessionAgent() {
-  const { session } = useAssistantDock();
-  return useAssistantAgent(session, useSaveConversation());
+  const { session, keep } = useAssistantDock();
+  const save = useSaveConversation();
+  return useAssistantAgent(session, (messages) => {
+    keep(messages);
+    save?.(messages);
+  });
 }
 
 type Props = { initialPrompt?: string | null; onPromptSent?: () => void };

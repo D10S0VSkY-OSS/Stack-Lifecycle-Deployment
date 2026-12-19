@@ -21,6 +21,7 @@ def preview(db: Session, data: PreviewIn, squad: str) -> FormOut:
     # One workspace per request: concurrent previews never share a clone dir,
     # and the worker's git-pull task removes it when done.
     _task_id, var_json = sync_git(
+        db=db,
         workspace_id=str(current_workspace(db)),
         stack_name="preview",
         git_repo=data.git_repo,

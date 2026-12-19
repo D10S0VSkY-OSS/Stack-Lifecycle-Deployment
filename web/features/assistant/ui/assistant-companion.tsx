@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "@/lib/i18n-client";
+import { usePathname } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
 import { useDragPosition } from "../lib/use-drag-position";
 import { useGluedPanel } from "../lib/use-glued-panel";
@@ -53,7 +54,12 @@ function LauncherFace({ stretch, unread, mood }: FaceProps) {
   );
 }
 
+/** The floating assistant; the create page has the chat in the page itself. */
 export function AssistantCompanion() {
+  return usePathname() === "/create" ? null : <Companion />;
+}
+
+function Companion() {
   const t = useTranslations("assistant");
   const dock = useAssistantDock();
   const drag = useDragPosition();

@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from src.shared_kernel.application.pagination import PageQuery
 from src.shared_kernel.domain.clock import utc_iso
+from src.stacks.domain.composition import Composition
 from src.stacks.domain.icons import GalleryPath, StackIcon
 from src.stacks.domain.stacks import GitRef, GitUrl, Name, RepoPath, Version
 
@@ -156,3 +157,71 @@ class SourceStackOut(BaseModel):
 class SourceStacksOut(BaseModel):
     ref: str
     stacks: list[SourceStackOut]
+
+
+class ModuleSuggestionOut(BaseModel):
+    cloud: str
+    source: str
+    purpose: str
+
+
+class RepoModuleOut(BaseModel):
+    source: str = Field(description="what a composition names")
+    description: str
+    required_inputs: list[str]
+    optional_inputs: int
+
+
+class ModuleInputOut(BaseModel):
+    name: str
+    type: str
+    description: str
+    required: bool
+
+
+class ModuleOut(BaseModel):
+    source: str
+    version: str = Field(description="the exact release, or the branch or tag read")
+    official: bool
+    description: str
+    inputs: list[ModuleInputOut] = Field(description="required ones first")
+    outputs: list[str]
+
+
+class ComposedModuleOut(BaseModel):
+    id: str
+    source: str
+    version: str
+    official: bool
+    purpose: str
+
+
+class CompositionOut(BaseModel):
+    """A composition that was checked and could be saved as it is."""
+
+    stack_name: str
+    official: bool = Field(description="every module is an official one")
+    spec: Composition = Field(description="the composition with its versions pinned")
+    modules: list[ComposedModuleOut]
+    files: dict[str, str] = Field(description="the Terraform it becomes, path -> text")
+
+
+class CompositionSave(BaseModel):
+    model_config = _STRICT
+    spec: Composition
+    project: str = Field(max_length=64, description="id or slug of the project that may use it")
+
+
+class CompositionSaved(BaseModel):
+    stack: StackOut
+    branch: str
+    review_url: str = Field(description="where the change is reviewed; empty: no web for it")
+
+
+class MonorepoPut(BaseModel):
+    model_config = _STRICT
+    git_repo: GitUrl = Field(max_length=200)
+
+
+class MonorepoOut(BaseModel):
+    git_repo: str | None = Field(description="null: none chosen yet")

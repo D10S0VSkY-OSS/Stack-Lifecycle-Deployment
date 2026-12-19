@@ -5,12 +5,10 @@ import {
   lastRuns,
   listState,
   nodeCount,
-  previewColumns,
   recentRuns,
   workflowProjects,
   type ListedRun,
 } from "./list-view";
-import { TEMPLATES } from "./templates";
 
 const flow = (
   id: number,
@@ -88,21 +86,4 @@ describe("workflow facts", () => {
   it("lists each project once, sorted", () =>
     expect(workflowProjects(flows)).toEqual(["platform", "web"]));
   it("counts nodes", () => expect(nodeCount(flows[0]!)).toBe(2));
-});
-
-describe("previewColumns", () => {
-  it("lays the promote template out as dev → pre → approval → pro", () => {
-    const columns = previewColumns(TEMPLATES.promote(["net"]));
-    expect(columns.map((c) => c.map((s) => s.environment ?? s.kind))).toEqual([
-      ["dev"],
-      ["pre"],
-      ["approval"],
-      ["pro"],
-    ]);
-  });
-
-  it("stacks parallel steps in one column", () => {
-    const columns = previewColumns(TEMPLATES.localstack(["s3-bucket"]));
-    expect(columns[1]?.map((s) => s.key)).toEqual(["queue", "table"]);
-  });
 });

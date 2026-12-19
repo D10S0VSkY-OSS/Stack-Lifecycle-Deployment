@@ -149,7 +149,7 @@ export const clusters: Messages["clusters"] = {
     unavailable: "The cluster publishes no metrics: install a metrics server to see CPU and memory.",
   },
   addons: {
-    intro: "Capabilities kiboUp Stacks recognises in the cluster.",
+    intro: "Capabilities Cloud Stack recognises in the cluster.",
     installed: "Installed",
     missing: "Not installed",
     browse: "View",
@@ -169,7 +169,7 @@ export const clusters: Messages["clusters"] = {
   },
   helm: {
     source: "Source",
-    outsideSld: "Outside kiboUp Stacks",
+    outsideSld: "Outside Cloud Stack",
     deployChart: "Deploy a chart",
     release: "Release",
     chart: "Chart",
@@ -180,7 +180,7 @@ export const clusters: Messages["clusters"] = {
     empty: "No Helm releases.",
   },
   apply: {
-    intro: "Paste one or more objects in YAML. kiboUp Stacks applies them on the server (server-side apply) as “sld” and never forces a conflict with another manager.",
+    intro: "Paste one or more objects in YAML. Cloud Stack applies them on the server (server-side apply) as “sld” and never forces a conflict with another manager.",
     manifest: "Manifest",
     dryRun: "Validate without changing",
     submit: "Apply",

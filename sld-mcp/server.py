@@ -28,6 +28,7 @@ from sqlalchemy import create_engine
 
 import api_catalog
 import ui
+import compose_tools
 import overview_tools
 import ui_actions
 from tenant_scope import (
@@ -530,6 +531,7 @@ def ui_highlight(target: str) -> dict:
 
 # Looked up per call, so tests can stand in for the API.
 overview_tools.register(mcp, lambda *args: _api(*args))
+compose_tools.register(mcp, lambda *args: _api(*args))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   besideBox,
   followLauncher,
+  inRoom,
   panelAnchor,
   viewport,
   type Box,
@@ -30,7 +31,7 @@ export function useGluedPanel(launcher: Launcher, size: Size, open: boolean, bes
   if (open && placedFor !== beside) {
     const view = viewport();
     const panel = beside
-      ? besideBox(beside, ...view, size)
+      ? besideBox(inRoom(beside), ...view, size)
       : panelAnchor(launcher.position, ...view, size);
     const landed = beside ? launcher.moveTo(panel) : launcher.position;
     setOffset(minus(panel, landed));

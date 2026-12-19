@@ -63,6 +63,7 @@ function RunControls({ run, actions }: { run: WorkflowRun; actions: Actions }) {
 
 /** One run with its nodes; approve/advance/cancel while it is active. */
 export function RunCard({ run, linked = true }: { run: WorkflowRun; linked?: boolean }) {
+  const state = useTranslations("workflowList");
   const t = useTranslations("workflows");
   const actions = useRunActions(run.id);
   const { approve, error } = actions;
@@ -74,7 +75,7 @@ export function RunCard({ run, linked = true }: { run: WorkflowRun; linked?: boo
             {t("runTitle", { id: run.id })}
           </Link>
         ) : <span className="font-semibold">{t("runTitle", { id: run.id })}</span>}
-        <Badge variant={RUN_VARIANT[run.status] ?? "secondary"}>{run.status}</Badge>
+        <Badge variant={RUN_VARIANT[run.status] ?? "secondary"}>{state(`statuses.${run.status}`)}</Badge>
         {run.action ? <Badge variant="secondary">{run.action}</Badge> : null}
         <span className="text-xs text-muted-foreground">{run.squad}</span>
         {FINISHED.includes(run.status) ? null : <RunControls actions={actions} run={run} />}

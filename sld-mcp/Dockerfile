@@ -42,7 +42,7 @@ RUN groupadd --gid 10000 sld && \
 
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
-COPY server.py api_catalog.py tenant_scope.py ui.py ui_actions.py overview_actions.py overview_tools.py /app/
+COPY server.py api_catalog.py tenant_scope.py ui.py ui_actions.py overview_actions.py overview_tools.py compose_tools.py /app/
 RUN chown -R sld:sld /app
 
 USER sld

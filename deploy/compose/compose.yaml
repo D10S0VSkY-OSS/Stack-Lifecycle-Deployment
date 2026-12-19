@@ -1,4 +1,4 @@
-# kiboUp Stacks, light edition: deploy, approve, schedule and keep state on one host.
+# Cloud Stack, light edition: deploy, approve, schedule and keep state on one host.
 # ./init.sh writes .env with strong secrets; compose.pro.yaml adds the Pro services.
 name: cloudstack
 
@@ -38,6 +38,8 @@ x-api: &api
   SLD_CLAUDE_CODE_MCP_URL: http://mcp:9009/mcp
   SLD_SCAN_WORKER: "false"
   SLD_KAFKA_ALLOWLIST: ${SLD_KAFKA_ALLOWLIST:-}
+  # Only the portal reaches the API; it passes on the caller's address for the limits.
+  SLD_TRUSTED_PROXY_HEADER: x-forwarded-for
   SLD_SSO_WEB_URL: ${SLD_PUBLIC_URL:-http://localhost:3110}
   SLD_SSO_SIGNUP: ${SLD_SSO_SIGNUP:-false}
   SLD_SSO_GOOGLE_CLIENT_ID: ${SLD_SSO_GOOGLE_CLIENT_ID:-}

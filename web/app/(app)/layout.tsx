@@ -26,6 +26,7 @@ const whole = (permission: string) => ({ permission, workspace: true });
 /** label: the key under shell.navLabels; needs: what its page's API asks (UX only). */
 const NAV: readonly NavItem[] = [
   { href: "/", icon: "overview", label: "overview", group: "workspace" },
+  { href: "/create", icon: "create", label: "create", group: "workspace", needs: some("stacks:write") },
   { href: "/deploys", icon: "deployments", label: "deployments", group: "workspace", needs: some("deployments:read") },
   ...HUBS.stacks.pages,
   ...HUBS.workflows.pages,

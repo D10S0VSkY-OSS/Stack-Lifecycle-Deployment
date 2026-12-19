@@ -39,6 +39,11 @@ from src.users.infrastructure import repositories as users
 from src.users.infrastructure.models import ApiKey
 
 # operation_id -> JSON body sent with B's ids (None: no body).
+COMPOSITION = {
+    "name": "planted",
+    "cloud": "custom",
+    "modules": [{"id": "x", "source": "a/b/c"}],
+}
 COVERED = {
     "get_workspace": None,
     "update_workspace": {"name": "taken over"},
@@ -171,6 +176,13 @@ COVERED = {
     "list_source_refs": None,
     "list_source_stacks": None,
     "list_engine_versions": None,
+    "list_module_catalog": None,
+    "describe_module": None,
+    "list_repository_modules": None,
+    "preview_composition": COMPOSITION,
+    "save_composition": lambda refs: {"spec": COMPOSITION, "project": refs["project"]},
+    "get_stack_monorepo": None,
+    "put_stack_monorepo": {"git_repo": "https://example.com/r.git"},
     "list_scans": None,
     "get_scan": None,
     "delete_scan": None,

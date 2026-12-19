@@ -105,58 +105,20 @@ def build_event(action: str, status: str, deployment: dict, task_id: str = "") -
 
 
 # --- sinks -----------------------------------------------------------------
-def _validate_webhook_url(url: str) -> str:
-    """SSRF guard for the user-supplied webhook URL: require http(s) and reject
-    any host that resolves to a loopback / private / link-local / reserved IP
-    (e.g. 169.254.169.254 cloud metadata, 10/172.16/192.168 internal services).
-    Returns "" if safe, else a rejection reason."""
-    import ipaddress
-    import socket
-    from urllib.parse import urlparse
-
-    parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https"):
-        return f"scheme '{parsed.scheme}' not allowed (use http/https)"
-    host = parsed.hostname
-    if not host:
-        return "missing host"
-    try:
-        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
-    except Exception as exc:  # noqa: BLE001
-        return f"cannot resolve host: {exc}"
-    for info in infos:
-        ip_str = info[4][0]
-        try:
-            ip = ipaddress.ip_address(ip_str.split("%")[0])
-        except ValueError:
-            return f"unresolvable address {ip_str}"
-        if ip.version == 6 and ip.ipv4_mapped:
-            ip = ip.ipv4_mapped
-        if (
-            ip.is_loopback
-            or ip.is_private
-            or ip.is_link_local
-            or ip.is_reserved
-            or ip.is_multicast
-            or ip.is_unspecified
-        ):
-            return f"host resolves to non-public address {ip}"
-    return ""
-
-
 def _send_webhook(url: str, body: bytes, hmac_secret: str) -> dict:
-    import requests
+    # https to a public address, pinned (no DNS rebinding), no redirects.
+    from src.integrations.infrastructure.safe_http import UnsafeEndpoint
+    from src.webhooks.infrastructure.destinations import https
 
-    reason = _validate_webhook_url(url)
-    if reason:
-        return {"error": f"blocked (SSRF guard): {reason}"}
     headers = {"Content-Type": "application/json", "User-Agent": "sld-eventing"}
     if hmac_secret:
         sig = hmac.new(hmac_secret.encode(), body, hashlib.sha256).hexdigest()
         headers["X-SLD-Signature"] = f"sha256={sig}"
-    # allow_redirects=False so a 3xx can't bounce the request to an internal target.
-    resp = requests.post(url, data=body, headers=headers, timeout=6, allow_redirects=False)
-    return {"ok": resp.status_code < 400, "status_code": resp.status_code}
+    try:
+        status = https.post(url, body, headers)
+    except UnsafeEndpoint as err:
+        return {"error": f"blocked (SSRF guard): {err}"}
+    return {"ok": status < 400, "status_code": status}
 
 
 def _send_kafka(db, body: bytes) -> dict:

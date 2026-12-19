@@ -2,6 +2,8 @@
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
 import json
+import uuid
+from types import SimpleNamespace
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
@@ -10,9 +12,11 @@ from config.api import settings
 from config.celery_config import celery_app
 from src.deploy.infrastructure.job_payload import queue_of, stamp
 from src.deploy.infrastructure.output_refs import with_outputs
+from src.integrations.infrastructure.sql_integrations import SqlIntegrations
 from src.opa_policies.infrastructure.admission_hook import admitted
 from src.shared.contracts.tasks import DeployParams, DownloadGitRepoParams, TaskName
 from src.shared.helpers.get_data import release_deploy_lock
+from src.stacks.infrastructure import git_remotes
 
 
 def _retry_policy() -> dict:
@@ -135,6 +139,19 @@ def async_iac_scan(scan_id: int, stack_id: int, scanner: str, workspace_id):
     return result.task_id
 
 
+def admit_repo(db: Session, workspace_id: str, git_repo: str) -> None:
+    """The worker clones only what the API would read itself: https to github.com,
+    gitlab.com or this workspace's GitLab hosts, public addresses, or a trusted git://."""
+    hosts = SqlIntegrations(db, uuid.UUID(workspace_id))
+    # Only their hosts matter here; the worker gets its token separately.
+    git_remotes.admit(
+        git_repo,
+        lambda provider: [
+            SimpleNamespace(base_url=r.base_url, token="") for r in hosts.of_provider(provider)
+        ],
+    )
+
+
 def sync_git(
     stack_name: str,
     git_repo: str,
@@ -148,7 +165,9 @@ def sync_git(
     engine_options: dict | None = None,
     *,
     workspace_id: str,
+    db: Session,
 ):
+    admit_repo(db, workspace_id, git_repo)
     git_params = DownloadGitRepoParams(
         workspace_id=workspace_id,
         git_repo=git_repo,

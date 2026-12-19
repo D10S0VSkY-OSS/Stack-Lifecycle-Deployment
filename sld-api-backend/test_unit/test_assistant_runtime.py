@@ -42,4 +42,4 @@ def test_empty_variables_keep_the_defaults(monkeypatch):
     for name in ("SLD_CODEX_BIN", "SLD_CLAUDE_CODE_MAX_TURNS", "SLD_CLAUDE_CODE_PERSONA_DIR"):
         monkeypatch.setenv(name, "")
     settings = AssistantSettings()
-    assert settings.codex_bin == "codex" and settings.claude_code_max_turns == 12
+    assert settings.codex_bin == "codex" and settings.claude_code_max_turns == 30

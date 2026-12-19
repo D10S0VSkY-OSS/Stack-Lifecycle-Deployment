@@ -99,7 +99,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Claude-Skill + MCP",
     intro:
-      "Ermöglicht Claude, kiboUp Stacks mit deinem API-Key nur lesend abzufragen. Lade die beiden Dateien herunter, ersetze <YOUR_SLD_API_KEY> in .mcp.json und kopiere SKILL.md nach ~/.claude/skills/sld-platform/.",
+      "Ermöglicht Claude, Cloud Stack mit deinem API-Key nur lesend abzufragen. Lade die beiden Dateien herunter, ersetze <YOUR_SLD_API_KEY> in .mcp.json und kopiere SKILL.md nach ~/.claude/skills/sld-platform/.",
     downloadSkill: "SKILL.md herunterladen",
     downloadMcp: ".mcp.json herunterladen",
     readme: "Anleitung",
@@ -120,6 +120,10 @@ export const admin: Messages["admin"] = {
     deactivateTitle: "Benutzer {username} deaktivieren?",
     deactivateBody:
       "Die Person kann sich nicht mehr anmelden und ihre API-Keys nicht nutzen. Du kannst sie beim Bearbeiten wieder aktivieren.",
+    delete: "Löschen",
+    deleteTitle: "Benutzer {username} löschen?",
+    deleteBody:
+      "Das Konto, seine API-Keys und sein Zugriff auf die Workspaces werden entfernt. Das lässt sich nicht rückgängig machen; der Verlauf behält den Benutzernamen.",
     account: "Mein Konto und API-Keys",
   },
   integrations: {
@@ -128,11 +132,17 @@ export const admin: Messages["admin"] = {
     editTitle: "{name} bearbeiten",
     name: "Name",
     provider: "Provider",
-    baseUrl: "Basis-URL (selbst gehostet, optional)",
-    username: "Benutzername (z. B. E-Mail bei Jira)",
+    baseUrl: "Adresse",
+    username: "E-Mail des Kontos",
     token: "Token",
     tokenKeep: "Token (leer = aktuellen behalten)",
-    squads: "{Terms} (durch Kommas getrennt, oder * für alle)",
+    squads: "{Terms} mit Zugriff",
+    ownGitlab: "Adresse (nur bei eigenem GitLab)",
+    usedForGit:
+      "Kiboop und deine Stacks lesen damit private Repositories und speichern Änderungen.",
+    notUsedYet:
+      "Es wird gespeichert und lässt sich testen, aber die Plattform nutzt es noch nicht.",
+    createToken: "Token erstellen",
     create: "Integration erstellen",
     test: "Testen",
     testing: "Wird getestet…",

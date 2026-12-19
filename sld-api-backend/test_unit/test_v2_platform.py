@@ -16,7 +16,7 @@ from src.composition.v1_workspace import default_workspace
 from src.tenancy.infrastructure.models import WorkspaceMemberRow, WorkspaceRow
 from src.tenancy.infrastructure.v1_scope import SCOPE, bind_workspace
 from src.users.infrastructure import repositories as users
-from src.users.infrastructure.models import User
+from src.users.infrastructure.models import ApiKey, User
 
 PLATFORM = f"{PREFIX}/platform"
 STRONG = "Str0ng-and-long-pass!"
@@ -139,6 +139,25 @@ def test_admin_cannot_deactivate_itself(v2_client, platform, sqlite_db):
     me = sqlite_db.query(User).filter_by(username="chief").one()
     answer = v2_client.post(f"{PLATFORM}/users/{me.id}/deactivation", headers=platform["admin"])
     assert answer.status_code == 409 and answer.json()["error"]["code"] == "CANNOT_DEACTIVATE_SELF"
+
+
+def test_admin_deletes_only_a_deactivated_user(v2_client, platform, sqlite_db):
+    admin, dev_id = platform["admin"], platform["ids"]["user_id"]
+    url = f"{PLATFORM}/users/{dev_id}"
+    active = v2_client.delete(url, headers=admin)
+    assert active.status_code == 409 and active.json()["error"]["code"] == "USER_ACTIVE"
+    bind_workspace(sqlite_db, default_workspace(sqlite_db))
+    users.create_api_key(sqlite_db, int(dev_id), "k")
+    sqlite_db.info.pop(SCOPE)
+    assert v2_client.post(f"{url}/deactivation", headers=admin).status_code == 200
+    assert v2_client.delete(url, headers=admin).status_code == 204
+    sqlite_db.expire_all()
+    assert sqlite_db.get(User, int(dev_id)) is None
+    assert sqlite_db.query(ApiKey).filter_by(user_id=int(dev_id)).count() == 0
+    assert v2_client.delete(url, headers=admin).status_code == 404
+    me = sqlite_db.query(User).filter_by(username="chief").one()
+    own = v2_client.delete(f"{PLATFORM}/users/{me.id}", headers=admin)
+    assert own.status_code == 409 and own.json()["error"]["code"] == "CANNOT_DELETE_SELF"
 
 
 def test_admin_resets_a_password(v2_client, platform, sqlite_db):

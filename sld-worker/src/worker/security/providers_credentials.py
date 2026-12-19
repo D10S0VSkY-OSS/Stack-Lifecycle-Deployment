@@ -89,13 +89,18 @@ def decrypt(secreto):
 # the worker), the Terragrunt endpoint shim and any operator allowlist.
 # KUBE/HELM_: KUBECONFIG and the tools' own settings point at the account's cluster.
 RESERVED_PREFIXES = (
-    "SLD_SSH_", "GIT_SSH", "SSH_", "TF_VAR_sld_ssh_", "SLD_SHIM_", "ANSIBLE_", "KUBE", "HELM_",
+    "SLD_SSH_", "GIT_SSH", "SSH_", "TF_VAR_SLD_SSH_", "SLD_SHIM_", "ANSIBLE_", "KUBE", "HELM_",
+    # The worker's own clients read these: where AWS, git and HTTP go, and whom they trust.
+    "AWS_ENDPOINT_URL", "AWS_ROLE_", "AWS_WEB_IDENTITY", "AWS_CONFIG_FILE", "AWS_CA_BUNDLE",
+    "AWS_SHARED_CREDENTIALS_FILE", "AWS_IGNORE_CONFIGURED", "BOTO_", "GIT_",
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "REQUESTS_CA_BUNDLE",
+    "CURL_CA_BUNDLE", "SSL_CERT_", "PYTHON", "LD_",
 )  # fmt: skip
 RESERVED_NAME = re.compile(r"SLD_[A-Z0-9_]*ALLOWLIST")
 
 
 def tenant_may_set(name: str) -> bool:
-    reserved = name.startswith(RESERVED_PREFIXES) or RESERVED_NAME.fullmatch(name.upper())
+    reserved = name.upper().startswith(RESERVED_PREFIXES) or RESERVED_NAME.fullmatch(name.upper())
     if reserved:
         log.warning("[creds] account variable %s is reserved for SLD: dropped", name[:80])
     return not reserved

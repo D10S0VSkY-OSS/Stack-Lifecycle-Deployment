@@ -24,8 +24,8 @@ function DependsOn({ stepKey, steps, onChange }: { stepKey: string; steps: Steps
   const toggle = (key: string, on: boolean) =>
     onChange(on ? connect(steps, key, stepKey) : disconnect(steps, key, stepKey));
   return (
-    <fieldset className="flex flex-col gap-1">
-      <legend className="text-sm font-medium">{t("dependsOn")}</legend>
+    <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
+      <legend className="mb-1.5 p-0 text-sm font-medium">{t("dependsOn")}</legend>
       {others.length === 0 ? <p className="text-xs text-muted-foreground">{t("noDeps")}</p> : null}
       {others.map((key) => (
         <label className="flex items-center gap-2 text-sm" key={key}>
@@ -47,7 +47,7 @@ export function StepInspector({ stepKey, steps, onChange, onRemove }: Props) {
   const t = useTranslations("workflows");
   const step = stepKey ? steps[stepKey] : undefined;
   if (!stepKey || !step) {
-    return <Card className="p-4 text-sm text-muted-foreground">{t("noSelection")}</Card>;
+    return <p className="text-sm text-muted-foreground">{t("noSelection")}</p>;
   }
   const patch = (p: Partial<StepDef>) => onChange({ ...steps, [stepKey]: { ...step, ...p } });
   const id = `step-${stepKey}`;

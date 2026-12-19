@@ -38,6 +38,9 @@ READS = (
     "/stacks",
     "/stacks/{stack_id}",
     "/stacks/{stack_id}/variables",
+    "/module-catalog",
+    "/module-catalog/module",
+    "/module-catalog/repository",
     "/workflows",
     "/workflows/{workflow_id}",
     "/workflow-runs",
@@ -71,6 +74,7 @@ READS = (
 DELEGATED_V2 = PublicSurface.declare(
     {("GET", f"{_WS}{path}"): "the assistant reads as the asking user" for path in READS}
     | {("POST", f"{_WS}/dashboards/chart-data"): "computes a chart's rows, writes nothing"}
+    | {("POST", f"{_WS}/stack-compositions/previews"): "checks a composition, writes nothing"}
 )
 """(method, route template) a delegated call may reach in /api/v2."""
 

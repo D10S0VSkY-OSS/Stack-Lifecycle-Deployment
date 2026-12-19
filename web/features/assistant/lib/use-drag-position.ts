@@ -43,7 +43,14 @@ function useStoredPosition() {
     const keepInside = () => setPosition(stored());
     keepInside();
     window.addEventListener("resize", keepInside);
-    return () => window.removeEventListener("resize", keepInside);
+    // Collapsing or widening the sidebar changes the room too.
+    const sidebar = document.querySelector(".sld-sidebar");
+    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(keepInside);
+    if (sidebar) watch?.observe(sidebar);
+    return () => {
+      window.removeEventListener("resize", keepInside);
+      watch?.disconnect();
+    };
   }, []);
   const moveTo = (next: Position) => {
     const inside = insideWindow(next, ...viewport());

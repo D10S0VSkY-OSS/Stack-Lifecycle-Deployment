@@ -1,5 +1,5 @@
 import { MarkerType, type Edge } from "@xyflow/react";
-import { graphEdges, layoutPositions } from "../../lib/layout";
+import { graphEdges, layoutPositions, NODE_HEIGHT, NODE_WIDTH } from "../../lib/layout";
 import type { NodeKind, NodeWhen } from "../../types";
 import { handleFor } from "./kinds";
 import type { StepFlowNode } from "./step-node";
@@ -33,6 +33,9 @@ export function toFlow(
   const nodes: StepFlowNode[] = steps.map((s) => ({
     id: s.key,
     type: "step",
+    // Known before they are drawn, so fitting the view counts their whole width.
+    initialWidth: NODE_WIDTH,
+    initialHeight: NODE_HEIGHT,
     position: positions.get(s.key) ?? { x: 0, y: 0 },
     selected: s.key === selected,
     data: { label: s.label, kind: s.kind, detail: s.detail, status: s.status },

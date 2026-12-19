@@ -11,7 +11,7 @@ Wofür jeder Bereich da ist und wer ihn nutzen kann.
 | Zeitpläne | Ein Deployment, eine Drift-Prüfung, eine Richtlinie oder einen Scan nach Zeitplan ausführen. |
 | Anbieter | Cloud-Konten, Cluster und Server verbinden. |
 | [Kubernetes](clusters.md) | Ansehen und verwalten, was in Kubernetes läuft. |
-| Integrationen | Die Tokens von GitHub, GitLab, Jira und anderen aufbewahren. Private Repositories nutzen sie. |
+| Integrationen | Das Token von GitHub oder GitLab aufbewahren. Private Repositories und Kiboop nutzen es. |
 | Scans (Pro) | Den Code deiner Stacks und die Posture deiner Cloud-Konten prüfen, einmal oder täglich. Ein Befund mit bekannter Lösung führt zu seiner Regel. |
 | Governance (Pro) | Ein Konto mit fertigen Regeln überwachen, für Sicherheit oder Kosten. Sie melden nur, bis du dich fürs Beheben entscheidest, und zum Löschen musst du den Kontonamen eingeben. Beheben braucht eine Rolle, die das erlaubt. |
 | FinOps | Budgets mit den Ausgaben vergleichen und Einsparungen prüfen. |

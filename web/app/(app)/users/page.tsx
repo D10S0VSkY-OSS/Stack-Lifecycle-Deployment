@@ -41,29 +41,38 @@ function UsersHeader() {
   );
 }
 
-function DeactivateUserDialog({ user, onClose }: { user: SldUser | null; onClose: () => void }) {
+type UserAction = { kind: "deactivate" | "delete"; user: SldUser };
+
+const ACTIONS: Record<UserAction["kind"], (u: SldUser) => Promise<unknown>> = {
+  deactivate: (u) => platformApi.deactivateUser(u.id),
+  delete: (u) => platformApi.deleteUser(u.id),
+};
+
+/** Confirms deactivating or deleting an account; deleting is only offered once deactivated. */
+function UserActionDialog({ action, onClose }: { action: UserAction | null; onClose: () => void }) {
   const t = useTranslations("admin.users");
   const common = useTranslations("common");
   const qc = useQueryClient();
-  const remove = useMutation({
-    mutationFn: (u: SldUser) => platformApi.deactivateUser(u.id),
+  const run = useMutation({
+    mutationFn: (a: UserAction) => ACTIONS[a.kind](a.user),
     onSuccess: () => {
       onClose();
       void qc.invalidateQueries({ queryKey: ["users"] });
     },
   });
+  const kind = action?.kind ?? "deactivate";
   return (
     <ConfirmDialog
       cancelLabel={common("cancel")}
-      confirmLabel={t("deactivate")}
-      onCancel={onClose}
-      onConfirm={() => user && remove.mutate(user)}
-      open={Boolean(user)}
-      pending={remove.isPending}
-      title={t("deactivateTitle", { username: user?.username })}
+      confirmLabel={t(kind)}
+      onCancel={() => { run.reset(); onClose(); }}
+      onConfirm={() => action && run.mutate(action)}
+      open={Boolean(action)}
+      pending={run.isPending}
+      title={t(`${kind}Title`, { username: action?.user.username })}
     >
-      {t("deactivateBody")}
-      {remove.error ? <p className="pt-2 text-destructive" role="alert">{remove.error.message}</p> : null}
+      {t(`${kind}Body`)}
+      {run.error ? <p className="pt-2 text-destructive" role="alert">{run.error.message}</p> : null}
     </ConfirmDialog>
   );
 }
@@ -78,7 +87,7 @@ export default function UsersPage() {
   const common = useTranslations("common");
   const s = useTranslations("screens.users");
   const roleLabel = (key: string) => copy(roles?.find((r) => r.key === key) ?? { key }).label;
-  const [deactivating, setDeactivating] = useState<SldUser | null>(null);
+  const [action, setAction] = useState<UserAction | null>(null);
   const [editing, setEditing] = useState<SldUser | null>(null);
   const search = useListSearch(list.items, (u) =>
     [u.username, u.fullname, u.email, ...u.squad, ...u.role.map(roleLabel)].join(" "),
@@ -141,10 +150,14 @@ export default function UsersPage() {
                   {common("edit")}
                 </Button>
                 {u.is_active ? (
-                  <Button onClick={() => setDeactivating(u)} size="sm" variant="ghost">
+                  <Button onClick={() => setAction({ kind: "deactivate", user: u })} size="sm" variant="outline">
                     {t("deactivate")}
                   </Button>
-                ) : null}
+                ) : (
+                  <Button onClick={() => setAction({ kind: "delete", user: u })} size="sm" variant="destructive">
+                    {t("delete")}
+                  </Button>
+                )}
               </span>
             ),
           },
@@ -156,7 +169,7 @@ export default function UsersPage() {
         onEndReached={list.loadMore}
         hoverable
       />
-      <DeactivateUserDialog onClose={() => setDeactivating(null)} user={deactivating} />
+      <UserActionDialog action={action} onClose={() => setAction(null)} />
     </div>
   );
 }

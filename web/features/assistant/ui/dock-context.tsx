@@ -18,6 +18,8 @@ type DockApi = {
   /** A clean conversation; the current one stays in the history. */
   startNew: () => void;
   reopen: (session: ChatSession) => void;
+  /** Remembers the talk so far: the chat moves between the panel and the create page. */
+  keep: (messages: Message[]) => void;
   open: boolean;
   /** A prompt waiting to be sent when the chat mounts (from "ask about this" buttons). */
   pendingPrompt: string | null;
@@ -45,7 +47,13 @@ const DockContext = createContext<DockApi | null>(null);
 function useChatSession() {
   const [session, setSession] = useState(freshSession);
   return useMemo(
-    () => ({ session, startNew: () => setSession(freshSession()), reopen: setSession }),
+    () => ({
+      session,
+      startNew: () => setSession(freshSession()),
+      reopen: setSession,
+      // In place on purpose: a new session object would restart the agent mid-talk.
+      keep: (messages: Message[]) => void (session.messages = messages),
+    }),
     [session],
   );
 }

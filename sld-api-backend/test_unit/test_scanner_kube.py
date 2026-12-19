@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
-"""The scan worker's Kubernetes path: a plugin-free kubeconfig and the audit report parser."""
+"""The scan worker's Kubernetes path (a plugin-free kubeconfig, the audit report parser) and
+where its git clone may go."""
 
 import importlib.util
 import json
@@ -109,3 +110,19 @@ def test_wrapped_or_odd_addresses_are_not_public(worker, address):
 def test_a_bad_port_is_refused(worker):
     with pytest.raises(RuntimeError, match="port"):
         worker._pinned_server("https://k8s:99999")
+
+
+def test_the_repo_clone_goes_only_to_a_checked_public_address(worker, monkeypatch):
+    answer = {"address": "10.0.0.5"}
+    monkeypatch.setattr(
+        worker.socket, "getaddrinfo", lambda *a, **k: [(0, 0, 0, "", (answer["address"], 443))]
+    )
+    with pytest.raises(RuntimeError, match="non-public"):
+        worker._repo_env("https://gitlab.internal/a/b.git")
+    answer["address"] = "140.82.112.3"
+    env = worker._repo_env("https://github.com/a/b.git")
+    assert env["GIT_CONFIG_VALUE_1"] == "github.com:443:140.82.112.3"
+    assert env["GIT_CONFIG_VALUE_0"] == "false" and env["GIT_ALLOW_PROTOCOL"] == "https:git"
+    for url in ("git@github.com:a/b.git", "ssh://h/a", "file:///etc", "git://evil/a"):
+        with pytest.raises(RuntimeError, match="Unsupported"):
+            worker._repo_env(url)

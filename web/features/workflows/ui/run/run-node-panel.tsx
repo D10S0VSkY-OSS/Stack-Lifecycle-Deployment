@@ -34,7 +34,7 @@ function Actions({ node, runId }: { node: RunNode; runId: number }) {
 /** The selected step of a run: status, who approves, error, outputs, actions. */
 export function RunNodePanel({ node, runId }: { node: RunNode | null; runId: number }) {
   const t = useTranslations("workflows");
-  if (!node) return <Card className="p-4 text-sm text-muted-foreground">{t("noSelection")}</Card>;
+  if (!node) return <p className="text-sm text-muted-foreground">{t("noSelection")}</p>;
   return (
     <Card aria-labelledby="run-node-title" className="flex flex-col gap-3 p-4" role="region">
       <h2 className="flex items-center gap-2 text-sm font-semibold" id="run-node-title">

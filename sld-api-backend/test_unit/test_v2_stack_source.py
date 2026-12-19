@@ -242,7 +242,8 @@ def test_urls_whose_name_could_differ_from_the_pinned_one_are_refused(url, monke
 
 
 @pytest.mark.parametrize(
-    "url", ["https://github.com/acme/infra.git", "https://github.com:443/acme/infra.git",
+    "url", ["https://github.com/acme/infra.git", "https://github.com/acme/infra",
+            "https://github.com/acme/infra/", "https://github.com:443/acme/infra.git",
             "https://github.com:0443/acme/infra.git"],
 )  # fmt: skip
 def test_git_gets_the_url_rebuilt_from_the_pinned_origin(url, monkeypatch):

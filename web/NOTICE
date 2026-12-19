@@ -1,10 +1,10 @@
-kiboUp Stacks web
-Copyright the kiboUp Stacks authors. Licensed under the Apache License, Version 2.0.
+Cloud Stack web
+Copyright the Cloud Stack authors. Licensed under the Apache License, Version 2.0.
 
 The agentic UI (assistant companion and chat, A2UI rendering, WebMCP bridge, dashboard
 chart builders and grid) is adapted from the openfinops project,
 Copyright the openfinops authors, licensed under the Apache License, Version 2.0.
-Modified for kiboUp Stacks: original mascot art, kiboUp Stacks tools and components, no FinOps features.
+Modified for Cloud Stack: original mascot art, Cloud Stack tools and components, no FinOps features.
 A copy of the Apache License 2.0 is available at https://www.apache.org/licenses/LICENSE-2.0
 
 Brand marks in packages/ui/src/tech-logos.tsx (Terraform, OpenTofu, Pulumi, Ansible, Kubernetes,
@@ -24,7 +24,7 @@ licenses its service icons for architecture diagrams, not product interfaces.
 The world map of the overview (features/analytics/lib/world-land.json) is Natural Earth's
 1:110m land polygons (ne_110m_land.geojson, natural-earth-vector v5.1.2,
 https://github.com/nvkelso/natural-earth-vector), public domain
-(https://www.naturalearthdata.com/about/terms-of-use/). Modified for kiboUp Stacks: properties
+(https://www.naturalearthdata.com/about/terms-of-use/). Modified for Cloud Stack: properties
 removed and coordinates rounded to two decimals. Made with Natural Earth.
 
 The Kiboop avatars in public/kiboops/ (blue, mint, orange, purple) come from

@@ -21,19 +21,31 @@
 }
 
 .node {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  --kind: var(--foreground);
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-content: center;
+  gap: 1px 12px;
   width: 220px;
   min-height: 76px;
-  padding: 8px 12px;
+  padding: 10px 16px 10px 12px;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--status-slate);
   border-radius: var(--radius-md);
   background: var(--card-raised);
   color: var(--foreground);
   font-size: var(--text-sm);
-  box-shadow: var(--shadow-card);
+}
+
+.nodeIcon {
+  display: grid;
+  grid-row: span 3;
+  align-self: center;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--kind) 12%, var(--card-raised));
+  color: var(--kind);
 }
 
 .node[data-selected] {
@@ -41,10 +53,9 @@
   outline-offset: 2px;
 }
 
-.node[data-kind="approval"] { border-left-color: var(--status-orange); }
-.node[data-kind="condition"] { border-left-color: var(--status-cyan); }
-.node[data-kind="rollback"] { border-left-color: var(--destructive); }
-.node[data-kind="stack"] { border-left-color: var(--primary); }
+.node[data-kind="approval"] { --kind: var(--status-orange); }
+.node[data-kind="condition"] { --kind: var(--status-cyan); }
+.node[data-kind="rollback"] { --kind: var(--destructive); }
 
 .node[data-status="RUNNING"] { box-shadow: 0 0 0 2px var(--status-cyan); }
 .node[data-status="SUCCESS"] { background: color-mix(in srgb, var(--success) 12%, var(--card-raised)); }
@@ -61,12 +72,8 @@
   font-size: var(--text-xs);
 }
 
-.nodeKind { }
-
 .nodeStatus {
-  margin-left: auto;
   font-weight: 600;
-  color: var(--foreground);
 }
 
 .nodeLabel {

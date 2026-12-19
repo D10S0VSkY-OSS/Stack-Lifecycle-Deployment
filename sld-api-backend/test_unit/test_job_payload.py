@@ -123,8 +123,21 @@ def test_coin_travels_only_when_chosen_and_complete_with_its_key_sealed(v1_db, m
     assert job_payload.stamp(v1_db, _params()).cost_estimator == {}
 
 
-def test_the_coin_key_is_a_masked_sealed_setting():
+def test_the_price_api_travels_only_when_chosen_and_complete(v1_db, monkeypatch):
+    from src.shared.security.vault import decrypt
+
+    monkeypatch.setenv("SLD_COST_ESTIMATOR", "price-api")
+    monkeypatch.setenv("SLD_PRICE_API_URL", "http://coin-api:8095/")
+    assert job_payload.stamp(v1_db, _params()).cost_estimator == {}
+    monkeypatch.setenv("SLD_PRICE_API_KEY", "price-key")
+    sent = job_payload.stamp(v1_db, _params()).cost_estimator
+    assert sent["kind"] == "price-api" and sent["url"] == "http://coin-api:8095"
+    assert sent["api_key"] != "price-key" and decrypt(sent["api_key"]) == "price-key"
+
+
+@pytest.mark.parametrize("name", ["SLD_COIN_API_KEY", "SLD_PRICE_API_KEY"])
+def test_the_estimator_keys_are_masked_sealed_settings(name):
     from src.appsettings.infrastructure.repositories import CATALOG
 
-    key = next(item for item in CATALOG if item["key"] == "SLD_COIN_API_KEY")
+    key = next(item for item in CATALOG if item["key"] == name)
     assert key["secret"] and key["encrypt"]

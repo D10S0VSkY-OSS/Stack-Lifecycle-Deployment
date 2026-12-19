@@ -6,7 +6,7 @@ People sign in with Google or Microsoft Entra ID. A provider appears on the sign
 
 `SLD_SSO_SIGNUP` decides what happens with an address that has no account:
 
-- `false`, the default of the installers: it is refused. Create or invite the person first.
+- `false`, the default: it is refused. Create or invite the person first.
 - `true`: an account is created. It can create its own workspace, and enters yours only when someone invites it.
 
 An account is matched by its email only when the provider says that the email is verified.

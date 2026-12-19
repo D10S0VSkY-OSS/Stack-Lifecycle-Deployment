@@ -1,0 +1,33 @@
+{
+ "currency": "USD",
+ "totalMonthlyCost": "0",
+ "diffTotalMonthlyCost": "0",
+ "summary": {
+  "totalDetectedResources": 0,
+  "totalSupportedResources": 0,
+  "totalUnsupportedResources": 0,
+  "totalUsageBasedResources": 0,
+  "totalNoPriceResources": 0,
+  "unsupportedResourceCounts": {},
+  "noPriceResourceCounts": {}
+ },
+ "projects": [
+  {
+   "name": "plan.json/plan.json",
+   "metadata": {
+    "type": "error",
+    "errors": [
+     {
+      "code": 0,
+      "message": "Invalid API response \"POST\" \"/graphql\" body: \"\": readObjectStart: expect { or n, but found \u0000, error found in #0 byte of ...||..., bigger context ...||...\nWe have been notified of this issue.",
+      "data": null,
+      "isError": false
+     }
+    ]
+   },
+   "breakdown": {
+    "resources": []
+   }
+  }
+ ]
+}

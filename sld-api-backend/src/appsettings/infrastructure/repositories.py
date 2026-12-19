@@ -147,12 +147,25 @@ CATALOG = [
         "secret": True,
         "encrypt": True,
     },
-    # ---- Plan cost estimates: the built-in price book or Coin (open FinOps) ----
+    # ---- Plan cost estimates: the built-in price book, a price API or Coin ----
     {
         "key": "SLD_COST_ESTIMATOR",
         "category": "costs",
-        "label": "Plan cost estimator (builtin / coin); anything but 'coin' keeps the built-in price book",
+        "label": "Plan cost estimator (builtin / price-api / coin); anything else keeps the built-in",
         "secret": False,
+    },
+    {
+        "key": "SLD_PRICE_API_URL",
+        "category": "costs",
+        "label": "Price API URL (https://… or an internal service name)",
+        "secret": False,
+    },
+    {
+        "key": "SLD_PRICE_API_KEY",
+        "category": "costs",
+        "label": "Price API key",
+        "secret": True,
+        "encrypt": True,
     },
     {
         "key": "SLD_COIN_URL",

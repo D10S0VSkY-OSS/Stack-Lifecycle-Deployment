@@ -25,10 +25,12 @@ export function StepNode({ data, selected }: NodeProps<StepFlowNode>) {
   return (
     <div className={styles.node} data-kind={data.kind} data-selected={selected || undefined} data-status={data.status}>
       <Handle position={Position.Left} type="target" />
+      <span className={styles.nodeIcon}>
+        <Icon aria-hidden size={18} />
+      </span>
       <span className={styles.nodeHead}>
-        <Icon aria-hidden size={14} />
-        <span className={styles.nodeKind}>{t(`kinds.${data.kind}`)}</span>
-        {data.status ? <span className={styles.nodeStatus}>{t(`statuses.${data.status}`)}</span> : null}
+        {/* In a run the status matters more; the icon already says the kind. */}
+        {data.status ? <span className={styles.nodeStatus}>{t(`statuses.${data.status}`)}</span> : t(`kinds.${data.kind}`)}
       </span>
       <span className={styles.nodeLabel}>{data.label}</span>
       <span className={styles.nodeDetail}>{data.detail}</span>

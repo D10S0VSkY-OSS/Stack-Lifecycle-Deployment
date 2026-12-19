@@ -23,7 +23,7 @@ ROUTES = (
     "/stacks", "/stacks/import", "/stacks/{id}", "/stacks/{id}/import-infra",
     "/schedules", "/schedules/{id}", "/scans", "/scans/{id}", "/tasks", "/tasks/{key}",
     "/workflows", "/workflows/new", "/workflows/{id}", "/workflows/runs/{id}", "/members",
-    "/webhooks", "/blueprints", "/blueprints/{key}",
+    "/webhooks", "/create", "/blueprints", "/blueprints/{key}",
 )  # fmt: skip
 SEGMENTS = {
     "{id}": re.compile(r"^\d+$"),

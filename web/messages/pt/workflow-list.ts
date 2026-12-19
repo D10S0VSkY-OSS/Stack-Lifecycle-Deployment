@@ -69,7 +69,7 @@ export const workflowList: Messages["workflowList"] = {
   dropTitle: "Arrastar para aqui um ficheiro JSON ou YAML",
   dropAction: "ou clicar para o escolher",
   dropHint:
-    "Exportado do kiboUp Stacks: name, squad ({term}), description e definition (ou só a definição). Máximo 256 KB.",
+    "Exportado do Cloud Stack: name, squad ({term}), description e definition (ou só a definição). Máximo 256 KB.",
   importing: "A importar…",
   importNeedsProject: "Escolher {gender, select, f {uma} other {um}} {term} antes de importar.",
   importFailed: "Não foi possível importar: {error}",

@@ -13,6 +13,7 @@ PROVIDER_TABLES = ("aws_provider", "azure_provider", "gcloud_provider", "custom_
 TENANT_TABLES = (
     "api_keys",
     "stacks",
+    "stack_monorepos",
     "deployments",
     "tasks",
     "activity_logs",

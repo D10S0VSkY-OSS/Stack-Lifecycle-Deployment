@@ -54,7 +54,7 @@ services:
       SLD_STORAGE_BACKEND: mongodb
       SLD_MONGODB_URL: "mongodb:27017/"
     ports:
-      - "8080:8080"
+      - "${SLD_BIND_ADDRESS:-127.0.0.1}:8080:8080"
   
   # Schedules: Celery beat + the dispatcher task, from the API image (the dispatcher
   # needs the API's code: Casbin, OPA admission, deploy locks). Its own queue, one
@@ -152,7 +152,7 @@ services:
       # carrying the caller's own token (API enforces scope + redacts secrets).
       SLD_API_URL: http://api-backend:8000
     ports:
-      - "9009:9009"
+      - "${SLD_BIND_ADDRESS:-127.0.0.1}:9009:9009"
     expose:
       - "9009"
     depends_on:
@@ -170,8 +170,10 @@ services:
     env_file:
       - ../.env
     ports:
-      - "8000:8000"
+      - "${SLD_BIND_ADDRESS:-127.0.0.1}:8000:8000"
     environment:
+      # The portal passes on the caller's address, so sign-in limits are per person.
+      SLD_TRUSTED_PROXY_HEADER: x-forwarded-for
       BROKER_TYPE: amqp
       BROKER_SERVER: rabbit
       BROKER_SERVER_PORT: "5672"

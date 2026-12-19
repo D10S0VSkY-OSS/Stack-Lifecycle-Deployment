@@ -1,7 +1,7 @@
 # Ansible via SSH
 
 Une stack Ansible s'appelle `vps_…` et s'exécute avec un **compte SSH** (Fournisseurs → SSH) :
-hôte, port, utilisateur, clé d'hôte épinglée et clé privée en écriture seule. kiboUp Stacks écrit la clé
+hôte, port, utilisateur, clé d'hôte épinglée et clé privée en écriture seule. Cloud Stack écrit la clé
 et un `known_hosts` contenant cette seule clé, et nomme l'hôte `server` dans l'inventaire.
 Une clé d'hôte qui ne correspond pas arrête l'exécution ; rien n'est accepté à la première connexion.
 
@@ -43,5 +43,5 @@ l'instance.
    déployée avec les trois variables ci-dessus plus
    `instance_id = ${deployments.<id>.outputs.instance_id}`.
 
-L'apply affiche `Hello world from kiboUp Stacks on instance i-…` et laisse
+L'apply affiche `Hello world from Cloud Stack on instance i-…` et laisse
 `~/hello-from-sld.txt` sur le serveur.

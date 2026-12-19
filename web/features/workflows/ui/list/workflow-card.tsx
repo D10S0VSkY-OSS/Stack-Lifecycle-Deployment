@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, Workflow } from "lucide-react";
+import { Clock } from "lucide-react";
 import { Badge } from "@sld/ui";
 import { useTranslations } from "@/lib/i18n-client";
 import { nodeCount, type ListedRun } from "../../lib/list-view";
 import { RUN_VARIANT, type WorkflowDef } from "../../types";
+import { FlowCover } from "./flow-cover";
 import styles from "./list.module.css";
 import { RunDate } from "./run-date";
 import { WorkflowMenu } from "./workflow-menu";
@@ -36,28 +37,28 @@ export function WorkflowCard({
   return (
     <li>
       <article className={styles.card}>
-        <header className={styles.cardHead}>
-          <span className={styles.icon}>
-            <Workflow aria-hidden size={18} />
-          </span>
-          <span className={styles.titles}>
-            <Link
-              className={`${styles.name} ${styles.link}`}
-              href={`/workflows/${String(workflow.id)}`}
-            >
-              {workflow.name}
-            </Link>
-            <span className={styles.muted}>
-              {t("project")}: {projectName}
+        <FlowCover steps={workflow.definition.environments ?? {}} />
+        <div className={styles.body}>
+          <header className={styles.cardHead}>
+            <span className={styles.titles}>
+              <Link
+                className={`${styles.name} ${styles.link}`}
+                href={`/workflows/${String(workflow.id)}`}
+              >
+                {workflow.name}
+              </Link>
+              <span className={styles.muted}>
+                {t("project")}: {projectName}
+              </span>
             </span>
-          </span>
-          <WorkflowMenu workflow={workflow} />
-        </header>
-        {workflow.description ? <p className={styles.muted}>{workflow.description}</p> : null}
-        <footer className={styles.meta}>
-          <Badge variant="outline">{t("nodes", { count: nodeCount(workflow) })}</Badge>
-          <LastRun run={lastRun} />
-        </footer>
+            <WorkflowMenu workflow={workflow} />
+          </header>
+          {workflow.description ? <p className={styles.muted}>{workflow.description}</p> : null}
+          <footer className={styles.meta}>
+            <Badge variant="outline">{t("nodes", { count: nodeCount(workflow) })}</Badge>
+            <LastRun run={lastRun} />
+          </footer>
+        </div>
       </article>
     </li>
   );

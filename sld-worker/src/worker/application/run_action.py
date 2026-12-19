@@ -9,7 +9,7 @@ import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
-from src.worker import coin
+from src.worker import coin, infracost
 from src.worker.application.tool_env import job_credentials, tool_env
 from src.worker.domain.entities.worker import DeployParams
 from src.worker.domain.interfaces.engine import Argv, IacEngine, Workspace
@@ -80,11 +80,13 @@ def _reports(engine, action, rc, params, workspace) -> dict:
 
 
 def _estimate(engine, params: DeployParams, workspace: Workspace) -> dict | None:
-    """The built-in price book, or Coin's estimate when the platform turned it on."""
+    """The built-in price book, or the estimator the platform chose."""
     builtin = engine.estimate_cost(params, workspace)
     if not params.cost_estimator:
         return builtin
     plans = engine.estimate_inputs(params, workspace)
+    if params.cost_estimator.get("kind") == "price-api":
+        return infracost.estimate(params.cost_estimator, plans, builtin, decrypt)
     return coin.estimate(params.cost_estimator, plans, params.name, builtin, decrypt)
 
 

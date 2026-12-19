@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { cookieOptions } from "./bff";
 import { startSession } from "./session";
 
@@ -12,11 +12,14 @@ const DEVICE_SECONDS = 90 * 24 * 3600;
 export async function signIn(base: string, username: string, password: string, returnTo: string): Promise<Response> {
   const jar = await cookies();
   const device = jar.get(DEVICE_COOKIE)?.value;
+  const forwardedFor = (await headers()).get("x-forwarded-for");
   const upstream = await fetch(`${base}/api/v2/auth/token`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       ...(device ? { [DEVICE_HEADER]: device } : {}),
+      // The caller's address as the front proxy saw it: the API limits attempts by it.
+      ...(forwardedFor ? { "x-forwarded-for": forwardedFor } : {}),
     },
     body: JSON.stringify({ username, password }),
   });

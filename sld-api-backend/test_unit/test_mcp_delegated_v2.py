@@ -68,6 +68,22 @@ def test_a_delegated_read_sees_the_users_own_scope(world):
 def test_only_listed_reads_are_reached(world):
     assert world["as"]("alice", "GET", "/members").status_code == 403
     assert world["as"]("alice", "POST", "/projects", {"name": "x"}).status_code == 403
+    # The assistant may compose a stack; saving it, planning and applying stay the person's.
+    assert world["as"]("alice", "GET", "/module-catalog").status_code == 200
+    preview = world["as"]("alice", "POST", "/stack-compositions/previews", {})
+    assert preview.status_code == 422  # reached, and refused only for what it says
+    for method, path in (
+        ("POST", "/stack-compositions"),
+        ("PUT", "/stack-monorepo"),
+        ("POST", "/stacks"),
+        ("POST", "/deployments"),
+        ("POST", "/deployments/1/plans"),
+        ("POST", "/deployments/1/applies"),
+        ("POST", "/deployments/1/approvals"),
+        ("POST", "/deployments/1/destroys"),
+        ("DELETE", "/deployments/1"),
+    ):
+        assert world["as"]("alice", method, path, {}).status_code == 403, path
     assert world["as"]("alice", "DELETE", "/deployments/1").status_code == 403
 
 

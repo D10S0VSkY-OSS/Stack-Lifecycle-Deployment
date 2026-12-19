@@ -22,13 +22,19 @@ export function useDeployments(refetchInterval: number | false = 10_000) {
   });
 }
 
-/** One deployment of the active workspace, with its masked variables. */
-export function useDeployment(id: string | number | null, enabled = true) {
+/** One deployment of the active workspace, with its masked variables. `refetchInterval` also
+ *  finds the runs started elsewhere (Kiboop, a schedule, another person). */
+export function useDeployment(
+  id: string | number | null,
+  enabled = true,
+  refetchInterval: number | false = false,
+) {
   const ws = useWorkspaces().current?.slug ?? "";
   return useQuery({
     queryKey: ["deployment", String(id)],
     queryFn: () => getDeployment(ws, id ?? ""),
     enabled: Boolean(ws) && enabled,
+    refetchInterval,
   });
 }
 

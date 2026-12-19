@@ -1,7 +1,7 @@
 [project]
 name = "sld-remote-state"
 version = "3.6.3"
-description = "kiboUp Stacks Remote State Service"
+description = "Cloud Stack Remote State Service"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
 authors = [

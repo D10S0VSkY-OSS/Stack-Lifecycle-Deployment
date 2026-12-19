@@ -3,6 +3,7 @@ import { TOOL_PREFIX, TOOLS } from "../../endpoints";
 import { A2uiSurface } from "./a2ui-surface";
 import { AskChoice } from "./ask-choice";
 import { ProposeChart } from "./propose-chart";
+import { ProposeStack } from "./propose-stack";
 import type { ToolProps } from "./tool-props";
 import { OverviewActionCard } from "./overview-action";
 import { UiActionCard } from "./ui-action";
@@ -16,6 +17,7 @@ const RENDERERS: Record<string, ComponentType<ToolProps>> = {
   [TOOLS.askChoice]: AskChoice,
   [TOOLS.proposeChart]: ProposeChart,
   [TOOLS.surface]: A2uiSurface,
+  [TOOLS.proposeStack]: ProposeStack,
   [TOOLS.navigate]: UiActionCard,
   [TOOLS.openDeployment]: UiActionCard,
   [TOOLS.filterDeployments]: UiActionCard,

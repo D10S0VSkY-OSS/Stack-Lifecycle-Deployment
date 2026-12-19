@@ -34,7 +34,7 @@ export function DeployDetail({ id }: { id: string }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [confirming, setConfirming] = useState<Confirmable | null>(null);
   const action = useDeployAction(id);
-  const deploy = useDeployment(id);
+  const deploy = useDeployment(id, true, 10_000);
   const { state, running, log } = useDeployLog(deploy.data?.task_id);
   const { refetch } = deploy;
   useEffect(() => {

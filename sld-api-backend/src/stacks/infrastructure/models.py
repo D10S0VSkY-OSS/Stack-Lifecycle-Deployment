@@ -40,3 +40,13 @@ class Stack(Base):
     # Infrastructure-admin antes de cualquier apply (el plan queda libre).
     requires_admin_approval = Column(Boolean, nullable=True, default=False)
     deploy = relationship("Deploy")
+
+
+class StackMonorepo(Base):
+    """Where a workspace saves the stacks it composes: at most one row each."""
+
+    __tablename__ = "stack_monorepos"
+    __table_args__ = (UniqueConstraint("workspace_id", name="uq_stack_monorepo"),)
+    workspace_id = workspace_column()
+    id = Column(Integer, primary_key=True)
+    git_repo = Column(String(200), nullable=False)

@@ -30,3 +30,10 @@ def test_with_signup_off_an_existing_account_still_signs_in(sqlite_db, make_user
 def test_signup_on_keeps_creating_a_pending_user(sqlite_db):
     new_id = SqlSsoAccounts(sqlite_db).sign_in(_identity("newcomer@example.com"))
     assert sqlite_db.get(User, new_id).role == ["pending"]
+
+
+def test_sso_signup_is_off_unless_the_operator_turns_it_on(monkeypatch):
+    from src.identity.infrastructure.oauth.providers import SsoSettings
+
+    monkeypatch.delenv("SLD_SSO_SIGNUP", raising=False)
+    assert SsoSettings().signup is False

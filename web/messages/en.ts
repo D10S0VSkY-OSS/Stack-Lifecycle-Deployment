@@ -4,6 +4,7 @@ import { appearance } from "./en/appearance";
 import { cloudAccounts } from "./en/cloud-accounts";
 import { clusters } from "./en/clusters";
 import { clouds } from "./en/clouds";
+import { create } from "./en/create";
 import { deploys } from "./en/deploys";
 import { firstSteps, setup } from "./en/first-steps";
 import { language } from "./en/language";
@@ -45,7 +46,7 @@ export const en: Messages = {
   auth,
   cliLogin: {
     title: "Sign in the CLI",
-    intro: "A terminal is asking to sign in to kiboUp Stacks as you. Check that the code matches the one it shows, then approve.",
+    intro: "A terminal is asking to sign in to Cloud Stack as you. Check that the code matches the one it shows, then approve.",
     code: "Code",
     from: "Requested from",
     approve: "Approve",
@@ -66,6 +67,7 @@ export const en: Messages = {
   modelConnection,
   stacks,
   stackForm,
+  create,
   deploys,
   admin,
   appearance,
@@ -368,6 +370,7 @@ export const en: Messages = {
     collapse: "Collapse the sidebar",
     breadcrumb: "Breadcrumb",
     navLabels: {
+      create: "Create with Kiboop",
       security: "Cybersecurity",
       costs: "Costs",
       costPolicies: "Cost policies",

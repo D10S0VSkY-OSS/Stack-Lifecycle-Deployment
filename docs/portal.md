@@ -11,7 +11,7 @@ What each section is for, and who can use it.
 | Schedules | Run a deployment, a drift check, a policy or a scan on a timetable. |
 | Providers | Connect cloud accounts, clusters and servers. |
 | [Clusters](clusters.md) | See and manage what runs in Kubernetes. |
-| Integrations | Keep the tokens of GitHub, GitLab, Jira and others. Private repositories use them. |
+| Integrations | Keep the token of GitHub or GitLab. Private repositories and Kiboop use it. |
 | Scans (Pro) | Check the code of your stacks and the posture of your cloud accounts, once or every day. A finding with a known fix leads to its rule. |
 | Governance (Pro) | Watch an account with ready-made rules, for security or for cost. They only report until you choose to fix, and deletions make you type the account's name. Fixing needs a role that allows it. |
 | FinOps | Compare budgets with spend, and review savings. |

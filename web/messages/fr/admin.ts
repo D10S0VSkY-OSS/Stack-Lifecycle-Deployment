@@ -106,7 +106,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Skill Claude + MCP",
     intro:
-      "Permet à Claude de consulter kiboUp Stacks en lecture seule avec votre clé API. Téléchargez les deux fichiers, remplacez <YOUR_SLD_API_KEY> dans .mcp.json et copiez SKILL.md dans ~/.claude/skills/sld-platform/.",
+      "Permet à Claude de consulter Cloud Stack en lecture seule avec votre clé API. Téléchargez les deux fichiers, remplacez <YOUR_SLD_API_KEY> dans .mcp.json et copiez SKILL.md dans ~/.claude/skills/sld-platform/.",
     downloadSkill: "Télécharger SKILL.md",
     downloadMcp: "Télécharger .mcp.json",
     readme: "Instructions",
@@ -129,6 +129,10 @@ export const admin: Messages["admin"] = {
     deactivateTitle: "Désactiver l'utilisateur {username} ?",
     deactivateBody:
       "Il ne pourra plus se connecter ni utiliser ses clés API. Vous pourrez le réactiver en le modifiant.",
+    delete: "Supprimer",
+    deleteTitle: "Supprimer l'utilisateur {username} ?",
+    deleteBody:
+      "Le compte, ses clés API et ses accès aux workspaces sont supprimés. C'est irréversible ; l'historique garde le nom d'utilisateur.",
     account: "Mon compte et mes clés API",
   },
   integrations: {
@@ -137,12 +141,17 @@ export const admin: Messages["admin"] = {
     editTitle: "Modifier {name}",
     name: "Nom",
     provider: "Provider",
-    baseUrl: "URL de base (auto-hébergé, facultatif)",
-    username: "Identifiant (ex. : e-mail Jira)",
+    baseUrl: "Adresse",
+    username: "E-mail du compte",
     token: "Jeton",
     tokenKeep: "Jeton (vide = conserver l'actuel)",
-    squads:
-      "{Terms} ({gender, select, f {séparées} other {séparés}} par des virgules, ou * pour {gender, select, f {toutes} other {tous}})",
+    squads: "{Terms} qui peuvent l'utiliser",
+    ownGitlab: "Adresse (seulement si vous avez votre propre GitLab)",
+    usedForGit:
+      "Kiboop et vos stacks l'utilisent pour lire les dépôts privés et enregistrer les changements.",
+    notUsedYet:
+      "Il est enregistré et peut être testé, mais la plateforme ne l'utilise pas encore.",
+    createToken: "Créer le jeton",
     create: "Créer l'intégration",
     test: "Tester",
     testing: "Test en cours…",

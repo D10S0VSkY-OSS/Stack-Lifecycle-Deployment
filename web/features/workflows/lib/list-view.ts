@@ -41,16 +41,3 @@ export function lastRuns(runs: ListedRun[]): Map<number, ListedRun> {
 }
 
 export const nodeCount = (w: WorkflowDef) => Object.keys(w.definition.environments ?? {}).length;
-
-export type PreviewStep = { key: string; kind: NodeKind; environment?: string };
-
-/** Steps grouped in columns by their canvas x, left to right: the template's shape at a glance. */
-export function previewColumns(steps: Steps): PreviewStep[][] {
-  const columns = new Map<number, PreviewStep[]>();
-  for (const [key, step] of Object.entries(steps)) {
-    const x = step.position?.x ?? 0;
-    const entry = { key, kind: step.kind ?? "stack", environment: step.environment };
-    columns.set(x, [...(columns.get(x) ?? []), entry]);
-  }
-  return [...columns.entries()].sort(([a], [b]) => a - b).map(([, column]) => column);
-}

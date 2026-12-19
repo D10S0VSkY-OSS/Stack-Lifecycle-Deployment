@@ -6,12 +6,14 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button, Card } from "@sld/ui";
 import { SegmentedControl } from "@sld/ui/segmented";
+import { useProjects } from "@/features/onboarding/lib/api";
+import { useWorkspaces } from "@/features/workspaces/lib/use-workspaces";
 import { useTranslations } from "@/lib/i18n-client";
 import { addStep, connect, disconnect, removeStep, updateStep } from "../../lib/definition";
 import { WORKFLOWS_KEY } from "../../lib/queries";
 import { flowSteps } from "../../lib/step-view";
 import type { NodeKind, Steps, WorkflowPayload } from "../../types";
-import { TextField } from "./field";
+import { SelectField, TextField } from "./field";
 import { FlowCanvas, type CanvasEdits } from "./flow-canvas";
 import { JsonPanel } from "./json-panel";
 import { StageBoard } from "./stage-board";
@@ -63,6 +65,9 @@ export function EditorBody({ initial }: { initial: EditorDraft }) {
   const [view, setView] = useState<View>("canvas");
   const [selected, setSelected] = useState<string | null>(null);
   const save = useSave(initial.id);
+  const projects = (useProjects(useWorkspaces().current?.slug).data ?? []).map((p) => ({ value: p.slug, label: p.name }));
+  // A workflow of a project this person cannot list keeps it instead of showing blank.
+  if (meta.squad && !projects.some((p) => p.value === meta.squad)) projects.push({ value: meta.squad, label: meta.squad });
   const edits = useCanvasEdits(setSteps, setSelected);
   const items = useMemo(() => flowSteps(steps), [steps]);
   const add = (kind: NodeKind) => {
@@ -82,7 +87,7 @@ export function EditorBody({ initial }: { initial: EditorDraft }) {
     <div className="flex flex-col gap-4">
       <Card className="grid gap-3 p-4 sm:grid-cols-[1fr_1fr_2fr_auto] sm:items-end">
         <TextField id="wf-name" label={t("name")} onChange={field("name")} value={meta.name} />
-        <TextField id="wf-squad" label={t("squad")} onChange={field("squad")} value={meta.squad} />
+        <SelectField id="wf-squad" label={t("squad")} onChange={field("squad")} options={projects} placeholder="—" value={meta.squad} />
         <TextField id="wf-desc" label={t("description")} onChange={field("description")} value={meta.description} />
         <Button disabled={save.isPending || !meta.name.trim() || !meta.squad.trim()} onClick={submit}>{t("save")}</Button>
       </Card>
@@ -92,7 +97,7 @@ export function EditorBody({ initial }: { initial: EditorDraft }) {
         <StepPalette onAdd={add} />
         <SegmentedControl label={t("views")} onChange={(v) => setView(v as View)} options={VIEWS.map((v) => ({ id: v, label: t(`view.${v}`) }))} value={view} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className={selected ? "grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]" : "grid gap-4"}>
         <div className="min-w-0">{VIEW_BODY[view]()}</div>
         <StepInspector onChange={setSteps} onRemove={edits.onRemove} stepKey={selected} steps={steps} />
       </div>

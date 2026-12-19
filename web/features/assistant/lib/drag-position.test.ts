@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import {
   LAUNCHER_SIZE,
@@ -7,6 +8,9 @@ import {
   besideBox,
   followLauncher,
   resized,
+  inRoom,
+  sidebarEdge,
+  viewport,
 } from "./drag-position";
 
 describe("insideWindow", () => {
@@ -73,5 +77,27 @@ describe("the launcher glued to its panel", () => {
       width: 320,
       height: 360,
     });
+  });
+});
+
+describe("the sidebar", () => {
+  const dock = (position: string, right: number) => {
+    document.body.innerHTML = `<aside class="sld-sidebar" style="position:${position}"></aside>`;
+    const sidebar = document.querySelector(".sld-sidebar") as HTMLElement;
+    sidebar.getBoundingClientRect = () => ({ right }) as DOMRect;
+  };
+
+  it("is never covered: its width is out of the assistant's room", () => {
+    Object.defineProperty(document.documentElement, "clientWidth", { value: 1200, configurable: true });
+    dock("sticky", 256);
+    expect(viewport()[0]).toBe(944);
+    const wide = panelAnchor({ right: 900, bottom: 24 }, viewport()[0], 900);
+    expect(1200 - wide.right - 400).toBeGreaterThanOrEqual(256);
+    expect(inRoom({ left: 300, right: 700, top: 10 })).toEqual({ left: 44, right: 444, top: 10 });
+  });
+
+  it("takes no room as a phone drawer", () => {
+    dock("fixed", 256);
+    expect(sidebarEdge()).toBe(0);
   });
 });

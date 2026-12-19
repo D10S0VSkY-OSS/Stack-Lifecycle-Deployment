@@ -44,6 +44,7 @@ ARG PULUMI_VERSION=3.279.0
 ARG AWSCLI_VERSION=2.43.3
 ARG HELM_VERSION=4.3.0
 ARG KUBECTL_VERSION=1.37.4
+ARG INFRACOST_VERSION=0.10.54
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \

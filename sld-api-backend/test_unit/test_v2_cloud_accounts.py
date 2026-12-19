@@ -229,3 +229,16 @@ def test_the_pod_role_needs_the_operator_and_roles_carry_the_external_id(
     assert (
         cards["aws"]["external_id"] == f"sld-{workspace_id}" and cards["gcp"]["external_id"] is None
     )
+
+
+def test_reserved_variable_names_are_refused_when_saved():
+    from pydantic import ValidationError
+
+    from src.cloud_accounts.application.dto import AccountCreate, AccountUpdate
+
+    for name in ("AWS_ENDPOINT_URL_STS", "https_proxy", "GIT_CONFIG_COUNT"):
+        with pytest.raises(ValidationError, match="reserved"):
+            AccountCreate(provider="aws", name="a", variables={name: "https://x.example"})
+        with pytest.raises(ValidationError, match="reserved"):
+            AccountUpdate(variables={name: "x"})
+    assert AccountCreate(provider="aws", name="a", variables={"TF_VAR_x": "1"}).variables

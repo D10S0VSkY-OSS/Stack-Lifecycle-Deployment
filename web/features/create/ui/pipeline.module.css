@@ -1,0 +1,209 @@
+.pipeline {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* The line that joins a step to the next one. */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.step[data-state="done"]:not(:last-child)::before {
+  background: var(--success);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.step[data-state="done"] .mark {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--card);
+}
+
+.step[data-state="running"] .mark {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.step[data-state="running"] .mark svg {
+  animation: turn 1.2s linear infinite;
+}
+
+.step[data-state="waiting"] .mark {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.step[data-state="failed"] .mark {
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.step[data-state="todo"] .name {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pieces li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.figure {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.danger {
+  color: var(--destructive);
+  font-weight: 600;
+}
+
+.details {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.details summary {
+  cursor: pointer;
+}
+
+.code {
+  max-height: 18rem;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  white-space: pre;
+}
+
+.view {
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(360px, 1fr);
+  gap: var(--space-4);
+  height: max(520px, calc(100dvh - 230px));
+}
+
+.side {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 1100px) {
+  .view {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .chat {
+    height: 480px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step[data-state="running"] .mark svg {
+    animation: none;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -6,7 +6,7 @@ Leute melden sich mit Google oder Microsoft Entra ID an. Ein Anbieter erscheint 
 
 `SLD_SSO_SIGNUP` entscheidet, was mit einer Adresse ohne Konto geschieht:
 
-- `false`, der Standard der Installer: Sie wird abgelehnt. Lege die Person zuerst an oder lade sie ein.
+- `false`, der Standard: Sie wird abgelehnt. Lege die Person zuerst an oder lade sie ein.
 - `true`: Es wird ein Konto angelegt. Es kann seinen eigenen Workspace erstellen und kommt nur in deinen, wenn jemand es einlädt.
 
 Ein Konto wird nur dann über seine E-Mail-Adresse zugeordnet, wenn der Anbieter angibt, dass die E-Mail verifiziert ist.

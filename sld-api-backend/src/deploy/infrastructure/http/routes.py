@@ -101,6 +101,7 @@ async def create_deployment(
         SqlJobDesk(db), SqlApplyGate(db), legacy, user, approver, source, data.plan_only
     )
     created = use_cases.out(repo, row)
+    record(db, context, [], f"Create Deployment {created.name} ({created.action})")
     location = request.url_for("get_deployment", **request.path_params, deployment_id=created.id)
     response.headers["Location"] = str(location)
     return created

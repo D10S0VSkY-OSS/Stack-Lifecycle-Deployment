@@ -1,6 +1,6 @@
 /** Sign-in and first steps of a new workspace. */
 export const auth = {
-  title: "kiboUp Stacks",
+  title: "Cloud Stack",
   subtitle: "Accede con tu cuenta de la plataforma",
   username: "Usuario",
   password: "Contraseña",

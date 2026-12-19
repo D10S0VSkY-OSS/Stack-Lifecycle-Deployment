@@ -6,7 +6,7 @@ As pessoas entram com Google ou Microsoft Entra ID. Um provedor aparece na pági
 
 `SLD_SSO_SIGNUP` decide o que acontece com um endereço que não tem conta:
 
-- `false`, o padrão dos instaladores: ele é recusado. Crie a conta ou convide a pessoa antes.
+- `false`, o padrão: ele é recusado. Crie a conta ou convide a pessoa antes.
 - `true`: uma conta é criada. Ela pode criar o próprio workspace e só entra no seu quando alguém a convida.
 
 Uma conta só é associada pelo e-mail quando o provedor diz que o e-mail está verificado.

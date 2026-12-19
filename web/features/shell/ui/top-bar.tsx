@@ -5,19 +5,26 @@ import { ThemeToggle } from "@sld/ui";
 import { IconButton } from "@sld/ui/icon-button";
 import { SearchField } from "@sld/ui/search-field";
 import { Bell, MoreHorizontal, ScrollText, Search } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useUnread } from "@/features/assistant/ui/assistant-companion";
 import { useMinimal } from "@/features/appearance/lib/use-painted-flavor";
 import { useAssistantDock } from "@/features/assistant/ui/dock-context";
 import { useLogsPanel } from "@/features/deploy-logs/ui/logs-context";
 import { useTranslations } from "@/lib/i18n-client";
 import { Breadcrumb, type NavItem } from "./breadcrumb";
+import { useSearchShortcut } from "../lib/search-shortcut";
 import { MinimalSearch } from "./search-overlay";
 import styles from "./shell.module.css";
 
 /** Search that lands on the Deployments board, filtered by the words typed. */
-function DeploySearch({ open }: { open: boolean }) {
+function DeploySearch({ open, onShortcut }: { open: boolean; onShortcut: () => void }) {
   const t = useTranslations("shell");
+  useSearchShortcut(
+    useCallback(() => {
+      onShortcut();
+      document.querySelector<HTMLInputElement>('form[role="search"] input[name="q"]')?.focus();
+    }, [onShortcut]),
+  );
   const router = useRouter();
   const query = useSearchParams().get("q") ?? "";
   return (
@@ -100,6 +107,7 @@ export function TopBar({ nav }: { nav: readonly NavItem[] }) {
   const [searching, setSearching] = useState(false);
   // Minimal swaps the field for a word that opens a full-screen search.
   const minimal = useMinimal();
+  const openSearch = useCallback(() => setSearching(true), []);
   return (
     <div className={styles.bar}>
       <Breadcrumb nav={nav} pathname={usePathname()} />
@@ -108,7 +116,7 @@ export function TopBar({ nav }: { nav: readonly NavItem[] }) {
           <MinimalSearch nav={nav} />
         ) : (
           <>
-            <DeploySearch open={searching} />
+            <DeploySearch onShortcut={openSearch} open={searching} />
             <IconButton
               aria-expanded={searching}
               className={styles.narrow}

@@ -4,6 +4,7 @@ import { appearance } from "./fr/appearance";
 import { cloudAccounts } from "./fr/cloud-accounts";
 import { clusters } from "./fr/clusters";
 import { clouds } from "./fr/clouds";
+import { create } from "./fr/create";
 import { deploys } from "./fr/deploys";
 import { firstSteps, setup } from "./fr/first-steps";
 import { language } from "./fr/language";
@@ -45,7 +46,7 @@ export const fr: Messages = {
   auth,
   cliLogin: {
     title: "Connecter la CLI",
-    intro: "Un terminal demande à se connecter à kiboUp Stacks en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
+    intro: "Un terminal demande à se connecter à Cloud Stack en ton nom. Vérifie que le code correspond à celui affiché, puis approuve.",
     code: "Code",
     from: "Demandé depuis",
     approve: "Approuver",
@@ -66,6 +67,7 @@ export const fr: Messages = {
   modelConnection,
   stacks,
   stackForm,
+  create,
   deploys,
   admin,
   appearance,
@@ -373,6 +375,7 @@ export const fr: Messages = {
     collapse: "Replier la barre latérale",
     breadcrumb: "Fil d'Ariane",
     navLabels: {
+      create: "Créer avec Kiboop",
       security: "Cybersécurité",
       costs: "Coûts",
       costPolicies: "Politiques de coûts",

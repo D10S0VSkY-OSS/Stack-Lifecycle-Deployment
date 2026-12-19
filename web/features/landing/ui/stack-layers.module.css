@@ -1,0 +1,32 @@
+.layers { margin: 0; width: 100%; max-width: 40rem; color: #fff; }
+.tabs { display: flex; gap: 2rem; margin-bottom: 2rem; }
+.tabs button {
+  padding: 0 0 0.6rem; border: 0; border-bottom: 1px solid transparent; background: none;
+  color: rgba(255, 255, 255, 0.55); font: inherit; font-size: 0.8rem;
+  letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { color: #fff; border-color: #fff; }
+.tabs button:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+.stage { position: relative; }
+.stage svg { display: block; width: 52%; overflow: visible; }
+.edge { fill: #000; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.glow {
+  fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 93;
+  filter: drop-shadow(0 0 4px #fff); animation: run 9s linear infinite;
+}
+@keyframes run { to { stroke-dashoffset: -100; } }
+.stage ol { position: absolute; inset: 0 0 0 58%; margin: 0; padding: 0; list-style: none; }
+.stage li {
+  position: absolute; transform: translateY(-50%); display: grid; line-height: 1.25;
+}
+.stage b {
+  font-family: var(--font-mono, ui-monospace, monospace); font-weight: 500; font-size: 0.9rem;
+}
+.stage span { color: rgba(255, 255, 255, 0.62); font-size: 0.95rem; }
+@media (max-width: 860px) {
+  .stage li { display: flex; gap: 0.5rem; align-items: baseline; white-space: nowrap; }
+  .stage svg { width: 42%; }
+  .stage ol { left: 46%; }
+  .stage b, .stage span { font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .glow { animation: none; stroke-dasharray: 7 43; } }

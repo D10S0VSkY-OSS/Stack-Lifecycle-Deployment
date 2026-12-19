@@ -28,7 +28,7 @@ def workspace_note(question: Question) -> str:
     if not slug:
         return ""
     return (
-        f"\n\nThe person is working in the workspace `{slug}`. Every kiboUp Stacks tool already "
+        f"\n\nThe person is working in the workspace `{slug}`. Every Cloud Stack tool already "
         "answers for that workspace alone; never filter by its name."
         f"{term_note(question.mcp)}{language_note(question.mcp.locale)}"
     )

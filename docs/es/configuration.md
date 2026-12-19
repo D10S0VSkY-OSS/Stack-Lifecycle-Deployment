@@ -49,6 +49,18 @@ Define la misma lista en la API y en el worker.
 
 Cambiar el backend no mueve los states. Cópialos antes, o el siguiente plan querrá crearlo todo de nuevo.
 
+## Coste de los planes
+
+Por defecto, el coste de un plan sale de una tabla interna pequeña. Para usar precios de lista reales de AWS, Azure y Google Cloud, define esto en la API o en Ajustes:
+
+| Variable | Valor |
+| --- | --- |
+| `SLD_COST_ESTIMATOR` | `price-api` |
+| `SLD_PRICE_API_URL` | La dirección de una API de precios compatible con Infracost: `https://…`, o el nombre de un servicio en una red interna |
+| `SLD_PRICE_API_KEY` | Su clave |
+
+El worker lee el plan y solo pide precios, así que el plan no sale de tus servidores. Si la API de precios falla, se usa la tabla interna. Admite planes de Terraform, OpenTofu y Terragrunt; con `SLD_JOB_RUNNER=container` se usa la tabla interna.
+
 ## Límites
 
 | Variable | Por defecto | Qué es |

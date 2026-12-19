@@ -11,7 +11,7 @@ Para qué sirve cada sección y quién puede usarla.
 | Programaciones | Ejecuta un deployment, una comprobación de drift, una política o un escaneo según un calendario. |
 | Proveedores | Conecta cuentas cloud, clústeres y servidores. |
 | [Kubernetes](clusters.md) | Mira y gestiona lo que se ejecuta en Kubernetes. |
-| Integraciones | Guarda los tokens de GitHub, GitLab, Jira y otros. Los repositorios privados los usan. |
+| Integraciones | Guarda el token de GitHub o GitLab. Lo usan los repositorios privados y Kiboop. |
 | Escaneos (Pro) | Revisa el código de tus stacks y la postura de tus cuentas cloud, una vez o cada día. Un hallazgo con arreglo conocido lleva a su regla. |
 | Gobernanza (Pro) | Vigila una cuenta con reglas listas, de seguridad o de coste. Solo avisan hasta que eliges corregir, y para borrar hay que escribir el nombre de la cuenta. Corregir necesita un rol que lo permita. |
 | FinOps | Compara presupuestos con gasto y revisa ahorros. |

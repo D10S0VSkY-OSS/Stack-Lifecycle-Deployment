@@ -7,9 +7,11 @@ import { Tabs } from "@sld/ui/tabs";
 import { Maximize2, MessageSquarePlus, Minimize2, MoveDiagonal2, Palette } from "lucide-react";
 import { useTranslations } from "@/lib/i18n-client";
 import dynamic from "next/dynamic";
-import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { opensPage } from "../lib/opens-page";
 import type { useDragPosition } from "../lib/use-drag-position";
-import type { Position } from "../lib/drag-position";
+import { sidebarEdge, viewport, type Position } from "../lib/drag-position";
 import type { Mood } from "../lib/mood";
 import { useLook } from "../lib/use-look";
 import type { usePanelSize } from "../lib/use-panel-size";
@@ -78,7 +80,7 @@ function ResizeGrip({ label, handlers }: GripProps) {
 const SECTIONS: Record<string, Section> = { chat: "chat", notices: "notices", history: "history" };
 
 /** Chat, notices and the saved conversations. */
-function CompanionTabs({ unread }: { unread: number }) {
+function CompanionTabs({ unread, onOpenPage }: { unread: number; onOpenPage: () => void }) {
   const t = useTranslations("assistant");
   const dock = useAssistantDock();
   const chat = (
@@ -89,7 +91,8 @@ function CompanionTabs({ unread }: { unread: number }) {
     />
   );
   return (
-    <div className={styles.tabs}>
+    // A link to the page already behind changes no path, so the click itself counts.
+    <div className={styles.tabs} onClick={(event) => opensPage(event) && onOpenPage()}>
       <Tabs
         label={t("companion.sections")}
         activeId={dock.section}
@@ -166,7 +169,22 @@ export function CompanionPanel(props: Props) {
   const [chosenMax, setMaximized] = useState(false);
   const small = useSmallScreen();
   const maximized = chosenMax || small;
-  const jelly = { "--sx": drag.stretch.x, "--sy": drag.stretch.y } as CSSProperties;
+  // Full screen hides the page: whatever opens one, a link or Kiboop, makes room for it.
+  const uncover = () => (small ? dock.close() : setMaximized(false));
+  const pathname = usePathname();
+  const shown = useRef(pathname);
+  useEffect(() => {
+    if (shown.current === pathname) return;
+    shown.current = pathname;
+    uncover();
+  });
+  // Full screen or not, the sidebar stays in view.
+  const jelly = {
+    "--sx": drag.stretch.x,
+    "--sy": drag.stretch.y,
+    ...(maximized ? { left: sidebarEdge() + 8 } : {}),
+  } as CSSProperties;
+  const fitted = { ...size, width: Math.min(size.width, viewport()[0] - 16) };
   return (
     <>
       <FloatingPanel
@@ -176,7 +194,7 @@ export function CompanionPanel(props: Props) {
         closeLabel={common("close")}
         onClose={onClose}
         anchor={anchor}
-        size={size}
+        size={fitted}
         className={styles.panel}
         style={jelly}
         dragHandle={titleBarDrag(drag)}
@@ -191,7 +209,7 @@ export function CompanionPanel(props: Props) {
           />
         }
       >
-        <CompanionTabs unread={unread} />
+        <CompanionTabs unread={unread} onOpenPage={uncover} />
       </FloatingPanel>
       {/* Outside the panel: Escape in the dialog must not close the chat too. */}
       {styling && <LookDialog onClose={() => setStyling(false)} />}

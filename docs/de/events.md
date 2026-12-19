@@ -1,6 +1,6 @@
 # Events und Webhooks
 
-kiboUp Stacks kann andere Systeme informieren, wenn ein Deployment startet, erfolgreich ist oder fehlschlägt. Es deckt Apply, Destroy, Plan und Drift ab. Andere Systeme können es auch aufrufen, um eine Aktion auszuführen.
+Cloud Stack kann andere Systeme informieren, wenn ein Deployment startet, erfolgreich ist oder fehlschlägt. Es deckt Apply, Destroy, Plan und Drift ab. Andere Systeme können es auch aufrufen, um eine Aktion auszuführen.
 
 ## Webhooks
 

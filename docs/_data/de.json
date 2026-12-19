@@ -10,7 +10,7 @@
   "install": "Installieren",
   "architecture": "Architektur",
   "license": "Open Source unter der <a href=\"https://github.com/D10S0VSkY-OSS/Stack-Lifecycle-Deployment/blob/master/LICENSE\">Apache-Lizenz 2.0</a>. Erstellt und gepflegt von Diego Hernan La Falce.",
-  "title": "kiboUp Stacks: der ganze Lebenszyklus deiner Infrastruktur",
+  "title": "Cloud Stack: der ganze Lebenszyklus deiner Infrastruktur",
   "description": "Infrastruktur bereitstellen, steuern, absichern und ihre Kosten im Blick behalten, in einem selbst gehosteten Portal.",
   "nav": [
     [

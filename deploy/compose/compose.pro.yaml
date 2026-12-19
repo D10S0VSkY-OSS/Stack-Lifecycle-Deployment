@@ -1,4 +1,4 @@
-# kiboUp Stacks, Pro edition: adds scans and governance, OPA policies and RabbitMQ.
+# Cloud Stack, Pro edition: adds scans and governance, OPA policies and RabbitMQ.
 #   docker compose -f compose.yaml -f compose.pro.yaml up -d
 x-rabbit: &rabbit
   BROKER_TYPE: amqp

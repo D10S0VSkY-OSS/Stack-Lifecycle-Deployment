@@ -52,6 +52,14 @@ fetch kubectl "$KC"
 echo "$(curl -fsSL --retry 3 "$KC.sha256")  kubectl" | sha256sum -c -
 install -m 0755 kubectl "$BIN/kubectl"
 
+# Plan costs against the operator's own price API (src/worker/infracost.py).
+IC="$GH/infracost/infracost/releases/download/v${INFRACOST_VERSION}"
+fetch infracost-linux-amd64.tar.gz "$IC/infracost-linux-amd64.tar.gz"
+fetch infracost.sums "$IC/infracost-linux-amd64.tar.gz.sha256"
+verify infracost-linux-amd64.tar.gz infracost.sums
+tar -xzf infracost-linux-amd64.tar.gz infracost-linux-amd64
+install -m 0755 infracost-linux-amd64 "$BIN/infracost"
+
 # AWS CLI v2 publishes a PGP signature, not a checksum file; TLS is verified.
 fetch awscli.zip "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWSCLI_VERSION}.zip"
 unzip -q awscli.zip

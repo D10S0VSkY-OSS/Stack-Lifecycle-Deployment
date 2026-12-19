@@ -51,6 +51,8 @@ def normalised(url: str) -> tuple[str, int, str]:
 
 def _https(url: str, integrations: Integrations) -> Remote:
     host_name, port, rebuilt = normalised(url)
+    # GitLab redirects the address the browser shows to its .git, and git follows none.
+    rebuilt = rebuilt.rstrip("/").removesuffix(".git") + ".git"
     provider = provider_of(host_name)
     host = git_hosts.resolve_host(provider, rebuilt, integrations(provider))
     try:

@@ -3,6 +3,7 @@ import { appearance } from "./de/appearance";
 import { cloudAccounts } from "./de/cloud-accounts";
 import { clusters } from "./de/clusters";
 import { clouds } from "./de/clouds";
+import { create } from "./de/create";
 import { deploys } from "./de/deploys";
 import { firstSteps, setup } from "./de/first-steps";
 import { language } from "./de/language";
@@ -45,7 +46,7 @@ export const de: Messages = {
   auth,
   cliLogin: {
     title: "CLI anmelden",
-    intro: "Ein Terminal möchte sich in deinem Namen bei kiboUp Stacks anmelden. Prüfe, ob der Code mit dem angezeigten übereinstimmt, und bestätige.",
+    intro: "Ein Terminal möchte sich in deinem Namen bei Cloud Stack anmelden. Prüfe, ob der Code mit dem angezeigten übereinstimmt, und bestätige.",
     code: "Code",
     from: "Angefragt von",
     approve: "Bestätigen",
@@ -66,6 +67,7 @@ export const de: Messages = {
   modelConnection,
   stacks,
   stackForm,
+  create,
   deploys,
   admin,
   appearance,
@@ -368,6 +370,7 @@ export const de: Messages = {
     collapse: "Seitenleiste einklappen",
     breadcrumb: "Navigationspfad",
     navLabels: {
+      create: "Mit Kiboop erstellen",
       security: "Cybersicherheit",
       costs: "Kosten",
       costPolicies: "Kostenrichtlinien",

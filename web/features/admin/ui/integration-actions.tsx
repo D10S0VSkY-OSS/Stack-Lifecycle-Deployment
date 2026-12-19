@@ -23,10 +23,12 @@ export function IntegrationActions({ integration, onEdit }: { integration: Integ
       void qc.invalidateQueries({ queryKey: ["integrations"] });
     },
   });
-  const result = test.error ? test.error.message : test.data ? (test.data.ok === false ? (test.data.detail ?? t("failed")) : "ok") : null;
+  // The detail names the token's permissions, so a read-only one shows before saving fails.
+  const passed = test.data?.ok === true;
+  const result = test.error?.message ?? (test.data ? (test.data.detail ?? (passed ? "ok" : t("failed"))) : null);
   return (
     <span className="flex items-center justify-end gap-2">
-      {result ? <Badge role="status" variant={result === "ok" ? "default" : "destructive"}>{result}</Badge> : null}
+      {result ? <Badge role="status" variant={passed ? "default" : "destructive"}>{result}</Badge> : null}
       <Button disabled={test.isPending} onClick={() => test.mutate()} size="sm" variant="outline">
         {test.isPending ? t("testing") : t("test")}
       </Button>

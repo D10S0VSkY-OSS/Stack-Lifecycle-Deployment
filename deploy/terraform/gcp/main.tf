@@ -1,4 +1,4 @@
-# kiboUp Stacks on Google Cloud: Cloud Run services for what answers requests, Cloud Run
+# Cloud Stack on Google Cloud: Cloud Run services for what answers requests, Cloud Run
 # worker pools for what reads the queue, Cloud SQL, Memorystore and a bucket for states.
 
 data "google_project" "this" {

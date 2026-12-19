@@ -99,7 +99,7 @@ export const admin: Messages["admin"] = {
   skill: {
     title: "Skill do Claude + MCP",
     intro:
-      "Permite ao Claude consultar o kiboUp Stacks em modo de leitura com a sua chave de API. Transferir os dois ficheiros, substituir <YOUR_SLD_API_KEY> em .mcp.json e copiar SKILL.md para ~/.claude/skills/sld-platform/.",
+      "Permite ao Claude consultar o Cloud Stack em modo de leitura com a sua chave de API. Transferir os dois ficheiros, substituir <YOUR_SLD_API_KEY> em .mcp.json e copiar SKILL.md para ~/.claude/skills/sld-platform/.",
     downloadSkill: "Transferir SKILL.md",
     downloadMcp: "Transferir .mcp.json",
     readme: "Instruções",
@@ -121,6 +121,10 @@ export const admin: Messages["admin"] = {
     deactivateTitle: "Desativar o utilizador {username}?",
     deactivateBody:
       "Não poderá entrar nem usar as suas chaves de API. Pode ser reativado ao editá-lo.",
+    delete: "Excluir",
+    deleteTitle: "Excluir o usuário {username}?",
+    deleteBody:
+      "A conta, suas API keys e seu acesso aos workspaces são removidos. Não pode ser desfeito; o histórico mantém o nome de usuário.",
     account: "A minha conta e chaves de API",
   },
   integrations: {
@@ -129,12 +133,16 @@ export const admin: Messages["admin"] = {
     editTitle: "Editar {name}",
     name: "Nome",
     provider: "Provider",
-    baseUrl: "Base URL (self-hosted, opcional)",
-    username: "Username (p. ex. email do Jira)",
+    baseUrl: "Endereço",
+    username: "Email da conta",
     token: "Token",
     tokenKeep: "Token (em branco = manter o atual)",
-    squads:
-      "{Terms} ({gender, select, f {separadas} other {separados}} por vírgulas, ou * para {gender, select, f {todas} other {todos}})",
+    squads: "{Terms} que podem usá-la",
+    ownGitlab: "Endereço (só se tiver o seu próprio GitLab)",
+    usedForGit:
+      "O Kiboop e os seus stacks usam-no para ler repositórios privados e guardar alterações.",
+    notUsedYet: "Fica guardado e pode ser testado, mas a plataforma ainda não o usa.",
+    createToken: "Criar o token",
     create: "Criar integração",
     test: "Testar",
     testing: "A testar…",

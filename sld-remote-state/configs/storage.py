@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     SLD_STORAGE_BACKEND: str = os.getenv("SLD_STORAGE_BACKEND", "local")
     SLD_RM_VER: str = os.getenv("SLD_RM_VER", "2.7.0")
     # Display/brand name (override with SLD_BRAND_NAME)
-    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "kiboUp Stacks")
+    BRAND_NAME: str = os.getenv("SLD_BRAND_NAME", "Cloud Stack")
 
 
 settings = Settings()

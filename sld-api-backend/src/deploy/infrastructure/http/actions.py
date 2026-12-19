@@ -16,6 +16,7 @@ from typing import Annotated
 from fastapi import APIRouter, Header, Request, status
 from fastapi.responses import JSONResponse
 
+from src.activity_logs.infrastructure.recorder import record
 from src.deploy.application import deployments as use_cases
 from src.deploy.application.apply_gate import check_apply_gate
 from src.deploy.application.dto import ApprovalCreate, DeploymentOut, JobOut
@@ -58,6 +59,7 @@ async def _queue(db, context: WorkspaceContext, row, action: str) -> JobOut:
         release_unsent_locks(db)
         raise
     keep_sent_locks(db)
+    record(db, context, [], f"{action.replace('_', ' ').capitalize()} Deployment {row.name}")
     return JobOut(deployment_id=str(row.id), action=action, task_id=task_id)
 
 
@@ -134,6 +136,8 @@ async def approve_deployment(
     async def run() -> Answer:
         repo = scoped(db, context, "deployments:approve")
         approved = use_cases.approve(repo, context, deployment_id, data.approve)
+        verb = "Approve" if data.approve else "Revoke approval of"
+        record(db, context, [], f"{verb} Deployment {approved.name}")
         return Answer(status.HTTP_200_OK, approved.model_dump())
 
     def allowed():

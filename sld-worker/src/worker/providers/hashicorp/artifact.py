@@ -2,12 +2,15 @@
 # Copyright (c) 2021-2026 Diego Hernan La Falce (D10S0VSkY-OSS)
 
 import logging
+import os
+import shutil
 import subprocess
 from os import listdir
 from os.path import isfile, join
 from urllib.parse import urlparse, urlunparse
 
 from src.worker.domain.entities.worker import RepoParams
+from src.worker.security.git_target import git_env
 from src.worker.tasks.helpers.run_dir import fresh
 
 
@@ -27,6 +30,44 @@ def authed_repo_url(git_repo: str, token: str) -> str:
     return urlunparse(parts._replace(netloc=netloc))
 
 
+def _git(argv: list[str], urls: list[str]) -> subprocess.CompletedProcess:
+    result = subprocess.run(
+        argv,
+        shell=False,
+        capture_output=True,
+        encoding="utf8",
+        env={**os.environ, **git_env(urls)},
+    )
+    return result
+
+
+def submodules(base: str, git_repo: str, result: subprocess.CompletedProcess):
+    """Fetch the submodules the clone lists, once each of their hosts is checked.
+    shortcut: one level only (nested submodules are not fetched), recurse if stacks need it."""
+    if result.returncode != 0 or not os.path.isfile(join(base, ".gitmodules")):
+        return result
+    found = _git(["git", "config", "-f", join(base, ".gitmodules"), "--get-regexp", "url$"], [])
+    urls = [line.split(" ", 1)[1] for line in found.stdout.splitlines() if " " in line]
+    # ./ and ../ resolve against the stack's own (already checked) remote.
+    urls = [u for u in urls if not u.startswith(("./", "../"))]
+    return _git(["git", "-C", base, "submodule", "update", "--init"], [git_repo, *urls])
+
+
+def escaping_links(base: str) -> list[str]:
+    """Paths of symlinks in the clone that point outside it (to /proc, /etc, ...).
+    Anything that reads the repo later would follow them, so the clone is refused."""
+    root, found = os.path.realpath(base), []
+    for folder, dirs, files in os.walk(base):
+        dirs[:] = [d for d in dirs if d != ".git" or folder != base]
+        for name in dirs + files:
+            path = os.path.join(folder, name)
+            if os.path.islink(path):
+                target = os.path.realpath(path)
+                if target != root and not target.startswith(root + os.sep):
+                    found.append(os.path.relpath(path, base))
+    return found
+
+
 def clone(params: RepoParams) -> dict:
     """Clone the stack repo into its private run dir; list the .tfvars it ships."""
     tfvars_files = []
@@ -38,17 +79,10 @@ def clone(params: RepoParams) -> dict:
 
         logging.info(f"Download git repo {params.git_repo} branch {params.branch}")
 
-        # Inject the integration token for private https repos (no-op for
-        # public/ssh). Never logged above (only params.git_repo is logged).
+        # The token goes only into the URL git uses, never into the log above.
         clone_url = authed_repo_url(params.git_repo, params.git_token)
-        result = subprocess.run(
-            ["git", "clone", "--recurse-submodules", "--branch", params.branch, clone_url, base],
-            shell=False,
-            capture_output=True,
-            encoding="utf8",
-        )
-
-        logging.info("Check if variable.tf file exist")
+        argv = ["git", "clone", "--branch", params.branch, "--", clone_url, base]
+        result = submodules(base, params.git_repo, _git(argv, [params.git_repo]))
 
         tfvars_files = [f for f in listdir(base) if f.endswith(".tfvars") and isfile(join(base, f))]
 
@@ -58,6 +92,10 @@ def clone(params: RepoParams) -> dict:
         stderr = result.stderr or ""
         if params.git_token:
             stderr = stderr.replace(params.git_token, "***")
+        outside = escaping_links(base) if rc == 0 else []
+        if outside:
+            shutil.rmtree(base, ignore_errors=True)
+            rc, stderr = 1, f"the repository links outside itself: {', '.join(outside[:5])}"
         if rc != 0:
             return {
                 "command": "git",

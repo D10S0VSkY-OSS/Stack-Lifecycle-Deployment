@@ -111,5 +111,11 @@ def delete_stack(repo, context, stack_id: str, deployments_of: Callable[[str], i
     return row.stack_name
 
 
+def check_projects(context, find_project: FindProject, refs: list[str]) -> None:
+    """Refused unless the caller may write stacks in every one of these projects."""
+    ids, _ = _squads(find_project, refs)
+    _may_write(context, ids)
+
+
 def may_write(context, row) -> None:
     _may_write(context, _ids(row))

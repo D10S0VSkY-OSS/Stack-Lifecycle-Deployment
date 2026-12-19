@@ -11,7 +11,7 @@ Para que serve cada seção e quem pode usá-la.
 | Agendamentos | Execute um deployment, uma verificação de drift, uma política ou um scan conforme um cronograma. |
 | Fornecedores | Conecte contas de cloud, clusters e servidores. |
 | [Kubernetes](clusters.md) | Veja e gerencie o que roda no Kubernetes. |
-| Integrações | Guarde os tokens do GitHub, GitLab, Jira e outros. Os repositórios privados os usam. |
+| Integrações | Guarde o token do GitHub ou GitLab. Os repositórios privados e o Kiboop o usam. |
 | Scans (Pro) | Verifique o código das suas stacks e a postura das suas contas de cloud, uma vez ou todos os dias. Um achado com correção conhecida leva à sua regra. |
 | Governança (Pro) | Vigie uma conta com regras prontas, de segurança ou de custo. Elas só avisam até você escolher corrigir, e para apagar é preciso digitar o nome da conta. Corrigir exige uma função que permita isso. |
 | FinOps | Compare orçamentos com gastos e revise economias. |

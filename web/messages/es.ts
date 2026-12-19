@@ -3,6 +3,7 @@ import { appearance } from "./es/appearance";
 import { cloudAccounts } from "./es/cloud-accounts";
 import { clusters } from "./es/clusters";
 import { clouds } from "./es/clouds";
+import { create } from "./es/create";
 import { deploys } from "./es/deploys";
 import { firstSteps, setup } from "./es/first-steps";
 import { language } from "./es/language";
@@ -44,7 +45,7 @@ export const es = {
   auth,
   cliLogin: {
     title: "Iniciar sesión en la CLI",
-    intro: "Un terminal pide iniciar sesión en kiboUp Stacks en tu nombre. Comprueba que el código coincide con el que muestra y apruébalo.",
+    intro: "Un terminal pide iniciar sesión en Cloud Stack en tu nombre. Comprueba que el código coincide con el que muestra y apruébalo.",
     code: "Código",
     from: "Solicitado desde",
     approve: "Aprobar",
@@ -65,6 +66,7 @@ export const es = {
   modelConnection,
   stacks,
   stackForm,
+  create,
   deploys,
   admin,
   appearance,
@@ -367,6 +369,7 @@ export const es = {
     collapse: "Contraer la barra lateral",
     breadcrumb: "Ruta de navegación",
     navLabels: {
+      create: "Crear con Kiboop",
       security: "Ciberseguridad",
       costs: "Costes",
       costPolicies: "Políticas de coste",

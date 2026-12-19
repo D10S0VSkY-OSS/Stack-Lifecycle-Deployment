@@ -86,7 +86,7 @@
   -webkit-line-clamp: 2;
 }
 
-/* Covers are black in both themes; a workflow's shows its steps on the page's colours. */
+/* Covers are black in both themes. */
 .cover {
   display: flex;
   align-items: center;
@@ -100,8 +100,7 @@
 .cover > * { flex: none; }
 .cover > span { display: contents; }
 .plus { width: 18px !important; color: #8f8f8f; }
-.steps { zoom: 1.25; background: var(--muted); color: var(--foreground); padding: 0 12px; }
-.steps > span { display: flex; justify-content: center; flex-shrink: 1; }
+.flow { display: block; overflow: hidden; }
 /* Helm's navy and Next.js's black cannot be seen on black. */
 .white :global(svg) { filter: brightness(0) invert(1); }
 .large { border-radius: 6px; }

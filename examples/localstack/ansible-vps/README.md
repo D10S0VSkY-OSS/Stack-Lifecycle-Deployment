@@ -3,10 +3,10 @@
 Ansible playbook that writes one file on a plain server over SSH. Local only: the
 target is the compose service `vps-sshd`, the same server the `vps-ssh` example uses.
 
-## How kiboUp Stacks runs it
+## How Cloud Stack runs it
 
 - The stack name starts with `vps_` (or `vps-`): the deployment's ssh cloud account is
-  the server. kiboUp Stacks writes an inventory with one host, `server`, connected with the
+  the server. Cloud Stack writes an inventory with one host, `server`, connected with the
   account's key and its pinned host key.
 - `plan` runs `ansible-playbook --check --diff`; `apply` runs the playbook. There is
   no destroy: Ansible has no inverse.
@@ -17,7 +17,7 @@ target is the compose service `vps-sshd`, the same server the `vps-ssh` example 
 
 | Name | Default | Description |
 |------|---------|-------------|
-| `message` | `hello from kiboUp Stacks` | Text written to `/home/<user>/sld-ansible.txt` |
+| `message` | `hello from Cloud Stack` | Text written to `/home/<user>/sld-ansible.txt` |
 
 ## Outputs
 

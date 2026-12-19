@@ -96,6 +96,14 @@ export const ConversationSummarySchema = z.object({
 });
 export type ConversationSummary = z.infer<typeof ConversationSummarySchema>;
 
+/** The API answers null for a field that a message does not have. */
+const orNull = <T extends z.ZodType>(field: T) => field.nullish().transform((v) => v ?? undefined);
+
 export const ConversationSchema = ConversationSummarySchema.extend({
-  messages: z.array(StoredMessageSchema),
+  messages: z.array(
+    StoredMessageSchema.extend({
+      tool_call_id: orNull(Ref),
+      error: orNull(z.string().max(2_000)),
+    }),
+  ),
 });

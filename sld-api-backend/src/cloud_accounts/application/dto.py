@@ -4,9 +4,9 @@
 """Request and response models of /cloud-accounts. Credentials are write-only: a
 response says which ones are stored (masked hints, has_secret), never their values."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from src.shared_kernel.domain.clock import utc_iso
 
@@ -14,6 +14,25 @@ _STRICT = ConfigDict(extra="forbid", str_strip_whitespace=True)
 Provider = Literal["aws", "azure", "gcp", "custom", "ssh", "kubernetes", "vsphere"]
 Mode = Literal["credentials", "keyless"]
 Secrets = dict[str, str]
+# Names the worker's own clients read (where AWS, git and HTTP go, whom they trust),
+# plus SLD's own. The worker drops them too (providers_credentials.RESERVED_PREFIXES).
+RESERVED_VARIABLES = (
+    "SLD_SSH_", "SLD_SHIM_", "GIT_", "SSH_", "TF_VAR_SLD_SSH_", "ANSIBLE_", "KUBE", "HELM_",
+    "BOTO_",
+    "AWS_ENDPOINT_URL", "AWS_ROLE_", "AWS_WEB_IDENTITY", "AWS_CONFIG_FILE", "AWS_CA_BUNDLE",
+    "AWS_SHARED_CREDENTIALS_FILE", "AWS_IGNORE_CONFIGURED", "HTTP_PROXY", "HTTPS_PROXY",
+    "ALL_PROXY", "NO_PROXY", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_", "PYTHON", "LD_",
+)  # fmt: skip
+
+
+def _no_reserved(variables: dict[str, str] | None) -> dict[str, str] | None:
+    taken = sorted(k for k in variables or {} if k.upper().startswith(RESERVED_VARIABLES))
+    if taken:
+        raise ValueError(f"reserved variable names: {', '.join(taken[:10])}")
+    return variables
+
+
+Variables = Annotated[Secrets, AfterValidator(_no_reserved)]
 
 
 class BindingIn(BaseModel):
@@ -39,7 +58,7 @@ class AccountCreate(BaseModel):
     region: str | None = Field(default=None, max_length=64)
     settings: dict[str, str | bool] = Field(default_factory=dict, description="public references")
     credentials: Secrets = Field(default_factory=dict, description="write-only")
-    variables: Secrets = Field(default_factory=dict, description="write-only environment")
+    variables: Variables = Field(default_factory=dict, description="write-only environment")
     bindings: list[BindingIn] = Field(default_factory=list, max_length=100)
 
 
@@ -51,7 +70,7 @@ class AccountUpdate(BaseModel):
     region: str | None = Field(default=None, max_length=64)
     settings: dict[str, str | bool] | None = None
     credentials: Secrets | None = None
-    variables: Secrets | None = Field(default=None, description="replaces every variable")
+    variables: Variables | None = Field(default=None, description="replaces every variable")
 
 
 class BindingsPut(BaseModel):

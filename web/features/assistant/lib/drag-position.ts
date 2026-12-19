@@ -87,11 +87,26 @@ export function resized(size: Size, dx: number, dy: number, width: number, heigh
   };
 }
 
-/** The layout viewport (without scrollbars): what `position: fixed` is measured against. */
+/** Where the page starts: the right edge of the docked sidebar; 0 when it is a phone drawer. */
+export function sidebarEdge(): number {
+  const sidebar = document.querySelector(".sld-sidebar");
+  if (!sidebar || getComputedStyle(sidebar).position !== "sticky") return 0;
+  return Math.max(0, sidebar.getBoundingClientRect().right);
+}
+
+/** The room the assistant may use, measured from the window's right edge (without
+ *  scrollbars): everything but the sidebar, which it never covers. */
 export function viewport(): [number, number] {
   const root = document.documentElement;
-  return [root.clientWidth, root.clientHeight];
+  return [root.clientWidth - sidebarEdge(), root.clientHeight];
 }
+
+/** A box in window coordinates, seen from where the assistant's room starts. */
+export const inRoom = (box: Box, edge = sidebarEdge()): Box => ({
+  ...box,
+  left: box.left - edge,
+  right: box.right - edge,
+});
 
 export type Box = { left: number; right: number; top: number };
 

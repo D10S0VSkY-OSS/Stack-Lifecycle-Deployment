@@ -91,6 +91,7 @@ helm.sh/chart: {{ .root.Chart.Name }}-{{ .root.Chart.Version }}
 - {name: SLD_SCAN_WORKER, value: {{ .Values.scanner.enabled | quote }}}
 - {name: SLD_SSO_WEB_URL, value: {{ .Values.publicUrl | quote }}}
 - {name: SLD_SSO_SIGNUP, value: "false"}
+- {name: SLD_TRUSTED_PROXY_HEADER, value: x-forwarded-for}
 {{ include "cs.extraEnv" .Values.api.extraEnv }}
 {{- end }}
 

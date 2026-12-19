@@ -5,6 +5,7 @@
 
 from datetime import timedelta
 
+import bcrypt
 from fastapi import HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
@@ -21,10 +22,14 @@ def _stamp(user_db) -> str | None:
     )
 
 
+# An unknown name is checked against this hash too: same answer, same time, so a sign-in
+# never tells whether an account exists.
+_NOBODY = bcrypt.hashpw(b"nobody", bcrypt.gensalt())
+
+
 def _token_for(user_db, password: str) -> dict:
-    if not user_db:
-        raise HTTPException(status_code=404, detail="Incorrect username or password")
-    if not CheckPasswd(password, user_db.password).verify_password():
+    stored = user_db.password if user_db else _NOBODY
+    if not CheckPasswd(password, stored).verify_password() or not user_db:
         raise HTTPException(status_code=403, detail="Incorrect username or password")
     if not user_db.is_active:
         raise HTTPException(status_code=403, detail="Inactive user")

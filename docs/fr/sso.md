@@ -6,7 +6,7 @@ Les utilisateurs se connectent avec Google ou Microsoft Entra ID. Un fournisseur
 
 `SLD_SSO_SIGNUP` décide de ce qui se passe avec une adresse qui n'a pas de compte :
 
-- `false`, valeur par défaut des installeurs : elle est refusée. Créez ou invitez d'abord la personne.
+- `false`, valeur par défaut : elle est refusée. Créez ou invitez d'abord la personne.
 - `true` : un compte est créé. Il peut créer son propre workspace, et n'entre dans le vôtre que lorsque quelqu'un l'y invite.
 
 Un compte n'est associé par son email que lorsque le fournisseur indique que cet email est vérifié.

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { BrandMark } from "@sld/ui/brand";
+import { DOCS_URL } from "@/lib/docs-url";
 import { useTranslations } from "@/lib/i18n-client";
 import { LandingMore } from "./landing-more";
 import { Heading, Item } from "./landing-parts";
 import { Capabilities, SupportMatrix } from "./landing-support";
 import { LoopVideo } from "./loop-video";
+import { StackLayers } from "./stack-layers";
 import styles from "./landing.module.css";
 
 const MEDIA = "/landing/";
@@ -39,10 +41,10 @@ function Header({ t }: { t: T }) {
     <header className={styles.header}>
       <a className={styles.brand} href="#top">
         <BrandMark size={26} />
-        <strong>kiboUp Stacks</strong>
+        <strong>Cloud Stack</strong>
       </a>
       <nav aria-label={t("nav.label")} className={styles.nav}>
-        {NAV.map((id) => <a href={`#${id}`} key={id}>{t(`nav.${id}`)}</a>)}
+        {NAV.map((id) => <a href={id === "docs" ? DOCS_URL : `#${id}`} key={id}>{t(`nav.${id}`)}</a>)}
       </nav>
       <Link className={styles.signIn} href="/auth/login">{t("nav.signIn")}</Link>
     </header>
@@ -52,8 +54,6 @@ function Header({ t }: { t: T }) {
 function Hero({ t }: { t: T }) {
   return (
     <section aria-labelledby="hero-title" className={styles.hero}>
-      <LoopVideo className={styles.heroMedia} label={t("hero.video")}
-        poster={`${MEDIA}overview.jpg`} src={`${MEDIA}overview.webm`} />
       <div className={styles.heroText}>
         <p className={styles.kicker}>{t("hero.kicker")}</p>
         <h1 id="hero-title">{t("hero.title")}</h1>
@@ -63,6 +63,7 @@ function Hero({ t }: { t: T }) {
           <a className={styles.ctaLine} href="#quickstart">{t("hero.quickstart")}</a>
         </div>
       </div>
+      <StackLayers t={t} />
     </section>
   );
 }

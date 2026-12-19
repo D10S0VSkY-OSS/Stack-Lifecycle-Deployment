@@ -9,7 +9,9 @@ describe("task log", () => {
   });
 
   it("knows which states are still running", () => {
-    expect(isRunning("APPLYING")).toBe(true);
+    for (const step of ["PENDING", "PULLING", "GET_VARS_AS_JSON", "APPLYING", "DESTROYING"])
+      expect(isRunning(step)).toBe(true);
+    expect(isRunning("FAILURE")).toBe(false);
     expect(isRunning("SUCCESS")).toBe(false);
     expect(isRunning(undefined)).toBe(false);
   });

@@ -17,6 +17,12 @@ const OPEN_SCHEDULE = /^\/schedules\/(\d{1,12})\/?$/;
 
 /** What the assistant should know about the screen the question comes from, if anything. */
 export function screenContext(pathname: string): string | null {
+  if (pathname === "/create") {
+    return (
+      "The person is on the page to create something new with your help, and may not be " +
+      "technical: follow the compose-stack skill and end with ui_propose_stack."
+    );
+  }
   const deploy = OPEN_DEPLOY.exec(pathname)?.[1];
   if (deploy) return `The person is looking at deployment ${deploy}. Read it before answering.`;
   const schedule = OPEN_SCHEDULE.exec(pathname)?.[1];

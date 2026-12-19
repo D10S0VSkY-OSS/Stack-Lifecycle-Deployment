@@ -16,7 +16,7 @@ from src.platform_admin.infrastructure.http.gate import PlatformCaller
 from src.shared_kernel.domain.errors import ConflictError, NotFoundError, ValidationFailedError
 from src.users.domain.users import UserCreate, UserUpdate
 from src.users.infrastructure import account_admin
-from src.users.infrastructure.models import User
+from src.users.infrastructure.models import ApiKey, User
 
 UNIQUE = ("username", "fullname", "email")
 UNCHANGED_PASSWORD = ""  # v1 keeps the stored password for an empty one
@@ -106,3 +106,15 @@ async def reject(caller: PlatformCaller, target: User) -> None:
         await account_admin.delete_user_by_id_or_username(
             user=str(target.id), current_user=caller.user, db=caller.db
         )
+
+
+async def delete(caller: PlatformCaller, target: User) -> None:
+    """Only a deactivated account, never your own; its API keys go with it."""
+    if target.id == caller.user.id:
+        raise ConflictError("you cannot delete yourself", "CANNOT_DELETE_SELF")
+    if target.is_active:
+        raise ConflictError("deactivate the user first", "USER_ACTIVE")
+    user_id = target.id
+    await reject(caller, target)  # v1 owner and reach rules, then the row goes
+    caller.db.query(ApiKey).filter(ApiKey.user_id == user_id).delete()
+    caller.db.commit()

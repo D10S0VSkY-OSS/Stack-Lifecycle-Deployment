@@ -3,7 +3,7 @@
 services:
   api-backend:
     ports: !override
-      - "8020:8000"
+      - "${SLD_BIND_ADDRESS:-127.0.0.1}:8020:8000"
     environment:
       SQLALCHEMY_DATABASE_URL: postgresql+psycopg://root:123@pgdb:5432/restapi
 

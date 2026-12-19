@@ -42,12 +42,12 @@ flowchart LR
     Q -->|"output queue_url"| O["queue_url"]
 ```
 
-## Deploy on LocalStack with kiboUp Stacks
+## Deploy on LocalStack with Cloud Stack
 
 The local demo serves this directory from `git://git-examples/sld-examples.git`
 (branch `main`) with `project_path = sqs-queue`.
 
-1. Create a stack in kiboUp Stacks (Terraform or OpenTofu engine) pointing at that
+1. Create a stack in Cloud Stack (Terraform or OpenTofu engine) pointing at that
    repository, branch `main`, project path `sqs-queue`.
 2. Create a deployment with the required variable `queue_name`.
 3. Run plan, review it, then apply.

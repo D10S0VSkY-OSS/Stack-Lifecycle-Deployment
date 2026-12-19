@@ -41,6 +41,7 @@ export const platformApi = {
     toUser(await send<PlatformUser>("PATCH", user(id), fields)),
   deactivateUser: async (id: number) =>
     toUser(await send<PlatformUser>("POST", `${user(id)}/deactivation`)),
+  deleteUser: (id: number) => send<void>("DELETE", user(id)),
   setPassword: (id: number, password: string) =>
     send<void>("PUT", `${user(id)}/password`, { password }),
   pendingUsers: async () => (await sldAll<PlatformUser>(`${BASE}/pending-users`)).map(toUser),
