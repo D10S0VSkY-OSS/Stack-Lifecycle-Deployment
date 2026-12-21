@@ -116,7 +116,7 @@ h1, h2 { font-weight: 300; text-wrap: balance; }
 
 .footer { padding: clamp(3rem, 9vh, 6rem) var(--pad) 2rem; border-top: 1px solid var(--line); background: #fff; color: #000; overflow: hidden; }
 .footer p { margin: 0; color: #5f5f5f; }
-.footer .wordmark { margin: 0 0 2.5rem; color: #000; font-size: clamp(3rem, 15.5vw, 15rem); font-weight: 500; line-height: .85; letter-spacing: -.055em; white-space: nowrap; }
+.footer .wordmark { margin: 0 0 2.5rem; color: #000; font-size: clamp(1.5rem, 10.3vw, 15rem); font-weight: 500; line-height: .85; letter-spacing: -.055em; white-space: nowrap; }
 .index { --cell: 11rem; }
 
 /* Star the repository: a framed button in the header, with the live count. */
